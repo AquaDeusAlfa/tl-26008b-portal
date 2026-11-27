@@ -570,6 +570,7 @@
                 <input type="hidden" id="manual-lesson-id">
                 <input type="hidden" id="manual-day-idx">
                 <input type="hidden" id="manual-lesson-idx">
+                <input type="hidden" id="manual-lesson-name">
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
                     <input type="text" id="manual-lastname" placeholder="Прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
@@ -698,6 +699,8 @@
 
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
+        const JOURNAL_DB_URL = "https://saint-dla-starist-default-rtdb.europe-west1.firebasedatabase.app";
+        const JOURNAL_GROUP_CODE = "TL-26008";
         const LESSON_DURATION_MINUTES = 80;
         const SUPER_ADMIN_NICK = "Ivan";
 
@@ -1288,6 +1291,107 @@
             });
         }
 
+        // ==================== ЗВ'ЯЗКА З ЖУРНАЛОМ ВІДВІДУВАННЯ ====================
+        function getDateStrForWeekDay(dayIndex) {
+            const now = new Date();
+            const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+            const targetDate = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + Number(dayIndex));
+            return `${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`;
+        }
+
+        function findJournalStudentMatch(studentsList, lastname, firstname) {
+            const ln = String(lastname || '').trim().toLowerCase();
+            const fn = String(firstname || '').trim().toLowerCase();
+            if (!ln && !fn) return null;
+            const full = `${ln} ${fn}`.trim();
+
+            return studentsList.find(st => {
+                const sName = String(st.name || '').trim().toLowerCase();
+                if (!sName) return false;
+                if (sName === full || sName.startsWith(full + ' ') || full.startsWith(sName + ' ')) return true;
+                const parts = sName.split(/\s+/);
+                return ln && fn && parts[0] === ln && parts[1] === fn;
+            }) || null;
+        }
+
+        async function syncScheduleSubjectsToJournal() {
+            try {
+                const portalSubjects = [];
+                Object.values(scheduleData || {}).forEach(dayLessons => {
+                    (dayLessons || []).forEach(lesson => {
+                        const name = String(lesson?.name || '').trim();
+                        if (name && !portalSubjects.includes(name)) {
+                            portalSubjects.push(name);
+                        }
+                    });
+                });
+                if (!portalSubjects.length) return;
+
+                const res = await fetch(`${JOURNAL_DB_URL}/groups/${JOURNAL_GROUP_CODE}.json`);
+                if (!res.ok) return;
+                const journalData = await res.json();
+                if (!journalData || typeof journalData !== 'object') return;
+
+                const existingSubjects = Array.isArray(journalData.subjects) ? journalData.subjects : [];
+                const mergedSubjects = Array.from(new Set([...portalSubjects, ...existingSubjects]));
+
+                if (mergedSubjects.length !== existingSubjects.length ||
+                    mergedSubjects.some((s, idx) => existingSubjects[idx] !== s)) {
+                    journalData.subjects = mergedSubjects;
+                    journalData.updatedAt = Date.now();
+                    await fetch(`${JOURNAL_DB_URL}/groups/${JOURNAL_GROUP_CODE}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(journalData)
+                    });
+                }
+            } catch (e) {}
+        }
+
+        async function pushAttendanceToJournal(dayIndex, lessonIndex, lessonName, lastname, firstname) {
+            try {
+                const dateStr = getDateStrForWeekDay(dayIndex);
+                const pairNum = String(Number(lessonIndex) + 1);
+                const cleanSubject = String(lessonName || '').trim();
+
+                const res = await fetch(`${JOURNAL_DB_URL}/groups/${JOURNAL_GROUP_CODE}.json`);
+                if (!res.ok) return;
+                const journalData = await res.json();
+                if (!journalData || typeof journalData !== 'object') return;
+
+                let changed = false;
+
+                if (cleanSubject) {
+                    const subjArr = Array.isArray(journalData.subjects) ? journalData.subjects : [];
+                    if (!subjArr.includes(cleanSubject)) {
+                        journalData.subjects = [cleanSubject, ...subjArr];
+                        changed = true;
+                    }
+                }
+
+                if (Array.isArray(journalData.students)) {
+                    const matchedStudent = findJournalStudentMatch(journalData.students, lastname, firstname);
+                    if (matchedStudent) {
+                        journalData.attendance = journalData.attendance || {};
+                        const key = `${dateStr}|${cleanSubject}|${pairNum}|${matchedStudent.id}`;
+                        if (journalData.attendance[key] !== '✓') {
+                            journalData.attendance[key] = '✓';
+                            changed = true;
+                        }
+                    }
+                }
+
+                if (changed) {
+                    journalData.updatedAt = Date.now();
+                    await fetch(`${JOURNAL_DB_URL}/groups/${JOURNAL_GROUP_CODE}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(journalData)
+                    });
+                }
+            } catch (e) {}
+        }
+
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
@@ -1304,11 +1408,16 @@
 
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
             if (currentUser) {
-                addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname);
+                addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, {
+                    dayIndex,
+                    lessonIndex,
+                    lessonName
+                });
             } else {
                 document.getElementById('manual-lesson-id').value = lessonKey;
                 document.getElementById('manual-day-idx').value = dayIndex;
                 document.getElementById('manual-lesson-idx').value = lessonIndex;
+                document.getElementById('manual-lesson-name').value = lessonName;
                 document.getElementById('manual-lastname').value = '';
                 document.getElementById('manual-firstname').value = '';
                 document.getElementById('manual-attendance-modal').classList.remove('hidden');
@@ -1320,6 +1429,7 @@
             const lessonKey = document.getElementById('manual-lesson-id').value;
             const dayIdx = parseInt(document.getElementById('manual-day-idx').value, 10);
             const lessonIdx = parseInt(document.getElementById('manual-lesson-idx').value, 10);
+            const lessonName = document.getElementById('manual-lesson-name').value;
             const lastname = document.getElementById('manual-lastname').value.trim();
             const firstname = document.getElementById('manual-firstname').value.trim();
 
@@ -1332,25 +1442,62 @@
             }
 
             if (lastname && firstname) {
-                addStudentToAttendance(lessonKey, lastname, firstname);
+                addStudentToAttendance(lessonKey, lastname, firstname, {
+                    dayIndex: dayIdx,
+                    lessonIndex: lessonIdx,
+                    lessonName
+                });
                 closeManualModal();
             }
         };
 
         function closeManualModal() { document.getElementById('manual-attendance-modal').classList.add('hidden'); }
 
-        async function addStudentToAttendance(lessonKey, lastname, firstname) {
+        function parseLessonKeyMeta(lessonKey, meta) {
+            if (meta && typeof meta.dayIndex === 'number' && typeof meta.lessonIndex === 'number') {
+                return {
+                    dayIndex: meta.dayIndex,
+                    lessonIndex: meta.lessonIndex,
+                    lessonName: meta.lessonName || ''
+                };
+            }
+            const parts = String(lessonKey || '').split('_');
+            return {
+                dayIndex: parseInt(parts[0], 10),
+                lessonIndex: parseInt(parts[1], 10),
+                lessonName: parts.slice(2).join('_')
+            };
+        }
+
+        async function addStudentToAttendance(lessonKey, lastname, firstname, meta = null) {
             if (!attendanceData[lessonKey]) attendanceData[lessonKey] = [];
             const exists = attendanceData[lessonKey].some(
                 s => s.lastname.toLowerCase() === lastname.toLowerCase() && s.firstname.toLowerCase() === firstname.toLowerCase()
             );
+
+            const parsedMeta = parseLessonKeyMeta(lessonKey, meta);
+
             if (!exists) {
                 const nowTime = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
                 attendanceData[lessonKey].push({ lastname, firstname, time: nowTime });
                 await saveCloudData();
+                await pushAttendanceToJournal(
+                    parsedMeta.dayIndex,
+                    parsedMeta.lessonIndex,
+                    parsedMeta.lessonName,
+                    lastname,
+                    firstname
+                );
                 renderAttendanceSection();
                 showInfoModal(`Ви успішно відмітилися на парі як ${lastname} ${firstname}! ✅`);
             } else {
+                await pushAttendanceToJournal(
+                    parsedMeta.dayIndex,
+                    parsedMeta.lessonIndex,
+                    parsedMeta.lessonName,
+                    lastname,
+                    firstname
+                );
                 showInfoModal("Ви вже відмітилися на цій парі раніше!");
             }
         }
@@ -1567,6 +1714,7 @@
                     storedWeekId = currentWeek;
                     await saveCloudData();
                 }
+                syncScheduleSubjectsToJournal();
                 statusBadge.innerText = "🟢 Синхронізовано";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (err) {
@@ -1593,6 +1741,7 @@
                         attendanceWeekId: storedWeekId
                     })
                 });
+                syncScheduleSubjectsToJournal();
                 statusBadge.innerText = "🟢 Оновлено для всіх";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (err) {
