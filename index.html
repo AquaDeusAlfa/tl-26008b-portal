@@ -221,7 +221,8 @@
 
                 <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
                     <span id="user-avatar-emoji">🎅</span> <span id="current-user-name">Гість</span>
-                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-1 cursor-pointer">Вийти</button>
+                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Змінити ім'я та прізвище" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">✏️</button>
+                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Вийти</button>
                 </div>
 
                 <button id="login-btn-header" onclick="openAuthModal()" class="btn-primary-season px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
@@ -372,6 +373,36 @@
         </div>
     </main>
 
+    <!-- МОДАЛЬНЕ ВІКНО ЗАПОВНЕННЯ / РЕДАГУВАННЯ ІМЕНІ, ПРІЗВИЩА ТА ЮЗЕРНЕЙМА (TG) -->
+    <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div>
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">✈️ Акаунт Telegram</span>
+                <h3 id="tg-profile-title" class="text-lg font-extrabold text-slate-900">Вкажіть Ім'я та Прізвище</h3>
+                <p class="text-xs text-slate-500 mt-1">Ці дані відображатимуться в акаунті та під час відмічання на парах.</p>
+            </div>
+
+            <form id="tg-profile-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
+                    <input type="text" id="tg-profile-firstname" placeholder="Введіть ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="tg-profile-lastname" placeholder="Введіть прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
+                    <input type="text" id="tg-profile-username" readonly class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-100 text-slate-600">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="tg-profile-cancel-btn" onclick="closeTgProfileModal()" class="hidden px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти профіль</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУВАНЬ (⚙️) -->
     <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
@@ -387,6 +418,16 @@
                 </div>
                 <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">
                     УВІМК
+                </button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-800">🪪 Ім'я, прізвище та юзернейм</div>
+                    <div id="settings-profile-preview" class="text-[11px] text-slate-500">Не вказано</div>
+                </div>
+                <button type="button" onclick="closeSettingsModal(); openTgProfileModal(true);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">
+                    Змінити
                 </button>
             </div>
 
@@ -539,15 +580,15 @@
 
             <form id="register-form" class="space-y-3 hidden">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
-                    <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
                     <input type="text" id="reg-firstname" placeholder="Ваше ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Нікнейм</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Нікнейм (юзернейм)</label>
                     <input type="text" id="reg-nickname" placeholder="Унікальний нікнейм..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
@@ -566,18 +607,18 @@
     <div id="manual-attendance-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
             <h3 class="text-lg font-extrabold text-slate-900 mb-2">✍️ Відмітка на парі</h3>
-            <p class="text-xs text-slate-500 mb-4">Введіть прізвище та ім'я для відмітки:</p>
+            <p class="text-xs text-slate-500 mb-4">Введіть ім'я та прізвище для відмітки:</p>
             <form id="manual-attendance-form" class="space-y-3">
                 <input type="hidden" id="manual-lesson-id">
                 <input type="hidden" id="manual-day-idx">
                 <input type="hidden" id="manual-lesson-idx">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
-                    <input type="text" id="manual-lastname" placeholder="Прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
                     <input type="text" id="manual-firstname" placeholder="Ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="manual-lastname" placeholder="Прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
@@ -711,7 +752,22 @@
         }
 
         function isSuperAdminNick(nick) {
-            return SUPER_ADMIN_NICKS.includes(String(nick || ''));
+            const clean = String(nick || '').replace(/^@/, '').trim();
+            return SUPER_ADMIN_NICKS.includes(clean);
+        }
+
+        function formatUsernameDisplay(user) {
+            if (!user) return '';
+            if (user.username) return `@${String(user.username).replace(/^@/, '')}`;
+            return `@${user.nickname}`;
+        }
+
+        function formatUserFullDisplay(user) {
+            if (!user) return 'Гість';
+            const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
+            const uname = formatUsernameDisplay(user);
+            if (fullName && uname) return `${fullName} (${uname})`;
+            return fullName || uname || 'Гість';
         }
 
         function populateFallingLayer(layerId, icons, count) {
@@ -820,12 +876,98 @@
 
         function openSettingsModal() {
             updateParticlesUI();
+            const preview = document.getElementById('settings-profile-preview');
+            if (preview) {
+                preview.innerText = currentUser
+                    ? formatUserFullDisplay(currentUser)
+                    : 'Не вказано';
+            }
             document.getElementById('settings-sync-msg').classList.add('hidden');
             document.getElementById('settings-modal').classList.remove('hidden');
         }
         function closeSettingsModal() {
             document.getElementById('settings-modal').classList.add('hidden');
         }
+
+        // === ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ ДЛЯ TELEGRAM ===
+        let tgPendingUserKey = null;
+        let tgPendingUsername = '';
+        let tgPendingIsOwner = false;
+
+        function openTgProfileModal(isEditingExisting = false) {
+            const unameInput = document.getElementById('tg-profile-username');
+            const firstInput = document.getElementById('tg-profile-firstname');
+            const lastInput = document.getElementById('tg-profile-lastname');
+            const cancelBtn = document.getElementById('tg-profile-cancel-btn');
+            const titleEl = document.getElementById('tg-profile-title');
+
+            if (isEditingExisting && currentUser) {
+                titleEl.innerText = "Редагувати Ім'я та Прізвище";
+                firstInput.value = currentUser.firstname || '';
+                lastInput.value = currentUser.lastname || '';
+                unameInput.value = formatUsernameDisplay(currentUser);
+                cancelBtn.classList.remove('hidden');
+            } else {
+                titleEl.innerText = "Вкажіть Ім'я та Прізвище";
+                firstInput.value = '';
+                lastInput.value = '';
+                unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : `@${tgPendingUserKey || 'tg_user'}`;
+                cancelBtn.classList.add('hidden');
+            }
+
+            document.getElementById('tg-profile-modal').classList.remove('hidden');
+            setTimeout(() => firstInput.focus(), 50);
+        }
+
+        function closeTgProfileModal() {
+            document.getElementById('tg-profile-modal').classList.add('hidden');
+        }
+
+        document.getElementById('tg-profile-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const firstname = document.getElementById('tg-profile-firstname').value.trim();
+            const lastname = document.getElementById('tg-profile-lastname').value.trim();
+            if (!firstname || !lastname) return;
+
+            const userKey = currentUser ? currentUser.nickname : (tgPendingUserKey || `tg_${Date.now()}`);
+            const rawUsername = currentUser
+                ? (currentUser.username || '')
+                : (tgPendingUsername || '');
+            const isAdminFlag = currentUser
+                ? (hasAdminRights() || isSuperAdminNick(rawUsername) || isSuperAdminNick(userKey))
+                : (tgPendingIsOwner || isSuperAdminNick(rawUsername) || isSuperAdminNick(userKey));
+
+            const profileData = {
+                firstname,
+                lastname,
+                nickname: userKey,
+                username: rawUsername,
+                tgId: tgUser ? tgUser.id : (currentUser ? currentUser.tgId : null),
+                isAdmin: isAdminFlag,
+                authProvider: 'telegram',
+                profileCompleted: true
+            };
+
+            try {
+                await fetch(`${FIREBASE_DB_URL}/users/${userKey}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profileData)
+                });
+            } catch (_) {}
+
+            currentUser = {
+                firstname,
+                lastname,
+                nickname: userKey,
+                username: rawUsername,
+                tgId: profileData.tgId,
+                isAdmin: isAdminFlag
+            };
+            localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+            closeTgProfileModal();
+            renderAll();
+        };
 
         // === СИНХРОНІЗАЦІЯ АКАУНТА ДЛЯ ПК ЧЕРЕЗ КОД ===
         async function generateSyncCode() {
@@ -888,7 +1030,7 @@
                 }
 
                 const syncedUser = Object.assign({}, data.user, {
-                    isAdmin: isSuperAdminNick(data.user.nickname) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
+                    isAdmin: isSuperAdminNick(data.user.nickname) || isSuperAdminNick(data.user.username) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
                 });
                 currentUser = syncedUser;
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
@@ -901,7 +1043,7 @@
                 } else {
                     closeSettingsModal();
                 }
-                showInfoModal(`Акаунт ${currentUser.lastname} ${currentUser.firstname} успішно синхронізовано! ✅`);
+                showInfoModal(`Акаунт ${formatUserFullDisplay(currentUser)} успішно синхронізовано! ✅`);
             } catch (_) {
                 targetMsg.textContent = "Помилка перевірки коду.";
                 targetMsg.className = "text-[11px] font-bold text-rose-600";
@@ -1025,14 +1167,14 @@
 
         function hasAdminRights() {
             if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname)) return true;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
             if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
             return currentUser.isAdmin === true;
         }
 
         function isSuperAdmin() {
             if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname)) return true;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
             if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
             return false;
         }
@@ -1065,66 +1207,52 @@
             return 'finished';
         }
 
+        // Якщо людина заходить через Telegram і ще не заповнила Ім'я та Прізвище — відкриваємо форму
         async function initTelegramAutoAuth() {
             if (!isTelegramMiniApp) return;
             document.getElementById('tg-badge').classList.remove('hidden');
 
             const tgKey = `tg_${tgUser.id}`;
-            const firstName = tgUser.first_name || 'Студент';
-            const lastName = tgUser.last_name || (tgUser.username ? `@${tgUser.username}` : 'Telegram');
-            const isOwner = SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id));
+            const rawUsername = tgUser.username ? String(tgUser.username).replace(/^@/, '') : '';
+            const isOwner = SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id)) || isSuperAdminNick(rawUsername);
+
+            tgPendingUserKey = tgKey;
+            tgPendingUsername = rawUsername;
+            tgPendingIsOwner = isOwner;
 
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
                 const existing = await res.json();
 
-                if (existing) {
+                if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
                     currentUser = {
-                        lastname: existing.lastname || lastName,
-                        firstname: existing.firstname || firstName,
+                        lastname: existing.lastname,
+                        firstname: existing.firstname,
                         nickname: existing.nickname || tgKey,
+                        username: existing.username || rawUsername,
                         tgId: tgUser.id,
-                        isAdmin: isOwner || isSuperAdminNick(existing.nickname) || existing.isAdmin === true
+                        isAdmin: isOwner || isSuperAdminNick(existing.nickname) || isSuperAdminNick(existing.username) || existing.isAdmin === true
                     };
-                } else {
-                    const profile = {
-                        lastname: lastName,
-                        firstname: firstName,
-                        nickname: tgKey,
-                        tgId: tgUser.id,
-                        tgUsername: tgUser.username || '',
-                        isAdmin: isOwner,
-                        authProvider: 'telegram'
-                    };
-                    await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(profile)
-                    });
-                    currentUser = {
-                        lastname: profile.lastname,
-                        firstname: profile.firstname,
-                        nickname: profile.nickname,
-                        tgId: tgUser.id,
-                        isAdmin: profile.isAdmin
-                    };
+                    localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                    renderAll();
+                    return;
                 }
-                localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+            } catch (_) {}
+
+            if (currentUser && currentUser.tgId === tgUser.id && currentUser.firstname && currentUser.lastname) {
                 renderAll();
-            } catch (_) {
-                currentUser = {
-                    lastname: lastName,
-                    firstname: firstName,
-                    nickname: tgKey,
-                    tgId: tgUser.id,
-                    isAdmin: isOwner
-                };
-                renderAll();
+                return;
             }
+
+            openTgProfileModal(false);
         }
 
         function checkAdminAndDo(actionCallback) {
             if (!currentUser) {
+                if (isTelegramMiniApp) {
+                    openTgProfileModal(false);
+                    return;
+                }
                 pendingAction = () => {
                     if (hasAdminRights()) actionCallback();
                     else showInfoModal("⛔ Редагувати може тільки адміністратор!");
@@ -1169,8 +1297,8 @@
 
         document.getElementById('register-form').onsubmit = async function(e) {
             e.preventDefault();
-            const lastname = document.getElementById('reg-lastname').value.trim();
             const firstname = document.getElementById('reg-firstname').value.trim();
+            const lastname = document.getElementById('reg-lastname').value.trim();
             const nickname = document.getElementById('reg-nickname').value.trim();
             const password = document.getElementById('reg-password').value;
 
@@ -1185,9 +1313,9 @@
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ lastname, firstname, nickname, password, isAdmin: isOwner })
+                    body: JSON.stringify({ firstname, lastname, nickname, username: nickname, password, isAdmin: isOwner })
                 });
-                currentUser = { lastname, firstname, nickname, isAdmin: isOwner };
+                currentUser = { firstname, lastname, nickname, username: nickname, isAdmin: isOwner };
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
                 closeAuthModal();
@@ -1205,10 +1333,11 @@
                 const user = await res.json();
                 if (user && user.password === password) {
                     currentUser = {
-                        lastname: user.lastname,
                         firstname: user.firstname,
+                        lastname: user.lastname,
                         nickname: user.nickname,
-                        isAdmin: isSuperAdminNick(user.nickname) || user.isAdmin === true
+                        username: user.username || user.nickname,
+                        isAdmin: isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || user.isAdmin === true
                     };
                     localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                     renderAll();
@@ -1230,6 +1359,7 @@
                 if (user) {
                     currentUser.lastname = user.lastname || currentUser.lastname;
                     currentUser.firstname = user.firstname || currentUser.firstname;
+                    currentUser.username = user.username || currentUser.username || '';
                 }
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
@@ -1238,7 +1368,7 @@
 
         function logoutUser() {
             if (isTelegramMiniApp) {
-                showInfoModal("У Telegram Mini App ви автоматично авторизовані через свій Telegram-акаунт.");
+                showInfoModal("У Telegram Mini App акаунт прив'язаний до вашого Telegram. Ви можете змінити ім'я чи прізвище кнопкою ✏️ або в налаштуваннях ⚙️.");
                 return;
             }
             currentUser = null;
@@ -1255,12 +1385,9 @@
             const addLessonBtn = document.getElementById('add-lesson-btn');
             const addServiceBtn = document.getElementById('add-service-btn');
 
-            if (currentUser) {
+            if (currentUser && (currentUser.firstname || currentUser.lastname)) {
                 const badge = isSuperAdmin() ? ' 👑' : (hasAdminRights() ? ' 🛡️' : '');
-                const label = isTelegramMiniApp
-                    ? `${currentUser.lastname} ${currentUser.firstname}${badge}`
-                    : `${currentUser.lastname} ${currentUser.firstname} (${currentUser.nickname})${badge}`;
-                nameSpan.innerText = label;
+                nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${badge}`;
                 statusDiv.classList.remove('hidden');
                 statusDiv.classList.add('flex');
                 loginBtn.classList.add('hidden');
@@ -1298,7 +1425,7 @@
                 }
                 container.innerHTML = '';
                 usersArr.forEach(u => {
-                    const isOwner = isSuperAdminNick(u.nickname) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
+                    const isOwner = isSuperAdminNick(u.nickname) || isSuperAdminNick(u.username) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
                     const isUserAdmin = isOwner || u.isAdmin === true;
                     let controlsHTML = '';
 
@@ -1319,11 +1446,12 @@
                             : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-500">Студент</span>`;
                     }
 
+                    const unameText = formatUsernameDisplay(u);
                     const card = document.createElement('div');
                     card.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2";
                     card.innerHTML = `
                         <div>
-                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.lastname)} ${escapeHtml(u.firstname)} <span class="text-blue-600">(@${escapeHtml(u.nickname)})</span></div>
+                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} <span class="text-blue-600">(${escapeHtml(unameText)})</span></div>
                             <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram ID: ' + escapeHtml(u.tgId) : 'Веб-акаунт'}</div>
                         </div>
                         <div>${controlsHTML}</div>
@@ -1373,7 +1501,7 @@
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
             if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
-            if (!currentUser) return;
+            if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
 
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
             await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
@@ -1415,7 +1543,7 @@
                         time: lesson.time,
                         subject: lesson.name,
                         count: list.length,
-                        students: list.map(s => `${s.lastname} ${s.firstname}`).join(', ')
+                        students: list.map(s => `${s.firstname} ${s.lastname}`).join(', ')
                     });
                 });
             }
@@ -1457,7 +1585,7 @@
                 (scheduleData[d] || []).forEach((lesson, idx) => {
                     const key = `${d}_${idx}_${lesson.name}`;
                     const list = attendanceData[key] || [];
-                    const names = list.map(s => `${s.lastname} ${s.firstname}`).join(', ');
+                    const names = list.map(s => `${s.firstname} ${s.lastname}`).join(', ');
                     lines.push(`"${daysNames[d]}";"${lesson.time}";"${lesson.name}";"${list.length}";"${names}"`);
                 });
             }
@@ -1479,14 +1607,14 @@
                 return;
             }
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            if (currentUser) {
+            if (currentUser && currentUser.firstname && currentUser.lastname) {
                 addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname);
             } else {
                 document.getElementById('manual-lesson-id').value = lessonKey;
                 document.getElementById('manual-day-idx').value = dayIndex;
                 document.getElementById('manual-lesson-idx').value = lessonIndex;
-                document.getElementById('manual-lastname').value = '';
                 document.getElementById('manual-firstname').value = '';
+                document.getElementById('manual-lastname').value = '';
                 document.getElementById('manual-attendance-modal').classList.remove('hidden');
             }
         }
@@ -1496,8 +1624,8 @@
             const lessonKey = document.getElementById('manual-lesson-id').value;
             const dayIdx = parseInt(document.getElementById('manual-day-idx').value, 10);
             const lessonIdx = parseInt(document.getElementById('manual-lesson-idx').value, 10);
-            const lastname = document.getElementById('manual-lastname').value.trim();
             const firstname = document.getElementById('manual-firstname').value.trim();
+            const lastname = document.getElementById('manual-lastname').value.trim();
             const lesson = (scheduleData[dayIdx] || [])[lessonIdx];
 
             if (!lesson || getLessonTimeStatus(dayIdx, lesson.time) !== 'active') {
@@ -1525,7 +1653,7 @@
                 renderAttendanceSection();
                 renderInlineJournal();
                 if (!silentIfAlreadyMarked) {
-                    showInfoModal(`Ви успішно відмітилися на парі як ${lastname} ${firstname}! ✅`);
+                    showInfoModal(`Ви успішно відмітилися на парі як ${firstname} ${lastname}! ✅`);
                 }
             } else if (!silentIfAlreadyMarked) {
                 showInfoModal("Ви вже відмітилися на цій парі!");
@@ -1539,7 +1667,7 @@
             container.innerHTML = students.length
                 ? students.map((st, idx) => `
                     <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-700">
-                        <span>${idx + 1}. ${escapeHtml(st.lastname)} ${escapeHtml(st.firstname)}</span>
+                        <span>${idx + 1}. ${escapeHtml(st.firstname)} ${escapeHtml(st.lastname)}</span>
                         <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Присутній</span>
                     </div>
                 `).join('')
@@ -1664,7 +1792,7 @@
                 date: untilDate,
                 showUntilLessonDate: untilDate,
                 completed: false,
-                author: `${currentUser.lastname} ${currentUser.firstname}`
+                author: `${currentUser.firstname} ${currentUser.lastname}`
             });
             saveCloudData();
             closeLessonHwModal();
@@ -2124,7 +2252,7 @@
                 text: textInput.value.trim(),
                 date: dateInput.value,
                 completed: false,
-                author: `${currentUser.lastname} ${currentUser.firstname}`
+                author: `${currentUser.firstname} ${currentUser.lastname}`
             });
             textInput.value = '';
             dateInput.value = '';
