@@ -221,7 +221,7 @@
 
                 <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
                     <span id="user-avatar-emoji">🎅</span> <span id="current-user-name">Гість</span>
-                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Змінити ім'я та прізвище" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">✏️</button>
+                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Змінити ім'я, прізвище та юзернейм" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">✏️</button>
                     <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Вийти</button>
                 </div>
 
@@ -373,13 +373,13 @@
         </div>
     </main>
 
-    <!-- МОДАЛЬНЕ ВІКНО ЗАПОВНЕННЯ / РЕДАГУВАННЯ ІМЕНІ, ПРІЗВИЩА ТА ЮЗЕРНЕЙМА (TG) -->
+    <!-- МОДАЛЬНЕ ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ -->
     <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div>
-                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">✈️ Акаунт Telegram</span>
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">✈️ Профіль акаунта</span>
                 <h3 id="tg-profile-title" class="text-lg font-extrabold text-slate-900">Вкажіть Ім'я та Прізвище</h3>
-                <p class="text-xs text-slate-500 mt-1">Ці дані відображатимуться в акаунті та під час відмічання на парах.</p>
+                <p class="text-xs text-slate-500 mt-1">Ці дані та ваш юзернейм Telegram відображатимуться в акаунті.</p>
             </div>
 
             <form id="tg-profile-form" class="space-y-3">
@@ -392,8 +392,8 @@
                     <input type="text" id="tg-profile-lastname" placeholder="Введіть прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
-                    <input type="text" id="tg-profile-username" readonly class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-100 text-slate-600">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм Telegram</label>
+                    <input type="text" id="tg-profile-username" placeholder="@username" class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500 text-slate-700">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" id="tg-profile-cancel-btn" onclick="closeTgProfileModal()" class="hidden px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
@@ -551,14 +551,14 @@
             </div>
             <form id="login-form" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Нікнейм</label>
-                    <input type="text" id="login-nickname" placeholder="Ваш нікнейм..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
+                    <input type="text" id="login-nickname" placeholder="@username або нік..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
                     <input type="password" id="login-password" placeholder="Пароль..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
-                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний нікнейм або пароль!</p>
+                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний юзернейм або пароль!</p>
                 <div class="pt-2 flex flex-col gap-2">
                     <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Увійти</button>
                     <button type="button" onclick="openAuthSyncBox()" class="text-xs text-emerald-700 hover:underline text-center font-bold cursor-pointer">🔗 Вхід за кодом синхронізації (ПК)</button>
@@ -588,14 +588,14 @@
                     <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Нікнейм (юзернейм)</label>
-                    <input type="text" id="reg-nickname" placeholder="Унікальний нікнейм..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
+                    <input type="text" id="reg-nickname" placeholder="@username..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
                     <input type="password" id="reg-password" placeholder="Створіть пароль..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
-                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">Такий нікнейм вже зайнятий!</p>
+                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">Такий юзернейм вже зайнятий!</p>
                 <div class="pt-2 flex flex-col gap-2">
                     <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Створити акаунт</button>
                     <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Вже є акаунт? Увійти</button>
@@ -751,6 +751,10 @@
             } catch (_) {}
         }
 
+        function sanitizeDbKey(str) {
+            return String(str || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_');
+        }
+
         function isSuperAdminNick(nick) {
             const clean = String(nick || '').replace(/^@/, '').trim();
             return SUPER_ADMIN_NICKS.includes(clean);
@@ -758,15 +762,18 @@
 
         function formatUsernameDisplay(user) {
             if (!user) return '';
-            if (user.username) return `@${String(user.username).replace(/^@/, '')}`;
-            return `@${user.nickname}`;
+            const raw = String(user.username || '').replace(/^@/, '').trim();
+            if (raw && !raw.startsWith('tg_')) return `@${raw}`;
+            const nick = String(user.nickname || '').replace(/^@/, '').trim();
+            if (nick && !nick.startsWith('tg_')) return `@${nick}`;
+            return '';
         }
 
         function formatUserFullDisplay(user) {
             if (!user) return 'Гість';
             const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
             const uname = formatUsernameDisplay(user);
-            if (fullName && uname) return `${fullName} (${uname})`;
+            if (fullName && uname) return `${fullName} ${uname}`;
             return fullName || uname || 'Гість';
         }
 
@@ -889,7 +896,7 @@
             document.getElementById('settings-modal').classList.add('hidden');
         }
 
-        // === ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ ДЛЯ TELEGRAM ===
+        // === ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ ===
         let tgPendingUserKey = null;
         let tgPendingUsername = '';
         let tgPendingIsOwner = false;
@@ -902,7 +909,7 @@
             const titleEl = document.getElementById('tg-profile-title');
 
             if (isEditingExisting && currentUser) {
-                titleEl.innerText = "Редагувати Ім'я та Прізвище";
+                titleEl.innerText = "Редагувати Ім'я, Прізвище та Юзернейм";
                 firstInput.value = currentUser.firstname || '';
                 lastInput.value = currentUser.lastname || '';
                 unameInput.value = formatUsernameDisplay(currentUser);
@@ -911,7 +918,7 @@
                 titleEl.innerText = "Вкажіть Ім'я та Прізвище";
                 firstInput.value = '';
                 lastInput.value = '';
-                unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : `@${tgPendingUserKey || 'tg_user'}`;
+                unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : '';
                 cancelBtn.classList.add('hidden');
             }
 
@@ -927,24 +934,25 @@
             e.preventDefault();
             const firstname = document.getElementById('tg-profile-firstname').value.trim();
             const lastname = document.getElementById('tg-profile-lastname').value.trim();
+            const cleanUsername = document.getElementById('tg-profile-username').value.replace(/^@/, '').trim();
             if (!firstname || !lastname) return;
 
-            const userKey = currentUser ? currentUser.nickname : (tgPendingUserKey || `tg_${Date.now()}`);
-            const rawUsername = currentUser
-                ? (currentUser.username || '')
-                : (tgPendingUsername || '');
+            const userKey = cleanUsername
+                ? sanitizeDbKey(cleanUsername)
+                : (currentUser ? sanitizeDbKey(currentUser.nickname) : (tgPendingUserKey || `user_${Date.now()}`));
+
             const isAdminFlag = currentUser
-                ? (hasAdminRights() || isSuperAdminNick(rawUsername) || isSuperAdminNick(userKey))
-                : (tgPendingIsOwner || isSuperAdminNick(rawUsername) || isSuperAdminNick(userKey));
+                ? (hasAdminRights() || isSuperAdminNick(cleanUsername) || isSuperAdminNick(userKey))
+                : (tgPendingIsOwner || isSuperAdminNick(cleanUsername) || isSuperAdminNick(userKey));
 
             const profileData = {
                 firstname,
                 lastname,
                 nickname: userKey,
-                username: rawUsername,
+                username: cleanUsername,
                 tgId: tgUser ? tgUser.id : (currentUser ? currentUser.tgId : null),
                 isAdmin: isAdminFlag,
-                authProvider: 'telegram',
+                authProvider: isTelegramMiniApp ? 'telegram' : 'web',
                 profileCompleted: true
             };
 
@@ -960,7 +968,7 @@
                 firstname,
                 lastname,
                 nickname: userKey,
-                username: rawUsername,
+                username: cleanUsername,
                 tgId: profileData.tgId,
                 isAdmin: isAdminFlag
             };
@@ -1207,44 +1215,51 @@
             return 'finished';
         }
 
-        // Якщо людина заходить через Telegram і ще не заповнила Ім'я та Прізвище — відкриваємо форму
+        // Якщо людина заходить через Telegram і ще не заповнила Ім'я та Прізвище (або акаунт видалений у базі) — відкриваємо форму
         async function initTelegramAutoAuth() {
-            if (!isTelegramMiniApp) return;
-            document.getElementById('tg-badge').classList.remove('hidden');
+            if (isTelegramMiniApp) {
+                document.getElementById('tg-badge').classList.remove('hidden');
+            }
 
-            const tgKey = `tg_${tgUser.id}`;
-            const rawUsername = tgUser.username ? String(tgUser.username).replace(/^@/, '') : '';
-            const isOwner = SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id)) || isSuperAdminNick(rawUsername);
+            const rawUsername = (tgUser && tgUser.username) ? String(tgUser.username).replace(/^@/, '').trim() : '';
+            const tgKey = rawUsername
+                ? sanitizeDbKey(rawUsername)
+                : (currentUser && currentUser.nickname ? sanitizeDbKey(currentUser.nickname) : null);
+
+            const isOwner = (tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
 
             tgPendingUserKey = tgKey;
             tgPendingUsername = rawUsername;
             tgPendingIsOwner = isOwner;
 
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
-                const existing = await res.json();
+            if (tgKey) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
+                    const existing = await res.json();
 
-                if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
-                    currentUser = {
-                        lastname: existing.lastname,
-                        firstname: existing.firstname,
-                        nickname: existing.nickname || tgKey,
-                        username: existing.username || rawUsername,
-                        tgId: tgUser.id,
-                        isAdmin: isOwner || isSuperAdminNick(existing.nickname) || isSuperAdminNick(existing.username) || existing.isAdmin === true
-                    };
-                    localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
-                    renderAll();
-                    return;
-                }
-            } catch (_) {}
-
-            if (currentUser && currentUser.tgId === tgUser.id && currentUser.firstname && currentUser.lastname) {
-                renderAll();
-                return;
+                    if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
+                        currentUser = {
+                            lastname: existing.lastname,
+                            firstname: existing.firstname,
+                            nickname: existing.nickname || tgKey,
+                            username: existing.username || rawUsername,
+                            tgId: tgUser ? tgUser.id : (existing.tgId || null),
+                            isAdmin: isOwner || isSuperAdminNick(existing.nickname) || isSuperAdminNick(existing.username) || existing.isAdmin === true
+                        };
+                        localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                        renderAll();
+                        return;
+                    }
+                } catch (_) {}
             }
 
-            openTgProfileModal(false);
+            // Якщо акаунту в базі немає або він видалений — скидаємо локальний кеш і відкриваємо вікно заповнення Ім'я та Прізвище
+            if (isTelegramMiniApp) {
+                currentUser = null;
+                localStorage.removeItem('tl_current_user');
+                renderAll();
+                openTgProfileModal(false);
+            }
         }
 
         function checkAdminAndDo(actionCallback) {
@@ -1299,7 +1314,8 @@
             e.preventDefault();
             const firstname = document.getElementById('reg-firstname').value.trim();
             const lastname = document.getElementById('reg-lastname').value.trim();
-            const nickname = document.getElementById('reg-nickname').value.trim();
+            const rawNick = document.getElementById('reg-nickname').value.replace(/^@/, '').trim();
+            const nickname = sanitizeDbKey(rawNick);
             const password = document.getElementById('reg-password').value;
 
             try {
@@ -1309,13 +1325,13 @@
                     document.getElementById('reg-error').classList.remove('hidden');
                     return;
                 }
-                const isOwner = isSuperAdminNick(nickname);
+                const isOwner = isSuperAdminNick(rawNick);
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ firstname, lastname, nickname, username: nickname, password, isAdmin: isOwner })
+                    body: JSON.stringify({ firstname, lastname, nickname, username: rawNick, password, isAdmin: isOwner })
                 });
-                currentUser = { firstname, lastname, nickname, username: nickname, isAdmin: isOwner };
+                currentUser = { firstname, lastname, nickname, username: rawNick, isAdmin: isOwner };
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
                 closeAuthModal();
@@ -1325,7 +1341,8 @@
 
         document.getElementById('login-form').onsubmit = async function(e) {
             e.preventDefault();
-            const nickname = document.getElementById('login-nickname').value.trim();
+            const rawNick = document.getElementById('login-nickname').value.replace(/^@/, '').trim();
+            const nickname = sanitizeDbKey(rawNick);
             const password = document.getElementById('login-password').value;
 
             try {
@@ -1336,7 +1353,7 @@
                         firstname: user.firstname,
                         lastname: user.lastname,
                         nickname: user.nickname,
-                        username: user.username || user.nickname,
+                        username: user.username || rawNick,
                         isAdmin: isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || user.isAdmin === true
                     };
                     localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
@@ -1351,16 +1368,15 @@
         };
 
         async function syncCurrentUserRights() {
-            if (!currentUser) return;
+            if (!currentUser || !currentUser.nickname) return;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
                 const user = await res.json();
-                currentUser.isAdmin = isSuperAdmin() || (user && user.isAdmin === true);
-                if (user) {
-                    currentUser.lastname = user.lastname || currentUser.lastname;
-                    currentUser.firstname = user.firstname || currentUser.firstname;
-                    currentUser.username = user.username || currentUser.username || '';
-                }
+                if (!user) return;
+                currentUser.isAdmin = isSuperAdmin() || (user.isAdmin === true);
+                currentUser.lastname = user.lastname || currentUser.lastname;
+                currentUser.firstname = user.firstname || currentUser.firstname;
+                currentUser.username = user.username || currentUser.username || '';
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
             } catch (_) {}
@@ -1368,7 +1384,7 @@
 
         function logoutUser() {
             if (isTelegramMiniApp) {
-                showInfoModal("У Telegram Mini App акаунт прив'язаний до вашого Telegram. Ви можете змінити ім'я чи прізвище кнопкою ✏️ або в налаштуваннях ⚙️.");
+                showInfoModal("У Telegram Mini App акаунт прив'язаний до вашого Telegram. Ви можете змінити ім'я, прізвище чи юзернейм кнопкою ✏️ або в налаштуваннях ⚙️.");
                 return;
             }
             currentUser = null;
@@ -1451,8 +1467,8 @@
                     card.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2";
                     card.innerHTML = `
                         <div>
-                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} <span class="text-blue-600">(${escapeHtml(unameText)})</span></div>
-                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram ID: ' + escapeHtml(u.tgId) : 'Веб-акаунт'}</div>
+                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} ${unameText ? `<span class="text-blue-600">${escapeHtml(unameText)}</span>` : ''}</div>
+                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Веб-акаунт'}</div>
                         </div>
                         <div>${controlsHTML}</div>
                     `;
@@ -1475,7 +1491,7 @@
 
         function deleteUserAccount(nickname) {
             if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
-            openConfirmModal(`Видалити акаунт @${nickname}?`, async function() {
+            openConfirmModal(`Видалити акаунт ${nickname}?`, async function() {
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, { method: 'DELETE' });
                 loadUsersForAdmin();
             });
