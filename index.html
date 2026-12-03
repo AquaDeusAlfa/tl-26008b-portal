@@ -47,9 +47,9 @@
             overflow: hidden;
         }
 
-        body.season-winter.snow-active .falling-layer.winter-snow,
-        body.season-spring .falling-layer.spring-leaves,
-        body.season-autumn .falling-layer.autumn-leaves {
+        body.particles-active.season-winter .falling-layer.winter-snow,
+        body.particles-active.season-spring .falling-layer.spring-leaves,
+        body.particles-active.season-autumn .falling-layer.autumn-leaves {
             display: block;
         }
 
@@ -169,7 +169,7 @@
         body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
     </style>
 </head>
-<body class="season-winter snow-active text-slate-800 min-h-screen flex flex-col antialiased">
+<body class="season-winter particles-active text-slate-800 min-h-screen flex flex-col antialiased">
     <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
     <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
     <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
@@ -211,8 +211,8 @@
             <div class="flex items-center gap-2 flex-wrap">
                 <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">✈️ Telegram Mini App</span>
 
-                <button id="snow-toggle-btn" onclick="toggleSnow()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 transition-all cursor-pointer">
-                    ❄️ Сніг: УВІМК
+                <button id="settings-btn" onclick="openSettingsModal()" aria-label="Налаштування" title="Налаштування" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
+                    ⚙️
                 </button>
 
                 <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition-all shadow-sm cursor-pointer">
@@ -372,7 +372,62 @@
         </div>
     </main>
 
-    <!-- МОДАЛЬНІ ВІКНА -->
+    <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУВАНЬ (⚙️) -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">⚙️ Налаштування</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-800">❄️ Літаючі частинки</div>
+                    <div class="text-[11px] text-slate-500">Сніг, листя та інші анімовані елементи</div>
+                </div>
+                <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">
+                    УВІМК
+                </button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-xs font-extrabold text-slate-800">🔗 Синхронізація акаунта</div>
+                        <div class="text-[11px] text-slate-500">Згенеруйте код тут і вставте на ПК, щоб увійти</div>
+                    </div>
+                    <button type="button" onclick="generateSyncCode()" class="btn-primary-season px-3 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">
+                        Синхронізація акаунта
+                    </button>
+                </div>
+
+                <div id="generated-code-box" class="hidden bg-white p-3 rounded-xl border border-blue-200 space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500">Ваш код синхронізації (діє 15 хв):</div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="generated-sync-code" class="text-base font-extrabold tracking-wider text-blue-700 select-all">------</span>
+                        <button type="button" onclick="copyGeneratedCode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer">Копіювати</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-200/70 space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-600">Вставити код на ПК:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="settings-sync-code-input" placeholder="Наприклад: TL-A1B2C3" class="flex-grow text-xs font-bold uppercase px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="redeemSyncCode(document.getElementById('settings-sync-code-input').value)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shrink-0">
+                            Увійти
+                        </button>
+                    </div>
+                    <p id="settings-sync-msg" class="text-[11px] font-semibold hidden"></p>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ІНШІ МОДАЛЬНІ ВІКНА -->
     <div id="lesson-hw-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div class="flex justify-between items-center mb-3">
@@ -465,25 +520,39 @@
                 <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний нікнейм або пароль!</p>
                 <div class="pt-2 flex flex-col gap-2">
                     <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Увійти</button>
+                    <button type="button" onclick="openAuthSyncBox()" class="text-xs text-emerald-700 hover:underline text-center font-bold cursor-pointer">🔗 Вхід за кодом синхронізації (ПК)</button>
                     <button type="button" onclick="switchToRegister()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Ще немає акаунта? Зареєструватися</button>
                 </div>
             </form>
+
+            <div id="auth-sync-box" class="space-y-3 hidden">
+                <p class="text-xs text-slate-500">Вставте код, згенерований у розділі «Синхронізація акаунта» (⚙️):</p>
+                <input type="text" id="modal-sync-code-input" placeholder="Наприклад: TL-A1B2C3" class="w-full text-sm font-bold uppercase px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                <p id="modal-sync-error" class="text-xs text-rose-600 font-semibold hidden"></p>
+                <div class="flex flex-col gap-2 pt-1">
+                    <button type="button" onclick="redeemSyncCode(document.getElementById('modal-sync-code-input').value, true)" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">
+                        Увійти за кодом
+                    </button>
+                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">← Назад до входу</button>
+                </div>
+            </div>
+
             <form id="register-form" class="space-y-3 hidden">
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
-                    <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
-                    <input type="text" id="reg-firstname" placeholder="Ваше ім'я..." required class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="text" id="reg-firstname" placeholder="Ваше ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Нікнейм</label>
-                    <input type="text" id="reg-nickname" placeholder="Унікальний нікнейм..." required class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="text" id="reg-nickname" placeholder="Унікальний нікнейм..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
-                    <input type="password" id="reg-password" placeholder="Створіть пароль..." required class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="password" id="reg-password" placeholder="Створіть пароль..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">Такий нікнейм вже зайнятий!</p>
                 <div class="pt-2 flex flex-col gap-2">
@@ -626,8 +695,7 @@
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
         const LESSON_DURATION_MINUTES = 80;
-        const SUPER_ADMIN_NICK = "Ivan";
-        // Можеш додати свій числовий Telegram ID сюди, щоб одразу мати адміна в TG:
+        const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
 
         const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -640,6 +708,10 @@
                 tgWebApp.expand();
                 if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor('#ffffff');
             } catch (_) {}
+        }
+
+        function isSuperAdminNick(nick) {
+            return SUPER_ADMIN_NICKS.includes(String(nick || ''));
         }
 
         function populateFallingLayer(layerId, icons, count) {
@@ -664,110 +736,178 @@
 
         const SEASON_CONFIGS = {
             winter: {
-                bodyClass: 'season-winter',
-                adminBadge: '❄️ Зима',
+                bodyClass: 'season-winter', adminBadge: '❄️ Зима',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🎄',
-                groupAccentClass: 'text-red-600',
-                avatarEmoji: '🎅',
-                scheduleTitle: 'Новорічний розклад занять',
-                scheduleIcon: '🎅',
+                brandIcon: '🎄', groupAccentClass: 'text-red-600', avatarEmoji: '🎅',
+                scheduleTitle: 'Новорічний розклад занять', scheduleIcon: '🎅',
                 scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                attendanceIcon: '🎄',
-                attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: '🎁',
-                servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                tasksIcon: '🧦',
-                tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: '❄️ ',
-                weekDenPrefix: '🎄 '
+                attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                tasksIcon: '🧦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
             },
             spring: {
-                bodyClass: 'season-spring',
-                adminBadge: '🌸 Весна',
+                bodyClass: 'season-spring', adminBadge: '🌸 Весна',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🌸',
-                groupAccentClass: 'text-emerald-600',
-                avatarEmoji: '🌷',
-                scheduleTitle: 'Весняний розклад занять',
-                scheduleIcon: '🌷',
+                brandIcon: '🌸', groupAccentClass: 'text-emerald-600', avatarEmoji: '🌷',
+                scheduleTitle: 'Весняний розклад занять', scheduleIcon: '🌷',
                 scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                attendanceIcon: '🌱',
-                attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
-                servicesIcon: '🌺',
-                servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                tasksIcon: '🌼',
-                tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: '🌸 ',
-                weekDenPrefix: '🌷 '
+                attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
+                servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                tasksIcon: '🌼', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
             },
             summer: {
-                bodyClass: 'season-summer',
-                adminBadge: '☀️ Літо',
+                bodyClass: 'season-summer', adminBadge: '☀️ Літо',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-amber-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '☀️',
-                groupAccentClass: 'text-amber-600',
-                avatarEmoji: '😎',
-                scheduleTitle: 'Літній розклад занять',
-                scheduleIcon: '☀️',
+                brandIcon: '☀️', groupAccentClass: 'text-amber-600', avatarEmoji: '😎',
+                scheduleTitle: 'Літній розклад занять', scheduleIcon: '☀️',
                 scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                attendanceIcon: '🌊',
-                attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
-                servicesIcon: '🌻',
-                servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                tasksIcon: '🏖️',
-                tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
-                weekNumPrefix: '☀️ ',
-                weekDenPrefix: '🌻 '
+                attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                tasksIcon: '🏖️', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
             },
             autumn: {
-                bodyClass: 'season-autumn',
-                adminBadge: '🍂 Осінь',
+                bodyClass: 'season-autumn', adminBadge: '🍂 Осінь',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-orange-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🍂',
-                groupAccentClass: 'text-orange-600',
-                avatarEmoji: '🍁',
-                scheduleTitle: 'Осінній розклад занять',
-                scheduleIcon: '🍂',
+                brandIcon: '🍂', groupAccentClass: 'text-orange-600', avatarEmoji: '🍁',
+                scheduleTitle: 'Осінній розклад занять', scheduleIcon: '🍂',
                 scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                attendanceIcon: '🍁',
-                attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
-                servicesIcon: '🎒',
-                servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                tasksIcon: '☕',
-                tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
-                weekNumPrefix: '🍂 ',
-                weekDenPrefix: '🍁 '
+                attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                tasksIcon: '☕', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
             },
             normal: {
-                bodyClass: 'season-normal',
-                adminBadge: '📚 Звичайний',
+                bodyClass: 'season-normal', adminBadge: '📚 Звичайний',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '📚',
-                groupAccentClass: 'text-blue-600',
-                avatarEmoji: '👤',
-                scheduleTitle: 'Розклад занять',
-                scheduleIcon: '📅',
+                brandIcon: '📚', groupAccentClass: 'text-blue-600', avatarEmoji: '👤',
+                scheduleTitle: 'Розклад занять', scheduleIcon: '📅',
                 scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
-                attendanceIcon: '✅',
-                attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: '🔗',
-                servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                tasksIcon: '📝',
-                tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: '📌 ',
-                weekDenPrefix: '📌 '
+                attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                tasksIcon: '📝', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
             }
         };
 
         let currentSeason = 'winter';
-        let snowEnabled = localStorage.getItem('tl_snow_enabled') !== 'false';
+        let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
         let congratsDismissed = false;
+
+        function updateParticlesUI() {
+            document.body.classList.toggle('particles-active', particlesEnabled);
+            const btn = document.getElementById('particles-toggle-btn');
+            if (btn) {
+                btn.innerText = particlesEnabled ? 'УВІМК' : 'ВИМК';
+                btn.className = particlesEnabled
+                    ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                    : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 hover:bg-slate-400 text-slate-800 cursor-pointer";
+            }
+        }
+
+        function toggleParticles() {
+            particlesEnabled = !particlesEnabled;
+            localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
+            updateParticlesUI();
+        }
+
+        function openSettingsModal() {
+            updateParticlesUI();
+            document.getElementById('settings-sync-msg').classList.add('hidden');
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        // === СИНХРОНІЗАЦІЯ АКАУНТА ДЛЯ ПК ЧЕРЕЗ КОД ===
+        async function generateSyncCode() {
+            if (!currentUser) {
+                showInfoModal("Спочатку увійдіть у свій акаунт, щоб згенерувати код синхронізації!");
+                return;
+            }
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "TL-";
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const payload = {
+                user: currentUser,
+                createdAt: Date.now(),
+                expiresAt: Date.now() + 15 * 60 * 1000
+            };
+            try {
+                await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                document.getElementById('generated-sync-code').innerText = code;
+                document.getElementById('generated-code-box').classList.remove('hidden');
+            } catch (_) {
+                showInfoModal("Не вдалося згенерувати код. Перевірте з'єднання з інтернетом.");
+            }
+        }
+
+        function copyGeneratedCode() {
+            const code = document.getElementById('generated-sync-code').innerText.trim();
+            if (!code || code === '------') return;
+            navigator.clipboard.writeText(code).then(() => {
+                showInfoModal(`Код ${code} скопійовано!`);
+            });
+        }
+
+        async function redeemSyncCode(rawCode, fromAuthModal = false) {
+            const code = String(rawCode || '').trim().toUpperCase();
+            const targetMsg = fromAuthModal
+                ? document.getElementById('modal-sync-error')
+                : document.getElementById('settings-sync-msg');
+
+            if (!code) {
+                targetMsg.textContent = "Введіть код синхронізації.";
+                targetMsg.className = "text-[11px] font-bold text-rose-600";
+                targetMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`);
+                const data = await res.json();
+                if (!data || !data.user || (data.expiresAt && Date.now() > data.expiresAt)) {
+                    targetMsg.textContent = "Код недійсний або час його дії вийшов.";
+                    targetMsg.className = "text-[11px] font-bold text-rose-600";
+                    targetMsg.classList.remove('hidden');
+                    return;
+                }
+
+                const syncedUser = Object.assign({}, data.user, {
+                    isAdmin: isSuperAdminNick(data.user.nickname) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
+                });
+                currentUser = syncedUser;
+                localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+
+                await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, { method: 'DELETE' });
+
+                renderAll();
+                if (fromAuthModal) {
+                    closeAuthModal();
+                } else {
+                    closeSettingsModal();
+                }
+                showInfoModal(`Акаунт ${currentUser.lastname} ${currentUser.firstname} успішно синхронізовано! ✅`);
+            } catch (_) {
+                targetMsg.textContent = "Помилка перевірки коду.";
+                targetMsg.className = "text-[11px] font-bold text-rose-600";
+                targetMsg.classList.remove('hidden');
+            }
+        }
 
         function updateAdminSeasonButtonsUI() {
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
@@ -806,25 +946,10 @@
             document.getElementById('tasks-icon-badge').className = cfg.tasksIconBadgeClass;
             document.getElementById('tasks-icon-badge').innerText = cfg.tasksIcon;
 
-            const snowBtn = document.getElementById('snow-toggle-btn');
-            if (currentSeason === 'winter') {
-                snowBtn.classList.remove('hidden');
-                snowBtn.innerText = snowEnabled ? '❄️ Сніг: УВІМК' : '❄️ Сніг: ВИМК';
-                document.body.classList.toggle('snow-active', snowEnabled);
-            } else {
-                snowBtn.classList.add('hidden');
-                document.body.classList.remove('snow-active');
-            }
-
+            updateParticlesUI();
             updateWeekBadge();
             updateAdminSeasonButtonsUI();
             updateNewYearCountdown();
-        }
-
-        function toggleSnow() {
-            snowEnabled = !snowEnabled;
-            localStorage.setItem('tl_snow_enabled', String(snowEnabled));
-            applySeasonUI();
         }
 
         async function adminSetSeason(seasonKey) {
@@ -900,14 +1025,14 @@
 
         function hasAdminRights() {
             if (!currentUser) return false;
-            if (currentUser.nickname === SUPER_ADMIN_NICK) return true;
+            if (isSuperAdminNick(currentUser.nickname)) return true;
             if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
             return currentUser.isAdmin === true;
         }
 
         function isSuperAdmin() {
             if (!currentUser) return false;
-            if (currentUser.nickname === SUPER_ADMIN_NICK) return true;
+            if (isSuperAdminNick(currentUser.nickname)) return true;
             if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
             return false;
         }
@@ -940,7 +1065,6 @@
             return 'finished';
         }
 
-        // Автоматичний вхід у Telegram Mini App без введення логіну/пароля
         async function initTelegramAutoAuth() {
             if (!isTelegramMiniApp) return;
             document.getElementById('tg-badge').classList.remove('hidden');
@@ -960,7 +1084,7 @@
                         firstname: existing.firstname || firstName,
                         nickname: existing.nickname || tgKey,
                         tgId: tgUser.id,
-                        isAdmin: isOwner || existing.isAdmin === true
+                        isAdmin: isOwner || isSuperAdminNick(existing.nickname) || existing.isAdmin === true
                     };
                 } else {
                     const profile = {
@@ -1015,18 +1139,31 @@
             actionCallback();
         }
 
-        function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
+        function openAuthModal() {
+            switchToLogin();
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
         function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); pendingAction = null; }
+
+        function openAuthSyncBox() {
+            document.getElementById('auth-modal-title').innerText = "🔗 Вхід за кодом синхронізації";
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('modal-sync-error').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.remove('hidden');
+        }
 
         function switchToRegister() {
             document.getElementById('auth-modal-title').innerText = "📝 Реєстрація акаунта";
             document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.add('hidden');
             document.getElementById('register-form').classList.remove('hidden');
         }
 
         function switchToLogin() {
             document.getElementById('auth-modal-title').innerText = "🔐 Вхід в систему";
             document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.add('hidden');
             document.getElementById('login-form').classList.remove('hidden');
         }
 
@@ -1044,7 +1181,7 @@
                     document.getElementById('reg-error').classList.remove('hidden');
                     return;
                 }
-                const isOwner = nickname === SUPER_ADMIN_NICK;
+                const isOwner = isSuperAdminNick(nickname);
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -1071,7 +1208,7 @@
                         lastname: user.lastname,
                         firstname: user.firstname,
                         nickname: user.nickname,
-                        isAdmin: user.nickname === SUPER_ADMIN_NICK || user.isAdmin === true
+                        isAdmin: isSuperAdminNick(user.nickname) || user.isAdmin === true
                     };
                     localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                     renderAll();
@@ -1089,10 +1226,11 @@
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
                 const user = await res.json();
-                if (!user) return;
-                currentUser.isAdmin = isSuperAdmin() || user.isAdmin === true;
-                currentUser.lastname = user.lastname || currentUser.lastname;
-                currentUser.firstname = user.firstname || currentUser.firstname;
+                currentUser.isAdmin = isSuperAdmin() || (user && user.isAdmin === true);
+                if (user) {
+                    currentUser.lastname = user.lastname || currentUser.lastname;
+                    currentUser.firstname = user.firstname || currentUser.firstname;
+                }
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
             } catch (_) {}
@@ -1160,7 +1298,7 @@
                 }
                 container.innerHTML = '';
                 usersArr.forEach(u => {
-                    const isOwner = u.nickname === SUPER_ADMIN_NICK || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
+                    const isOwner = isSuperAdminNick(u.nickname) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
                     const isUserAdmin = isOwner || u.isAdmin === true;
                     let controlsHTML = '';
 
@@ -1208,7 +1346,7 @@
         }
 
         function deleteUserAccount(nickname) {
-            if (!isSuperAdmin() || nickname === SUPER_ADMIN_NICK) return;
+            if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
             openConfirmModal(`Видалити акаунт @${nickname}?`, async function() {
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, { method: 'DELETE' });
                 loadUsersForAdmin();
@@ -1226,13 +1364,22 @@
             });
         }
 
-        // === ВІДМІЧАННЯ ТА ВБУДОВАНИЙ ЖУРНАЛ ===
+        // === ВІДМІЧАННЯ, АВТО-ВІДМІТКА В ТГ ТА ВБУДОВАНИЙ ЖУРНАЛ ===
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
-        let activeAttendanceTab = 'marks';
+
+        async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
+            if (!isTelegramMiniApp) return;
+            const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
+            if (!lesson) return;
+            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
+            if (!currentUser) return;
+
+            const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
+            await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
+        }
 
         function switchAttendanceTab(tab) {
-            activeAttendanceTab = tab;
             const tabMarks = document.getElementById('tab-marks');
             const tabJournal = document.getElementById('tab-journal');
             const secMarks = document.getElementById('attendance-section');
@@ -1367,7 +1514,7 @@
 
         function closeManualModal() { document.getElementById('manual-attendance-modal').classList.add('hidden'); }
 
-        async function addStudentToAttendance(lessonKey, lastname, firstname) {
+        async function addStudentToAttendance(lessonKey, lastname, firstname, silentIfAlreadyMarked = false) {
             if (!attendanceData[lessonKey]) attendanceData[lessonKey] = [];
             const exists = attendanceData[lessonKey].some(
                 s => s.lastname.toLowerCase() === lastname.toLowerCase() && s.firstname.toLowerCase() === firstname.toLowerCase()
@@ -1377,8 +1524,10 @@
                 await saveCloudData();
                 renderAttendanceSection();
                 renderInlineJournal();
-                showInfoModal(`Ви успішно відмітилися на парі як ${lastname} ${firstname}! ✅`);
-            } else {
+                if (!silentIfAlreadyMarked) {
+                    showInfoModal(`Ви успішно відмітилися на парі як ${lastname} ${firstname}! ✅`);
+                }
+            } else if (!silentIfAlreadyMarked) {
                 showInfoModal("Ви вже відмітилися на цій парі!");
             }
         }
@@ -1694,7 +1843,7 @@
                             <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
                             <button onclick="openLessonHwModal('${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-bold rounded-xl cursor-pointer">📝 ДЗ</button>
                             <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
+                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
                             ${adminButtons}
                         </div>
                     </div>
