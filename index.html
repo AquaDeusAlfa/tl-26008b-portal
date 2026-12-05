@@ -340,8 +340,9 @@
             </div>
         </div>
 
-        <!-- ДОМАШНІ ЗАВДАННЯ -->
+        <!-- ПРАВА КОЛОНКА: ДОМАШНІ ЗАВДАННЯ + ВИКЛАДАЧІ -->
         <div class="space-y-6">
+            <!-- ДОМАШНІ ЗАВДАННЯ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
@@ -368,10 +369,126 @@
                         <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer active:scale-95 shrink-0">Додати</button>
                     </div>
                 </form>
-                <div id="tasks-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+                <div id="tasks-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- ВИКЛАДАЧІ -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex justify-between items-center gap-2 mb-3">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">👨‍🏫</span> Викладачі
+                    </h3>
+                    <button id="add-teacher-btn" onclick="checkAdminAndDo(openTeacherModal)" class="hidden btn-primary-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
+                        + Додати
+                    </button>
+                </div>
+
+                <div class="mb-3.5">
+                    <input type="text" id="teacher-search-input" oninput="renderTeachers()" placeholder="🔍 Пошук за ПІБ або предметом..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div id="teachers-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </main>
+
+    <!-- МОДАЛЬНЕ ВІКНО ДОДАВАННЯ / РЕДАГУВАННЯ ВИКЛАДАЧА -->
+    <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="teacher-modal-title" class="text-lg font-extrabold text-slate-900">👨‍🏫 Додати викладача</h3>
+                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
+            </div>
+            <form id="teacher-form" class="space-y-3.5">
+                <input type="hidden" id="teacher-edit-index">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище *</label>
+                        <input type="text" id="teacher-lastname" placeholder="Братішко" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я *</label>
+                        <input type="text" id="teacher-firstname" placeholder="В'ячеслав" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">По-батькові</label>
+                        <input type="text" id="teacher-middlename" placeholder="В'ячеславович" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Номер телефону</label>
+                        <input type="tel" id="teacher-phone" placeholder="+380 (XX) XXX-XX-XX" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Email / Пошта</label>
+                        <input type="email" id="teacher-email" placeholder="teacher@nubip.edu.ua" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Посада / Ступінь</label>
+                        <input type="text" id="teacher-position" placeholder="Доцент, к.т.н. / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Кафедра / Кабінет</label>
+                        <input type="text" id="teacher-department" placeholder="Каф. транспортних технологій, 202 к.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <!-- ВИБІР ПРЕДМЕТІВ: ІСНУЮЧІ + ВРУЧНУ -->
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                    <label class="block text-xs font-extrabold text-slate-700">📚 Які предмети веде викладач:</label>
+                    <p class="text-[11px] text-slate-500">Натисніть на існуючі предмети зі списку або впишіть власний нижче:</p>
+
+                    <div id="teacher-existing-subjects-box" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1"></div>
+
+                    <div class="flex gap-2 pt-1">
+                        <input type="text" id="teacher-custom-subject-input" placeholder="Вписати предмет вручну..." class="flex-grow text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="addCustomSubjectToTeacher()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">+ Додати</button>
+                    </div>
+
+                    <div id="teacher-selected-subjects-wrap" class="pt-1.5 border-t border-slate-200/70">
+                        <div class="text-[11px] font-bold text-slate-500 mb-1">Обрані предмети:</div>
+                        <div id="teacher-selected-subjects-list" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Додаткова інформація (Telegram, консультації тощо)</label>
+                    <textarea id="teacher-notes" rows="2" placeholder="Наприклад: Консультації щосереди о 14:00, Telegram @..." class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeTeacherModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ПЕРЕГЛЯДУ КАРТКИ ВИКЛАДАЧА -->
+    <div id="teacher-view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-start gap-2">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 mb-1">👨‍🏫 Картка викладача</span>
+                    <h3 id="tv-fullname" class="text-lg font-extrabold text-slate-900">ПІБ викладача</h3>
+                    <p id="tv-position" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+                </div>
+                <button onclick="closeTeacherViewModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
+            </div>
+
+            <div id="tv-details" class="space-y-2.5 text-xs"></div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeTeacherViewModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
+            </div>
+        </div>
+    </div>
 
     <!-- МОДАЛЬНЕ ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ -->
     <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
@@ -808,6 +925,7 @@
                 attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
                 tasksIcon: '🧦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
             },
             spring: {
@@ -820,6 +938,7 @@
                 attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
                 servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 tasksIcon: '🌼', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👩‍🏫', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
             },
             summer: {
@@ -832,6 +951,7 @@
                 attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
                 servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 tasksIcon: '🏖️', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
             },
             autumn: {
@@ -844,6 +964,7 @@
                 attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
                 servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
                 tasksIcon: '☕', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                teachersIcon: '🎓', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
                 weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
             },
             normal: {
@@ -856,6 +977,7 @@
                 attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 tasksIcon: '📝', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
             }
         };
@@ -1096,6 +1218,12 @@
             document.getElementById('tasks-icon-badge').className = cfg.tasksIconBadgeClass;
             document.getElementById('tasks-icon-badge').innerText = cfg.tasksIcon;
 
+            const teachersIconBadge = document.getElementById('teachers-icon-badge');
+            if (teachersIconBadge) {
+                teachersIconBadge.className = cfg.teachersIconBadgeClass;
+                teachersIconBadge.innerText = cfg.teachersIcon;
+            }
+
             updateParticlesUI();
             updateWeekBadge();
             updateAdminSeasonButtonsUI();
@@ -1215,7 +1343,6 @@
             return 'finished';
         }
 
-        // Якщо людина заходить через Telegram і ще не заповнила Ім'я та Прізвище (або акаунт видалений у базі) — відкриваємо форму
         async function initTelegramAutoAuth() {
             if (isTelegramMiniApp) {
                 document.getElementById('tg-badge').classList.remove('hidden');
@@ -1253,7 +1380,6 @@
                 } catch (_) {}
             }
 
-            // Якщо акаунту в базі немає або він видалений — скидаємо локальний кеш і відкриваємо вікно заповнення Ім'я та Прізвище
             if (isTelegramMiniApp) {
                 currentUser = null;
                 localStorage.removeItem('tl_current_user');
@@ -1400,6 +1526,7 @@
             const adminBtn = document.getElementById('admin-panel-btn');
             const addLessonBtn = document.getElementById('add-lesson-btn');
             const addServiceBtn = document.getElementById('add-service-btn');
+            const addTeacherBtn = document.getElementById('add-teacher-btn');
 
             if (currentUser && (currentUser.firstname || currentUser.lastname)) {
                 const badge = isSuperAdmin() ? ' 👑' : (hasAdminRights() ? ' 🛡️' : '');
@@ -1418,6 +1545,7 @@
             adminBtn.classList.toggle('hidden', !showAdmin);
             addLessonBtn.classList.toggle('hidden', !showAdmin);
             addServiceBtn.classList.toggle('hidden', !showAdmin);
+            if (addTeacherBtn) addTeacherBtn.classList.toggle('hidden', !showAdmin);
             applySeasonUI();
         }
 
@@ -1713,6 +1841,12 @@
             });
         };
 
+        window.copyTextValue = function(text, label = "Скопійовано") {
+            navigator.clipboard.writeText(text).then(() => {
+                showInfoModal(`${label}: ${text} ✅`);
+            });
+        };
+
         const defaultSchedule = {
             1: [
                 { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
@@ -1749,14 +1883,33 @@
             { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
         ];
 
+        const defaultTeachers = [
+            { lastname: "Братішко", firstname: "В'ячеслав", middlename: "В'ячеславович", phone: "", email: "", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"], notes: "" },
+            { lastname: "Ляшенко", firstname: "Я.Г.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
+            { lastname: "Сокульський", firstname: "О.Є.", middlename: "", phone: "", email: "", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
+            { lastname: "Савченко", firstname: "Л.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 308 к.11", subjects: ["Інформаційні технології у логістиці"], notes: "" },
+            { lastname: "Степанович", firstname: "О.В.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 205 к.11", subjects: ["Транспортні засоби"], notes: "" },
+            { lastname: "Бурмак", firstname: "А.С.", middlename: "", phone: "", email: "", position: "Викладач (практичні)", department: "205 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
+            { lastname: "Пузаренко", firstname: "Я.В.", middlename: "", phone: "", email: "", position: "Лектор", department: "202 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
+            { lastname: "Вербицький", firstname: "С.О.", middlename: "", phone: "", email: "", position: "Викладач", department: "Спортзал", subjects: ["Фізичне виховання"], notes: "" },
+            { lastname: "Сорокіна", firstname: "Т.М.", middlename: "", phone: "", email: "", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"], notes: "" },
+            { lastname: "Колєснік", firstname: "І.В.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "360 к.11", subjects: ["Вступ до фаху"], notes: "" },
+            { lastname: "Василенко-Пащенко", firstname: "О.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.111", subjects: ["Економічна теорія"], notes: "" },
+            { lastname: "Гуща", firstname: "І.О.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "317 к.11", subjects: ["Економічна теорія"], notes: "" },
+            { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
+        ];
+
         let scheduleData = defaultSchedule;
         let servicesData = defaultServices;
         let tasks = [];
+        let teachersData = defaultTeachers;
+        let modalSelectedTeacherSubjects = [];
 
         function getAllSubjects() {
             const set = new Set();
             Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l && l.name && set.add(l.name)));
             (tasks || []).forEach(t => t && t.subject && set.add(t.subject));
+            (teachersData || []).forEach(tc => Array.isArray(tc.subjects) && tc.subjects.forEach(s => s && set.add(s)));
             return Array.from(set);
         }
 
@@ -1773,6 +1926,272 @@
             if (Array.from(taskSubjectSelect.options).some(o => o.value === prevTaskSubject)) taskSubjectSelect.value = prevTaskSubject;
             if (Array.from(filterSelect.options).some(o => o.value === prevFilter)) filterSelect.value = prevFilter;
         }
+
+        // === РОЗДІЛ «ВИКЛАДАЧІ» ===
+        function formatTeacherFullName(t) {
+            return [t.lastname, t.firstname, t.middlename].filter(Boolean).join(' ').trim();
+        }
+
+        function renderTeachers() {
+            const container = document.getElementById('teachers-list');
+            if (!container) return;
+            const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
+            const canEdit = hasAdminRights();
+
+            const indexed = (teachersData || []).map((t, idx) => ({ t, idx }));
+            const filtered = query
+                ? indexed.filter(({ t }) => {
+                    const full = formatTeacherFullName(t).toLowerCase();
+                    const subs = (t.subjects || []).join(' ').toLowerCase();
+                    const dept = (t.department || '').toLowerCase();
+                    const pos = (t.position || '').toLowerCase();
+                    return full.includes(query) || subs.includes(query) || dept.includes(query) || pos.includes(query);
+                })
+                : indexed;
+
+            if (!filtered.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Викладачів не знайдено</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach(({ t, idx }) => {
+                const fullName = formatTeacherFullName(t);
+                const subjectsArr = Array.isArray(t.subjects) ? t.subjects : [];
+                const subjectsBadges = subjectsArr.length
+                    ? subjectsArr.map(s => `<span class="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-md break-words">${escapeHtml(s)}</span>`).join(' ')
+                    : `<span class="text-[10px] text-slate-400">Предмети не вказано</span>`;
+
+                const phoneHTML = t.phone
+                    ? `<div class="flex items-center gap-1.5 mt-1.5">
+                           <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">📞 ${escapeHtml(t.phone)}</a>
+                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
+                       </div>`
+                    : '';
+
+                const adminControls = canEdit ? `
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="checkAdminAndDo(() => editTeacher(${idx}))" title="Редагувати" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
+                        <button onclick="checkAdminAndDo(() => deleteTeacher(${idx}))" title="Видалити" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">×</button>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = "p-3.5 rounded-2xl border border-slate-200/80 bg-white/80 hover:border-indigo-300 hover:bg-indigo-50/20 transition-all space-y-2";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="min-w-0 flex-grow cursor-pointer" onclick="openTeacherViewModal(${idx})">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 hover:text-indigo-700 transition-colors break-words">${escapeHtml(fullName)}</h4>
+                            ${(t.position || t.department) ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml([t.position, t.department].filter(Boolean).join(' • '))}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="openTeacherViewModal(${idx})" title="Детальніше" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 cursor-pointer">ℹ️ Інфо</button>
+                            ${adminControls}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1">${subjectsBadges}</div>
+                    ${phoneHTML}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openTeacherViewModal(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            document.getElementById('tv-fullname').innerText = formatTeacherFullName(t);
+            document.getElementById('tv-position').innerText = [t.position, t.department].filter(Boolean).join(' • ') || 'Викладач кафедри';
+
+            const subjectsHTML = (t.subjects && t.subjects.length)
+                ? t.subjects.map(s => `<span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">${escapeHtml(s)}</span>`).join(' ')
+                : '<span class="text-slate-400">Не вказано</span>';
+
+            document.getElementById('tv-details').innerHTML = `
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500">📚 Предмети:</div>
+                    <div class="flex flex-wrap gap-1.5">${subjectsHTML}</div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-2">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="font-bold text-slate-600">📞 Телефон:</span>
+                        ${t.phone
+                            ? `<div class="flex items-center gap-1.5">
+                                   <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="font-extrabold text-emerald-700 hover:underline">${escapeHtml(t.phone)}</a>
+                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
+                               </div>`
+                            : '<span class="text-slate-400">Не вказано</span>'}
+                    </div>
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="font-bold text-slate-600">✉️ Пошта:</span>
+                        ${t.email
+                            ? `<a href="mailto:${escapeHtml(t.email)}" class="font-bold text-blue-600 hover:underline break-all">${escapeHtml(t.email)}</a>`
+                            : '<span class="text-slate-400">Не вказано</span>'}
+                    </div>
+                </div>
+                ${t.notes ? `
+                    <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-200/70">
+                        <div class="text-[11px] font-bold text-amber-800 mb-1">📝 Нотатки / Консультації:</div>
+                        <div class="text-slate-700 whitespace-pre-line break-words">${escapeHtml(t.notes)}</div>
+                    </div>
+                ` : ''}
+            `;
+            document.getElementById('teacher-view-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherViewModal() {
+            document.getElementById('teacher-view-modal').classList.add('hidden');
+        }
+
+        function openTeacherByShortName(shortTeacherName) {
+            const clean = String(shortTeacherName || '').trim().toLowerCase();
+            if (!clean) return;
+            const surnamePart = clean.split(/[\s-]+/)[0];
+            const foundIdx = (teachersData || []).findIndex(t => {
+                const full = formatTeacherFullName(t).toLowerCase();
+                return full.includes(surnamePart) || surnamePart.includes((t.lastname || '').toLowerCase());
+            });
+            if (foundIdx !== -1) {
+                openTeacherViewModal(foundIdx);
+            } else {
+                showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
+            }
+        }
+
+        function renderTeacherSubjectPickerUI() {
+            const allSubjects = getAllSubjects();
+            const existingBox = document.getElementById('teacher-existing-subjects-box');
+            const selectedList = document.getElementById('teacher-selected-subjects-list');
+
+            existingBox.innerHTML = allSubjects.length
+                ? allSubjects.map(subj => {
+                    const isSelected = modalSelectedTeacherSubjects.includes(subj);
+                    return `
+                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')"
+                            class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-left ${isSelected
+                                ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
+                                : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'}">
+                            ${isSelected ? '✓ ' : '+ '}${escapeHtml(subj)}
+                        </button>
+                    `;
+                }).join('')
+                : `<span class="text-[11px] text-slate-400">У розкладі ще немає предметів</span>`;
+
+            selectedList.innerHTML = modalSelectedTeacherSubjects.length
+                ? modalSelectedTeacherSubjects.map(subj => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                        ${escapeHtml(subj)}
+                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
+                    </span>
+                `).join('')
+                : `<span class="text-[11px] text-slate-400">Жодного предмета не обрано</span>`;
+        }
+
+        function toggleTeacherSubjectChoice(subjectName) {
+            const idx = modalSelectedTeacherSubjects.indexOf(subjectName);
+            if (idx === -1) modalSelectedTeacherSubjects.push(subjectName);
+            else modalSelectedTeacherSubjects.splice(idx, 1);
+            renderTeacherSubjectPickerUI();
+        }
+
+        function removeTeacherSubjectChoice(subjectName) {
+            modalSelectedTeacherSubjects = modalSelectedTeacherSubjects.filter(s => s !== subjectName);
+            renderTeacherSubjectPickerUI();
+        }
+
+        function addCustomSubjectToTeacher() {
+            const input = document.getElementById('teacher-custom-subject-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!modalSelectedTeacherSubjects.includes(val)) {
+                modalSelectedTeacherSubjects.push(val);
+            }
+            input.value = '';
+            renderTeacherSubjectPickerUI();
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-modal-title').innerText = "👨‍🏫 Додати викладача";
+            document.getElementById('teacher-edit-index').value = "";
+            document.getElementById('teacher-lastname').value = "";
+            document.getElementById('teacher-firstname').value = "";
+            document.getElementById('teacher-middlename').value = "";
+            document.getElementById('teacher-phone').value = "";
+            document.getElementById('teacher-email').value = "";
+            document.getElementById('teacher-position').value = "";
+            document.getElementById('teacher-department').value = "";
+            document.getElementById('teacher-notes').value = "";
+            document.getElementById('teacher-custom-subject-input').value = "";
+            modalSelectedTeacherSubjects = [];
+            renderTeacherSubjectPickerUI();
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function editTeacher(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            document.getElementById('teacher-modal-title').innerText = "✏️ Редагувати викладача";
+            document.getElementById('teacher-edit-index').value = index;
+            document.getElementById('teacher-lastname').value = t.lastname || "";
+            document.getElementById('teacher-firstname').value = t.firstname || "";
+            document.getElementById('teacher-middlename').value = t.middlename || "";
+            document.getElementById('teacher-phone').value = t.phone || "";
+            document.getElementById('teacher-email').value = t.email || "";
+            document.getElementById('teacher-position').value = t.position || "";
+            document.getElementById('teacher-department').value = t.department || "";
+            document.getElementById('teacher-notes').value = t.notes || "";
+            document.getElementById('teacher-custom-subject-input').value = "";
+            modalSelectedTeacherSubjects = Array.isArray(t.subjects) ? [...t.subjects] : [];
+            renderTeacherSubjectPickerUI();
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        function deleteTeacher(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            openConfirmModal(`Видалити викладача «${formatTeacherFullName(t)}» зі списку?`, function() {
+                teachersData.splice(index, 1);
+                saveCloudData();
+                updateSubjectSelects();
+                renderTeachers();
+            });
+        }
+
+        document.getElementById('teacher-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!hasAdminRights()) return;
+
+            const pendingCustom = document.getElementById('teacher-custom-subject-input').value.trim();
+            if (pendingCustom && !modalSelectedTeacherSubjects.includes(pendingCustom)) {
+                modalSelectedTeacherSubjects.push(pendingCustom);
+            }
+
+            const editIndex = document.getElementById('teacher-edit-index').value;
+            const teacherObj = {
+                lastname: document.getElementById('teacher-lastname').value.trim(),
+                firstname: document.getElementById('teacher-firstname').value.trim(),
+                middlename: document.getElementById('teacher-middlename').value.trim(),
+                phone: document.getElementById('teacher-phone').value.trim(),
+                email: document.getElementById('teacher-email').value.trim(),
+                position: document.getElementById('teacher-position').value.trim(),
+                department: document.getElementById('teacher-department').value.trim(),
+                subjects: [...modalSelectedTeacherSubjects],
+                notes: document.getElementById('teacher-notes').value.trim()
+            };
+
+            if (!teacherObj.lastname || !teacherObj.firstname) return;
+
+            if (editIndex !== "") teachersData[Number(editIndex)] = teacherObj;
+            else teachersData.push(teacherObj);
+
+            saveCloudData();
+            closeTeacherModal();
+            updateSubjectSelects();
+            renderTeachers();
+        };
 
         function getActiveLessonHomework(subjectName) {
             const today = getTodayIsoDate();
@@ -1838,6 +2257,7 @@
                     if (data.schedule) scheduleData = data.schedule;
                     if (data.services) servicesData = data.services;
                     if (data.tasks) tasks = data.tasks;
+                    if (Array.isArray(data.teachers)) teachersData = data.teachers;
                     if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
                     else if (typeof data.winterMode === 'boolean') currentSeason = data.winterMode ? 'winter' : 'normal';
 
@@ -1875,6 +2295,7 @@
                         schedule: scheduleData,
                         services: servicesData,
                         tasks: tasks,
+                        teachers: teachersData,
                         siteSeason: currentSeason,
                         attendance: attendanceData,
                         attendanceWeekId: storedWeekId
@@ -1897,6 +2318,7 @@
             renderInlineJournal();
             renderServices();
             renderTasks();
+            renderTeachers();
         }
 
         const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
@@ -1980,7 +2402,9 @@
                                     <h4 class="text-sm font-bold text-slate-900">${escapeHtml(lesson.name)}</h4>
                                     ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Приховано</span>` : ''}
                                 </div>
-                                <p class="text-xs text-slate-500 mt-0.5">Викладач: <span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span> • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span></p>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Викладач: <button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button> • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
+                                </p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
