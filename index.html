@@ -340,7 +340,7 @@
             </div>
         </div>
 
-        <!-- ПРАВА КОЛОНКА: ДОМАШНІ ЗАВДАННЯ + ВИКЛАДАЧІ -->
+        <!-- ПРАВА КОЛОНКА: ДОМАШНІ ЗАВДАННЯ + ВИКЛАДАЧІ (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) -->
         <div class="space-y-6">
             <!-- ДОМАШНІ ЗАВДАННЯ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
@@ -372,8 +372,8 @@
                 <div id="tasks-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- ВИКЛАДАЧІ -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+            <!-- ВИКЛАДАЧІ (ПОКАЗУЄТЬСЯ ЛИШЕ АВТОРИЗОВАНИМ) -->
+            <div id="teachers-section-card" class="hidden bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center gap-2 mb-3">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
                         <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">👨‍🏫</span> Викладачі
@@ -892,6 +892,10 @@
             const uname = formatUsernameDisplay(user);
             if (fullName && uname) return `${fullName} ${uname}`;
             return fullName || uname || 'Гість';
+        }
+
+        function isAuthorizedUser() {
+            return Boolean(currentUser && (currentUser.firstname || currentUser.lastname || currentUser.nickname));
         }
 
         function populateFallingLayer(layerId, icons, count) {
@@ -1515,6 +1519,7 @@
             }
             currentUser = null;
             localStorage.removeItem('tl_current_user');
+            closeTeacherViewModal();
             renderAll();
         }
 
@@ -1527,8 +1532,11 @@
             const addLessonBtn = document.getElementById('add-lesson-btn');
             const addServiceBtn = document.getElementById('add-service-btn');
             const addTeacherBtn = document.getElementById('add-teacher-btn');
+            const teachersSectionCard = document.getElementById('teachers-section-card');
 
-            if (currentUser && (currentUser.firstname || currentUser.lastname)) {
+            const isAuthed = isAuthorizedUser();
+
+            if (isAuthed) {
                 const badge = isSuperAdmin() ? ' 👑' : (hasAdminRights() ? ' 🛡️' : '');
                 nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${badge}`;
                 statusDiv.classList.remove('hidden');
@@ -1539,6 +1547,10 @@
                 statusDiv.classList.add('hidden');
                 statusDiv.classList.remove('flex');
                 loginBtn.classList.remove('hidden');
+            }
+
+            if (teachersSectionCard) {
+                teachersSectionCard.classList.toggle('hidden', !isAuthed);
             }
 
             const showAdmin = hasAdminRights();
@@ -1927,7 +1939,7 @@
             if (Array.from(filterSelect.options).some(o => o.value === prevFilter)) filterSelect.value = prevFilter;
         }
 
-        // === РОЗДІЛ «ВИКЛАДАЧІ» ===
+        // === РОЗДІЛ «ВИКЛАДАЧІ» (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) ===
         function formatTeacherFullName(t) {
             return [t.lastname, t.firstname, t.middlename].filter(Boolean).join(' ').trim();
         }
@@ -1935,6 +1947,10 @@
         function renderTeachers() {
             const container = document.getElementById('teachers-list');
             if (!container) return;
+            if (!isAuthorizedUser()) {
+                container.innerHTML = '';
+                return;
+            }
             const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
             const canEdit = hasAdminRights();
 
@@ -1997,6 +2013,11 @@
         }
 
         function openTeacherViewModal(index) {
+            if (!isAuthorizedUser()) {
+                showInfoModal("Інформація про викладачів доступна лише авторизованим користувачам!");
+                openAuthModal();
+                return;
+            }
             const t = teachersData[index];
             if (!t) return;
             document.getElementById('tv-fullname').innerText = formatTeacherFullName(t);
@@ -2043,6 +2064,11 @@
         }
 
         function openTeacherByShortName(shortTeacherName) {
+            if (!isAuthorizedUser()) {
+                showInfoModal("Інформація про викладачів доступна лише авторизованим користувачам!");
+                openAuthModal();
+                return;
+            }
             const clean = String(shortTeacherName || '').trim().toLowerCase();
             if (!clean) return;
             const surnamePart = clean.split(/[\s-]+/)[0];
@@ -2362,6 +2388,7 @@
             container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
+            const isAuthed = isAuthorizedUser();
 
             const visibleEntries = dayLessons
                 .map((lesson, index) => ({ lesson, index }))
@@ -2375,6 +2402,10 @@
             visibleEntries.forEach(({ lesson, index }) => {
                 const isHidden = Boolean(lesson.hidden);
                 const activeHw = getActiveLessonHomework(lesson.name);
+
+                const teacherDisplayHTML = isAuthed
+                    ? `<button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
+                    : `<span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span>`;
 
                 const adminButtons = canEdit ? `
                     <button onclick="checkAdminAndDo(() => toggleLessonHidden(${currentDay}, ${index}))" class="px-2.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${isHidden ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
@@ -2403,7 +2434,7 @@
                                     ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Приховано</span>` : ''}
                                 </div>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Викладач: <button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button> • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
+                                    Викладач: ${teacherDisplayHTML} • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
                                 </p>
                             </div>
                         </div>
