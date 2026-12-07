@@ -232,9 +232,19 @@
             transform: scale(1.06);
         }
 
+        #fuflyk-character.fuflyk-pop {
+            animation: fuflykPop 0.35s ease;
+        }
+
         @keyframes fuflykFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-5px); }
+        }
+
+        @keyframes fuflykPop {
+            0% { transform: scale(1) rotate(0deg); }
+            45% { transform: scale(1.14) rotate(-6deg); }
+            100% { transform: scale(1) rotate(0deg); }
         }
 
         #fuflyk-close {
@@ -908,15 +918,15 @@
         const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
 
-        const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-        const tgUser = tgWebApp && tgWebApp.initDataUnsafe ? tgWebApp.initDataUnsafe.user : null;
-        const isTelegramMiniApp = Boolean(tgUser && tgUser.id);
+        const tgWebApp = window.Telegram?.WebApp || null;
+        const tgUser = tgWebApp?.initDataUnsafe?.user || null;
+        const isTelegramMiniApp = Boolean(tgUser?.id);
 
         if (tgWebApp) {
             try {
                 tgWebApp.ready();
                 tgWebApp.expand();
-                if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor('#ffffff');
+                tgWebApp.setHeaderColor?.('#ffffff');
             } catch (_) {}
         }
 
@@ -933,22 +943,26 @@
             const el = document.getElementById('fuflyk-widget');
             const speech = document.getElementById('fuflyk-speech');
             if (!el || !speech) return;
-            speech.innerText = "Привіт, я фуфлик!";
-            setTimeout(() => {
-                el.classList.add('fuflyk-visible');
-            }, 350);
+            fuflykPhraseIdx = 0;
+            speech.innerText = fuflykPhrases[0];
+            setTimeout(() => el.classList.add('fuflyk-visible'), 350);
         }
 
         function pokeFuflyk() {
             const speech = document.getElementById('fuflyk-speech');
+            const charBtn = document.getElementById('fuflyk-character');
             if (!speech) return;
             fuflykPhraseIdx = (fuflykPhraseIdx + 1) % fuflykPhrases.length;
             speech.innerText = fuflykPhrases[fuflykPhraseIdx];
+            if (charBtn) {
+                charBtn.classList.remove('fuflyk-pop');
+                void charBtn.offsetWidth;
+                charBtn.classList.add('fuflyk-pop');
+            }
         }
 
         function hideFuflyk() {
-            const el = document.getElementById('fuflyk-widget');
-            if (el) el.classList.remove('fuflyk-visible');
+            document.getElementById('fuflyk-widget')?.classList.remove('fuflyk-visible');
         }
 
         function sanitizeDbKey(str) {
@@ -956,8 +970,7 @@
         }
 
         function isSuperAdminNick(nick) {
-            const clean = String(nick || '').replace(/^@/, '').trim();
-            return SUPER_ADMIN_NICKS.includes(clean);
+            return SUPER_ADMIN_NICKS.includes(String(nick || '').replace(/^@/, '').trim());
         }
 
         function formatUsernameDisplay(user) {
@@ -984,7 +997,7 @@
         function populateFallingLayer(layerId, icons, count) {
             const layer = document.getElementById(layerId);
             if (!layer) return;
-            layer.innerHTML = '';
+            const frag = document.createDocumentFragment();
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'falling-item';
@@ -993,8 +1006,9 @@
                 el.style.fontSize = `${12 + (i % 4) * 4}px`;
                 el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
                 el.style.animationDelay = `${-(i % 9) * 1.4}s`;
-                layer.appendChild(el);
+                frag.appendChild(el);
             }
+            layer.replaceChildren(frag);
         }
 
         populateFallingLayer('snow-layer', ['❄️', '❅', '❆', '•'], 24);
@@ -1088,9 +1102,7 @@
         function openSettingsModal() {
             updateParticlesUI();
             const preview = document.getElementById('settings-profile-preview');
-            if (preview) {
-                preview.innerText = currentUser ? formatUserFullDisplay(currentUser) : 'Не вказано';
-            }
+            if (preview) preview.innerText = currentUser ? formatUserFullDisplay(currentUser) : 'Не вказано';
             document.getElementById('settings-sync-msg').classList.add('hidden');
             document.getElementById('settings-modal').classList.remove('hidden');
         }
@@ -1205,9 +1217,7 @@
         function copyGeneratedCode() {
             const code = document.getElementById('generated-sync-code').innerText.trim();
             if (!code || code === '------') return;
-            navigator.clipboard.writeText(code).then(() => {
-                showInfoModal(`Код ${code} скопійовано!`);
-            });
+            navigator.clipboard?.writeText(code).then(() => showInfoModal(`Код ${code} скопійовано!`));
         }
 
         async function redeemSyncCode(rawCode, fromAuthModal = false) {
@@ -1216,27 +1226,28 @@
                 ? document.getElementById('modal-sync-error')
                 : document.getElementById('settings-sync-msg');
 
-            if (!code) {
-                targetMsg.textContent = "Введіть код синхронізації.";
+            const showErr = (text) => {
+                targetMsg.textContent = text;
                 targetMsg.className = "text-[11px] font-bold text-rose-600";
                 targetMsg.classList.remove('hidden');
-                return;
-            }
+            };
+
+            if (!code) return showErr("Введіть код синхронізації.");
 
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`);
                 const data = await res.json();
-                if (!data || !data.user || (data.expiresAt && Date.now() > data.expiresAt)) {
-                    targetMsg.textContent = "Код недійсний або час його дії вийшов.";
-                    targetMsg.className = "text-[11px] font-bold text-rose-600";
-                    targetMsg.classList.remove('hidden');
-                    return;
+                if (!data?.user || (data.expiresAt && Date.now() > data.expiresAt)) {
+                    return showErr("Код недійсний або час його дії вийшов.");
                 }
 
-                const syncedUser = Object.assign({}, data.user, {
-                    isAdmin: isSuperAdminNick(data.user.nickname) || isSuperAdminNick(data.user.username) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
-                });
-                currentUser = syncedUser;
+                currentUser = {
+                    ...data.user,
+                    isAdmin: isSuperAdminNick(data.user.nickname) ||
+                             isSuperAdminNick(data.user.username) ||
+                             (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) ||
+                             data.user.isAdmin === true
+                };
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
 
                 await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, { method: 'DELETE' });
@@ -1246,9 +1257,7 @@
                 else closeSettingsModal();
                 showInfoModal(`Акаунт ${formatUserFullDisplay(currentUser)} успішно синхронізовано! ✅`);
             } catch (_) {
-                targetMsg.textContent = "Помилка перевірки коду.";
-                targetMsg.className = "text-[11px] font-bold text-rose-600";
-                targetMsg.classList.remove('hidden');
+                showErr("Помилка перевірки коду.");
             }
         }
 
@@ -1344,8 +1353,6 @@
             document.getElementById('ny-minutes').innerText = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
             document.getElementById('ny-seconds').innerText = String(totalSec % 60).padStart(2, '0');
         }
-        updateNewYearCountdown();
-        setInterval(updateNewYearCountdown, 1000);
 
         let currentUser = null;
         try {
@@ -1364,23 +1371,24 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function escapeJs(str) {
+            return escapeHtml(str).replace(/'/g, "\\'");
+        }
+
         function getTodayIsoDate() {
             const now = new Date();
             return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         }
 
-        function hasAdminRights() {
-            if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
-            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
-            return currentUser.isAdmin === true;
-        }
-
         function isSuperAdmin() {
             if (!currentUser) return false;
             if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
-            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
-            return false;
+            return Boolean(currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId)));
+        }
+
+        function hasAdminRights() {
+            if (!currentUser) return false;
+            return isSuperAdmin() || currentUser.isAdmin === true;
         }
 
         function showInfoModal(msg) {
@@ -1407,7 +1415,7 @@
             const startMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
             const endMin = startMin + LESSON_DURATION_MINUTES;
             if (currentMin < startMin) return 'upcoming';
-            if (currentMin >= startMin && currentMin <= endMin) return 'active';
+            if (currentMin <= endMin) return 'active';
             return 'finished';
         }
 
@@ -1416,12 +1424,12 @@
                 document.getElementById('tg-badge').classList.remove('hidden');
             }
 
-            const rawUsername = (tgUser && tgUser.username) ? String(tgUser.username).replace(/^@/, '').trim() : '';
+            const rawUsername = tgUser?.username ? String(tgUser.username).replace(/^@/, '').trim() : '';
             const tgKey = rawUsername
                 ? sanitizeDbKey(rawUsername)
-                : (currentUser && currentUser.nickname ? sanitizeDbKey(currentUser.nickname) : null);
+                : (currentUser?.nickname ? sanitizeDbKey(currentUser.nickname) : null);
 
-            const isOwner = (tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
+            const isOwner = Boolean(tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
 
             tgPendingUserKey = tgKey;
             tgPendingUsername = rawUsername;
@@ -1432,7 +1440,7 @@
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
                     const existing = await res.json();
 
-                    if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
+                    if (existing?.firstname && existing?.lastname && existing.profileCompleted !== false) {
                         currentUser = {
                             lastname: existing.lastname,
                             firstname: existing.firstname,
@@ -1514,8 +1522,7 @@
 
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`);
-                const users = await res.json();
-                if (users) {
+                if (await res.json()) {
                     document.getElementById('reg-error').classList.remove('hidden');
                     return;
                 }
@@ -1562,7 +1569,7 @@
         };
 
         async function syncCurrentUserRights() {
-            if (!currentUser || !currentUser.nickname) return;
+            if (!currentUser?.nickname) return;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
                 const user = await res.json();
@@ -1613,16 +1620,13 @@
                 loginBtn.classList.remove('hidden');
             }
 
-            if (teachersSectionCard) {
-                teachersSectionCard.classList.toggle('hidden', !isAuthed);
-            }
+            teachersSectionCard?.classList.toggle('hidden', !isAuthed);
 
             const showAdmin = hasAdminRights();
             adminBtn.classList.toggle('hidden', !showAdmin);
             addLessonBtn.classList.toggle('hidden', !showAdmin);
             addServiceBtn.classList.toggle('hidden', !showAdmin);
-            if (addTeacherBtn) addTeacherBtn.classList.toggle('hidden', !showAdmin);
-            applySeasonUI();
+            addTeacherBtn?.classList.toggle('hidden', !showAdmin);
         }
 
         function openAdminPanel() {
@@ -1638,12 +1642,12 @@
             container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження списку...</p>`;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                const usersArr = Object.values(await res.json() || {});
+                const usersArr = Object.values((await res.json()) || {});
                 if (!usersArr.length) {
                     container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Користувачів ще немає</p>`;
                     return;
                 }
-                container.innerHTML = '';
+                const frag = document.createDocumentFragment();
                 usersArr.forEach(u => {
                     const isOwner = isSuperAdminNick(u.nickname) || isSuperAdminNick(u.username) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
                     const isUserAdmin = isOwner || u.isAdmin === true;
@@ -1654,10 +1658,10 @@
                     } else if (isSuperAdmin()) {
                         controlsHTML = `
                             <div class="flex items-center gap-1.5">
-                                <button onclick="toggleUserAdmin('${escapeHtml(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
+                                <button onclick="toggleUserAdmin('${escapeJs(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
                                     ${isUserAdmin ? 'Забрати адміна' : 'Видати адміна'}
                                 </button>
-                                <button onclick="deleteUserAccount('${escapeHtml(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">🗑️</button>
+                                <button onclick="deleteUserAccount('${escapeJs(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">🗑️</button>
                             </div>
                         `;
                     } else {
@@ -1676,8 +1680,9 @@
                         </div>
                         <div>${controlsHTML}</div>
                     `;
-                    container.appendChild(card);
+                    frag.appendChild(card);
                 });
+                container.replaceChildren(frag);
             } catch (_) {
                 container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">Помилка завантаження користувачів</p>`;
             }
@@ -1712,18 +1717,16 @@
             });
         }
 
-        // === АВТО-ВІДМІТКА ПРИ НАТИСКАННІ «ПІДКЛЮЧИТИСЬ» ДЛЯ АВТОРИЗОВАНИХ ===
+        // === ВІДВІДУВАНІСТЬ ТА ЖУРНАЛ ===
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
         async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
-            if (!lesson) return;
-            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
-            if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
+            if (!lesson || getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
+            if (!currentUser?.firstname || !currentUser?.lastname) return;
 
-            const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
+            await addStudentToAttendance(`${dayIndex}_${lessonIndex}_${lessonName}`, currentUser.lastname, currentUser.firstname, true);
         }
 
         function switchAttendanceTab(tab) {
@@ -1732,31 +1735,23 @@
             const secMarks = document.getElementById('attendance-section');
             const secJournal = document.getElementById('inline-journal-section');
 
-            if (tab === 'journal') {
-                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
-                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
-                secMarks.classList.add('hidden');
-                secJournal.classList.remove('hidden');
-                renderInlineJournal();
-            } else {
-                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
-                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
-                secJournal.classList.add('hidden');
-                secMarks.classList.remove('hidden');
-                renderAttendanceSection();
-            }
+            const isJournal = tab === 'journal';
+            tabJournal.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${isJournal ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
+            tabMarks.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${!isJournal ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
+            secMarks.classList.toggle('hidden', isJournal);
+            secJournal.classList.toggle('hidden', !isJournal);
+
+            if (isJournal) renderInlineJournal();
+            else renderAttendanceSection();
         }
 
-        function renderInlineJournal() {
-            document.getElementById('journal-week-label').innerText = storedWeekId;
-            const wrap = document.getElementById('journal-table-wrap');
+        function collectJournalRows() {
             const rows = [];
-
+            const canEdit = hasAdminRights();
             for (let d = 1; d <= 5; d++) {
                 (scheduleData[d] || []).forEach((lesson, idx) => {
-                    if (!hasAdminRights() && lesson.hidden) return;
-                    const key = `${d}_${idx}_${lesson.name}`;
-                    const list = attendanceData[key] || [];
+                    if (!canEdit && lesson.hidden) return;
+                    const list = attendanceData[`${d}_${idx}_${lesson.name}`] || [];
                     rows.push({
                         day: daysNames[d],
                         time: lesson.time,
@@ -1766,6 +1761,13 @@
                     });
                 });
             }
+            return rows;
+        }
+
+        function renderInlineJournal() {
+            document.getElementById('journal-week-label').innerText = storedWeekId;
+            const wrap = document.getElementById('journal-table-wrap');
+            const rows = collectJournalRows();
 
             if (!rows.length) {
                 wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Немає даних для журналу</p>`;
@@ -1800,14 +1802,9 @@
 
         function exportJournalCsv() {
             const lines = ['"День";"Час";"Предмет";"Кількість присутніх";"Присутні"'];
-            for (let d = 1; d <= 5; d++) {
-                (scheduleData[d] || []).forEach((lesson, idx) => {
-                    const key = `${d}_${idx}_${lesson.name}`;
-                    const list = attendanceData[key] || [];
-                    const names = list.map(s => `${s.firstname} ${s.lastname}`).join(', ');
-                    lines.push(`"${daysNames[d]}";"${lesson.time}";"${lesson.name}";"${list.length}";"${names}"`);
-                });
-            }
+            collectJournalRows().forEach(r => {
+                lines.push(`"${r.day}";"${r.time}";"${r.subject}";"${r.count}";"${r.students}"`);
+            });
             const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1826,7 +1823,7 @@
                 return;
             }
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            if (currentUser && currentUser.firstname && currentUser.lastname) {
+            if (currentUser?.firstname && currentUser?.lastname) {
                 addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname);
             } else {
                 document.getElementById('manual-lesson-id').value = lessonKey;
@@ -1909,7 +1906,7 @@
         };
 
         window.copyLink = function(btn, link) {
-            navigator.clipboard.writeText(link).then(() => {
+            navigator.clipboard?.writeText(link).then(() => {
                 const orig = btn.innerHTML;
                 btn.innerHTML = "✅";
                 setTimeout(() => btn.innerHTML = orig, 1500);
@@ -1917,9 +1914,7 @@
         };
 
         window.copyTextValue = function(text, label = "Скопійовано") {
-            navigator.clipboard.writeText(text).then(() => {
-                showInfoModal(`${label}: ${text} ✅`);
-            });
+            navigator.clipboard?.writeText(text).then(() => showInfoModal(`${label}: ${text} ✅`));
         };
 
         const defaultSchedule = {
@@ -1981,7 +1976,7 @@
 
         function getAllSubjects() {
             const set = new Set();
-            Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l && l.name && set.add(l.name)));
+            Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l?.name && set.add(l.name)));
             (teachersData || []).forEach(tc => Array.isArray(tc.subjects) && tc.subjects.forEach(s => s && set.add(s)));
             return Array.from(set);
         }
@@ -2000,23 +1995,25 @@
             const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
             const canEdit = hasAdminRights();
 
-            const indexed = (teachersData || []).map((t, idx) => ({ t, idx }));
-            const filtered = query
-                ? indexed.filter(({ t }) => {
-                    const full = formatTeacherFullName(t).toLowerCase();
-                    const subs = (t.subjects || []).join(' ').toLowerCase();
-                    const dept = (t.department || '').toLowerCase();
-                    const pos = (t.position || '').toLowerCase();
-                    return full.includes(query) || subs.includes(query) || dept.includes(query) || pos.includes(query);
-                })
-                : indexed;
+            const filtered = (teachersData || [])
+                .map((t, idx) => ({ t, idx }))
+                .filter(({ t }) => {
+                    if (!query) return true;
+                    const haystack = [
+                        formatTeacherFullName(t),
+                        ...(t.subjects || []),
+                        t.department,
+                        t.position
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(query);
+                });
 
             if (!filtered.length) {
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Викладачів не знайдено</p>`;
                 return;
             }
 
-            container.innerHTML = '';
+            const frag = document.createDocumentFragment();
             filtered.forEach(({ t, idx }) => {
                 const fullName = formatTeacherFullName(t);
                 const subjectsArr = Array.isArray(t.subjects) ? t.subjects : [];
@@ -2027,7 +2024,7 @@
                 const phoneHTML = t.phone
                     ? `<div class="flex items-center gap-1.5 mt-1.5">
                            <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">📞 ${escapeHtml(t.phone)}</a>
-                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
+                           <button type="button" onclick="copyTextValue('${escapeJs(t.phone)}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
                        </div>`
                     : '';
 
@@ -2054,8 +2051,9 @@
                     <div class="flex flex-wrap gap-1">${subjectsBadges}</div>
                     ${phoneHTML}
                 `;
-                container.appendChild(card);
+                frag.appendChild(card);
             });
+            container.replaceChildren(frag);
         }
 
         function openTeacherViewModal(index) {
@@ -2084,7 +2082,7 @@
                         ${t.phone
                             ? `<div class="flex items-center gap-1.5">
                                    <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="font-extrabold text-emerald-700 hover:underline">${escapeHtml(t.phone)}</a>
-                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
+                                   <button type="button" onclick="copyTextValue('${escapeJs(t.phone)}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
                                </div>`
                             : '<span class="text-slate-400">Не вказано</span>'}
                     </div>
@@ -2120,11 +2118,8 @@
                 const full = formatTeacherFullName(t).toLowerCase();
                 return full.includes(surnamePart) || surnamePart.includes((t.lastname || '').toLowerCase());
             });
-            if (foundIdx !== -1) {
-                openTeacherViewModal(foundIdx);
-            } else {
-                showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
-            }
+            if (foundIdx !== -1) openTeacherViewModal(foundIdx);
+            else showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
         }
 
         function renderTeacherSubjectPickerUI() {
@@ -2136,7 +2131,7 @@
                 ? allSubjects.map(subj => {
                     const isSelected = modalSelectedTeacherSubjects.includes(subj);
                     return `
-                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')"
+                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeJs(subj)}')"
                             class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-left ${isSelected
                                 ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
                                 : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'}">
@@ -2150,7 +2145,7 @@
                 ? modalSelectedTeacherSubjects.map(subj => `
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                         ${escapeHtml(subj)}
-                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
+                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeJs(subj)}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
                     </span>
                 `).join('')
                 : `<span class="text-[11px] text-slate-400">Жодного предмета не обрано</span>`;
@@ -2172,9 +2167,7 @@
             const input = document.getElementById('teacher-custom-subject-input');
             const val = input.value.trim();
             if (!val) return;
-            if (!modalSelectedTeacherSubjects.includes(val)) {
-                modalSelectedTeacherSubjects.push(val);
-            }
+            if (!modalSelectedTeacherSubjects.includes(val)) modalSelectedTeacherSubjects.push(val);
             input.value = '';
             renderTeacherSubjectPickerUI();
         }
@@ -2182,15 +2175,8 @@
         function openTeacherModal() {
             document.getElementById('teacher-modal-title').innerText = "👨‍🏫 Додати викладача";
             document.getElementById('teacher-edit-index').value = "";
-            document.getElementById('teacher-lastname').value = "";
-            document.getElementById('teacher-firstname').value = "";
-            document.getElementById('teacher-middlename').value = "";
-            document.getElementById('teacher-phone').value = "";
-            document.getElementById('teacher-email').value = "";
-            document.getElementById('teacher-position').value = "";
-            document.getElementById('teacher-department').value = "";
-            document.getElementById('teacher-notes').value = "";
-            document.getElementById('teacher-custom-subject-input').value = "";
+            ['teacher-lastname', 'teacher-firstname', 'teacher-middlename', 'teacher-phone', 'teacher-email', 'teacher-position', 'teacher-department', 'teacher-notes', 'teacher-custom-subject-input']
+                .forEach(id => { document.getElementById(id).value = ""; });
             modalSelectedTeacherSubjects = [];
             renderTeacherSubjectPickerUI();
             document.getElementById('teacher-modal').classList.remove('hidden');
@@ -2332,6 +2318,7 @@
 
         function renderAll() {
             updateUserUI();
+            applySeasonUI();
             renderTabs();
             renderSchedule();
             renderAttendanceSection();
@@ -2350,9 +2337,6 @@
                 now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) +
                 ' — ' + now.toLocaleTimeString('uk-UA');
         }
-        setInterval(updateDateTime, 1000);
-        setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
-        updateDateTime();
 
         function updateWeekBadge() {
             const d = new Date();
@@ -2362,23 +2346,27 @@
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
             document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
         }
-        updateWeekBadge();
 
         function renderTabs() {
             const container = document.getElementById('days-tabs');
-            container.innerHTML = '';
+            const frag = document.createDocumentFragment();
             for (let day = 1; day <= 5; day++) {
                 const btn = document.createElement('button');
                 btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${currentDay === day ? 'btn-primary-season' : 'text-slate-600 hover:bg-slate-200/60'}`;
                 btn.innerText = daysNames[day];
-                btn.onclick = () => { currentDay = day; renderTabs(); renderSchedule(); renderAttendanceSection(); };
-                container.appendChild(btn);
+                btn.onclick = () => {
+                    currentDay = day;
+                    renderTabs();
+                    renderSchedule();
+                    renderAttendanceSection();
+                };
+                frag.appendChild(btn);
             }
+            container.replaceChildren(frag);
         }
 
         function renderSchedule() {
             const container = document.getElementById('schedule-container');
-            container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
             const isAuthed = isAuthorizedUser();
@@ -2392,11 +2380,12 @@
                 return;
             }
 
+            const frag = document.createDocumentFragment();
             visibleEntries.forEach(({ lesson, index }) => {
                 const isHidden = Boolean(lesson.hidden);
 
                 const teacherDisplayHTML = isAuthed
-                    ? `<button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
+                    ? `<button type="button" onclick="openTeacherByShortName('${escapeJs(lesson.teacher)}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
                     : `<span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span>`;
 
                 const adminButtons = canEdit ? `
@@ -2425,19 +2414,19 @@
                         </div>
                         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
                             <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
-                            <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
+                            <button onclick="copyLink(this, '${escapeJs(lesson.link)}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
+                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeJs(lesson.name)}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
                             ${adminButtons}
                         </div>
                     </div>
                 `;
-                container.appendChild(card);
+                frag.appendChild(card);
             });
+            container.replaceChildren(frag);
         }
 
         function renderAttendanceSection() {
             const container = document.getElementById('attendance-section');
-            container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
 
@@ -2450,6 +2439,7 @@
                 return;
             }
 
+            const frag = document.createDocumentFragment();
             visibleEntries.forEach(({ lesson, index }) => {
                 const lessonKey = `${currentDay}_${index}_${lesson.name}`;
                 const count = attendanceData[lessonKey] ? attendanceData[lessonKey].length : 0;
@@ -2457,7 +2447,7 @@
 
                 let actionButtonHTML = '';
                 if (status === 'active') {
-                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
+                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeJs(lesson.name)}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
                 } else if (status === 'upcoming') {
                     actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Ще не почалась</button>`;
                 } else {
@@ -2476,17 +2466,18 @@
                     </div>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                         ${actionButtonHTML}
-                        <button onclick="openAttendanceList('${escapeHtml(lessonKey).replace(/'/g, "\\'")}', '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">📋 Список (${count})</button>
+                        <button onclick="openAttendanceList('${escapeJs(lessonKey)}', '${escapeJs(lesson.name)}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">📋 Список (${count})</button>
                     </div>
                 `;
-                container.appendChild(item);
+                frag.appendChild(item);
             });
+            container.replaceChildren(frag);
         }
 
         function renderServices() {
             const container = document.getElementById('services-container');
-            container.innerHTML = '';
             const canEdit = hasAdminRights();
+            const frag = document.createDocumentFragment();
 
             servicesData.forEach((service, index) => {
                 const adminButtons = canEdit ? `
@@ -2508,20 +2499,17 @@
                     </a>
                     ${adminButtons}
                 `;
-                container.appendChild(card);
+                frag.appendChild(card);
             });
+            container.replaceChildren(frag);
         }
 
         function openAddModal() {
             document.getElementById('modal-title').innerText = "Додати пару";
             document.getElementById('edit-index').value = "";
             document.getElementById('lesson-day').value = currentDay;
-            document.getElementById('lesson-time').value = "";
-            document.getElementById('lesson-type').value = "";
-            document.getElementById('lesson-name').value = "";
-            document.getElementById('lesson-teacher').value = "";
-            document.getElementById('lesson-room').value = "";
-            document.getElementById('lesson-link').value = "";
+            ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link']
+                .forEach(id => { document.getElementById(id).value = ""; });
             document.getElementById('lesson-modal').classList.remove('hidden');
         }
 
@@ -2555,7 +2543,7 @@
             if (!hasAdminRights()) return;
             const day = document.getElementById('lesson-day').value;
             const editIndex = document.getElementById('edit-index').value;
-            const existingHidden = (editIndex !== "" && scheduleData[day] && scheduleData[day][editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
+            const existingHidden = (editIndex !== "" && scheduleData[day]?.[editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
 
             const newLesson = {
                 time: document.getElementById('lesson-time').value,
@@ -2569,6 +2557,7 @@
             if (!scheduleData[day]) scheduleData[day] = [];
             if (editIndex !== "") scheduleData[day][editIndex] = newLesson;
             else scheduleData[day].push(newLesson);
+
             saveCloudData();
             closeAddModal();
             currentDay = parseInt(day, 10);
@@ -2625,9 +2614,15 @@
             renderServices();
         };
 
-        updateUserUI();
+        updateDateTime();
+        updateNewYearCountdown();
+        renderAll();
         showFuflykOnEnter();
         loadCloudData();
+
+        setInterval(updateDateTime, 1000);
+        setInterval(updateNewYearCountdown, 1000);
+        setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
     </script>
 </body>
 </html>
