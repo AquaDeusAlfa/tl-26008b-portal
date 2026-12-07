@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>РќР°РІС‡Р°Р»СЊРЅРёР№ РїРѕСЂС‚Р°Р» РўР›-26008Р‘</title>
+    <title>Навчальний портал ТЛ-26008Б</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -168,73 +168,48 @@
         }
         body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
 
-        /* === Р¤РЈР¤Р›РРљ Р—Р‘РћРљРЈ Р— РџР†Р”РљРђР—РљРћР® === */
-        #fuflyk-widget {
-            position: fixed;
-            right: -96px;
-            bottom: 22px;
-            z-index: 45;
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            transition: right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
+        /* Анімації та виїзд персонажа «Фуфлик» збоку екрана */
+        .fuflik-container {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
         }
-        #fuflyk-widget.fuflyk-visible {
-            right: 12px;
-        }
-        #fuflyk-bubble {
-            pointer-events: auto;
-            max-width: 245px;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            border-radius: 18px 18px 4px 18px;
-            padding: 10px 12px;
-            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22);
-            font-size: 12px;
-            line-height: 1.4;
-            font-weight: 600;
-            position: relative;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-        #fuflyk-bubble.fuflyk-bubble-hidden {
+        .fuflik-slid-out {
+            transform: translateX(calc(100% + 36px));
             opacity: 0;
-            transform: translateY(6px) scale(0.96);
             pointer-events: none;
         }
-        #fuflyk-avatar-btn {
+        .fuflik-slid-in {
+            transform: translateX(0);
+            opacity: 1;
             pointer-events: auto;
-            width: 68px;
-            height: 68px;
-            border-radius: 22px;
-            background: linear-gradient(145deg, #e0f2fe, #f0fdfa);
-            border: 2px solid #38bdf8;
-            box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        #fuflyk-avatar-btn:hover {
-            transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 14px 28px -6px rgba(2, 132, 199, 0.45);
+        @keyframes fuflikBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-9px) scale(1.03); }
+            70% { transform: translateY(-3px) scale(0.99); }
         }
-        @media (max-width: 640px) {
-            #fuflyk-widget {
-                bottom: 14px;
-            }
-            #fuflyk-avatar-btn {
-                width: 58px;
-                height: 58px;
-                border-radius: 18px;
-            }
-            #fuflyk-bubble {
-                max-width: 195px;
-                font-size: 11px;
-            }
+        @keyframes fuflikWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(24deg); }
+            50% { transform: rotate(-14deg); }
+            75% { transform: rotate(20deg); }
+        }
+        @keyframes fuflikBubblePop {
+            0% { opacity: 0; transform: scale(0.82) translateY(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .fuflik-body-anim {
+            animation: fuflikBounce 2.8s ease-in-out infinite;
+        }
+        .fuflik-excited {
+            animation: fuflikBounce 0.65s ease-in-out 2 !important;
+        }
+        .fuflik-arm-wave {
+            transform-box: fill-box;
+            transform-origin: right center;
+            animation: fuflikWave 1.4s ease-in-out infinite;
+        }
+        .fuflik-bubble-anim {
+            animation: fuflikBubblePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
@@ -244,22 +219,22 @@
     <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
 
     <div class="side-decor spring-decor side-left" aria-hidden="true">
-        <span class="text-4xl">рџЊ±</span><span class="text-3xl">рџЊё</span><span class="text-3xl">рџЊї</span><span class="text-4xl">рџЊ·</span>
+        <span class="text-4xl">🌱</span><span class="text-3xl">🌸</span><span class="text-3xl">🌿</span><span class="text-4xl">🌷</span>
     </div>
     <div class="side-decor spring-decor side-right" aria-hidden="true">
-        <span class="text-3xl">рџЊј</span><span class="text-4xl">рџЊ±</span><span class="text-3xl">рџЊє</span><span class="text-3xl">рџЊї</span>
+        <span class="text-3xl">🌼</span><span class="text-4xl">🌱</span><span class="text-3xl">🌺</span><span class="text-3xl">🌿</span>
     </div>
     <div class="side-decor summer-decor side-left" aria-hidden="true">
-        <span class="text-5xl">вЂпёЏ</span><span class="text-3xl">рџЏ–пёЏ</span><span class="text-4xl">рџЊЉ</span>
+        <span class="text-5xl">☀️</span><span class="text-3xl">🏖️</span><span class="text-4xl">🌊</span>
     </div>
     <div class="side-decor summer-decor side-right" aria-hidden="true">
-        <span class="text-4xl">рџЊґ</span><span class="text-3xl">рџђљ</span><span class="text-4xl">рџЊЉ</span>
+        <span class="text-4xl">🌴</span><span class="text-3xl">🐚</span><span class="text-4xl">🌊</span>
     </div>
     <div class="side-decor autumn-decor side-left" aria-hidden="true">
-        <span class="text-4xl">рџЌ‚</span><span class="text-3xl">рџЌЃ</span><span class="text-3xl">рџЌ„</span>
+        <span class="text-4xl">🍂</span><span class="text-3xl">🍁</span><span class="text-3xl">🍄</span>
     </div>
     <div class="side-decor autumn-decor side-right" aria-hidden="true">
-        <span class="text-3xl">рџЋѓ</span><span class="text-4xl">рџЌЃ</span><span class="text-3xl">рџЌ‚</span>
+        <span class="text-3xl">🎃</span><span class="text-4xl">🍁</span><span class="text-3xl">🍂</span>
     </div>
 
     <header id="main-header" class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors">
@@ -267,39 +242,43 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center space-x-3">
                 <div id="brand-icon-box" class="bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md">
-                    <span id="brand-icon" class="text-xl leading-none">рџЋ„</span>
+                    <span id="brand-icon" class="text-xl leading-none">🎄</span>
                 </div>
                 <div>
                     <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                        РќР°РІС‡Р°Р»СЊРЅРёР№ РїРѕСЂС‚Р°Р» <span id="brand-group-accent" class="text-red-600">РўР›-26008Р‘</span>
+                        Навчальний портал <span id="brand-group-accent" class="text-red-600">ТЛ-26008Б</span>
                     </h1>
-                    <p id="live-datetime" class="text-xs text-slate-500 font-medium">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ...</p>
+                    <p id="live-datetime" class="text-xs text-slate-500 font-medium">Завантаження...</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
-                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">вњ€пёЏ Telegram Mini App</span>
+                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">✈️ Telegram Mini App</span>
 
-                <button id="settings-btn" onclick="openSettingsModal()" aria-label="РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ" title="РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
-                    вљ™пёЏ
+                <button id="fuflik-header-btn" type="button" onclick="toggleFuflikMascot()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300/80 transition-all cursor-pointer">
+                    👾 Фуфлик
+                </button>
+
+                <button id="settings-btn" onclick="openSettingsModal()" aria-label="Налаштування" title="Налаштування" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
+                    ⚙️
                 </button>
 
                 <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition-all shadow-sm cursor-pointer">
-                    рџ›ЎпёЏ РђРґРјС–РЅ-РїР°РЅРµР»СЊ
+                    🛡️ Адмін-панель
                 </button>
 
                 <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
-                    <span id="user-avatar-emoji">рџЋ…</span> <span id="current-user-name">Р“С–СЃС‚СЊ</span>
-                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Р—РјС–РЅРёС‚Рё С–Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‚Р° СЋР·РµСЂРЅРµР№Рј" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">вњЏпёЏ</button>
-                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Р’РёР№С‚Рё</button>
+                    <span id="user-avatar-emoji">🎅</span> <span id="current-user-name">Гість</span>
+                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Змінити ім'я, прізвище та юзернейм" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">✏️</button>
+                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Вийти</button>
                 </div>
 
                 <button id="login-btn-header" onclick="openAuthModal()" class="btn-primary-season px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-                    рџ”‘ РЈРІС–Р№С‚Рё / Р РµС”СЃС‚СЂР°С†С–СЏ
+                    🔑 Увійти / Реєстрація
                 </button>
 
-                <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">вЏі РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ...</span>
-                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Р’РёР·РЅР°С‡РµРЅРЅСЏ С‚РёР¶РЅСЏ...</span>
+                <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">⏳ Синхронізація...</span>
+                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Визначення тижня...</span>
             </div>
         </div>
     </header>
@@ -307,76 +286,76 @@
     <div id="new-year-banner-wrap" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 w-full">
         <div id="ny-countdown-box" class="hidden bg-gradient-to-r from-red-600/95 via-rose-600/95 to-emerald-700/95 text-white rounded-3xl px-5 py-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="text-2xl sm:text-3xl">рџЋ†</span>
+                <span class="text-2xl sm:text-3xl">🎆</span>
                 <div>
-                    <div id="ny-target-label" class="text-xs uppercase tracking-wider font-extrabold text-amber-200">Р”Рѕ РќРѕРІРѕРіРѕ СЂРѕРєСѓ Р·Р°Р»РёС€РёР»РѕСЃСЊ</div>
-                    <div class="text-sm sm:text-base font-bold">РЎРІСЏС‚РєРѕРІРёР№ РІС–РґР»С–Рє РґР»СЏ РіСЂСѓРїРё РўР›-26008Р‘</div>
+                    <div id="ny-target-label" class="text-xs uppercase tracking-wider font-extrabold text-amber-200">До Нового року залишилось</div>
+                    <div class="text-sm sm:text-base font-bold">Святковий відлік для групи ТЛ-26008Б</div>
                 </div>
             </div>
             <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center shrink-0">
                 <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
                     <div id="ny-days" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">РґРЅС–РІ</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">днів</div>
                 </div>
                 <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
                     <div id="ny-hours" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">РіРѕРґ</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">год</div>
                 </div>
                 <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
                     <div id="ny-minutes" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">С…РІ</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">хв</div>
                 </div>
                 <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
                     <div id="ny-seconds" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">СЃРµРє</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">сек</div>
                 </div>
             </div>
         </div>
 
         <div id="ny-congrats-box" class="hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 text-white rounded-3xl px-6 py-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3.5 text-center sm:text-left">
-                <span class="text-3xl sm:text-4xl">рџҐ‚рџЋ„</span>
+                <span class="text-3xl sm:text-4xl">🥂🎄</span>
                 <div>
-                    <h2 id="ny-congrats-title" class="text-lg sm:text-xl font-extrabold">Р— РќРѕРІРёРј СЂРѕРєРѕРј, РўР›-26008Р‘! рџЋ‰</h2>
-                    <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">Р‘Р°Р¶Р°С”РјРѕ Р»РµРіРєРёС… РїР°СЂ, РІРёСЃРѕРєРёС… Р±Р°Р»С–РІ, С‚РµРїР»Р°, Р·Р°С‚РёС€РєСѓ С‚Р° СѓСЃРїС–С…С–РІ Сѓ РЅРѕРІРѕРјСѓ СЂРѕС†С–!</p>
+                    <h2 id="ny-congrats-title" class="text-lg sm:text-xl font-extrabold">З Новим роком, ТЛ-26008Б! 🎉</h2>
+                    <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">Бажаємо легких пар, високих балів, тепла, затишку та успіхів у новому році!</p>
                 </div>
             </div>
-            <button onclick="dismissCongratsBanner()" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all cursor-pointer shrink-0">Р—РіРѕСЂРЅСѓС‚Рё</button>
+            <button onclick="dismissCongratsBanner()" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all cursor-pointer shrink-0">Згорнути</button>
         </div>
     </div>
 
     <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-6">
-            <!-- Р РћР—РљР›РђР” -->
+            <!-- РОЗКЛАД -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">рџЋ…</span>
-                        <span id="schedule-title-text">РќРѕРІРѕСЂС–С‡РЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ</span>
+                        <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎅</span>
+                        <span id="schedule-title-text">Новорічний розклад занять</span>
                     </h2>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
                         <div id="days-tabs" class="flex flex-wrap gap-1 bg-slate-100/90 p-1 rounded-2xl"></div>
                         <button id="add-lesson-btn" onclick="checkAdminAndDo(openAddModal)" class="hidden btn-primary-season px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
-                            + Р”РѕРґР°С‚Рё РїР°СЂСѓ
+                            + Додати пару
                         </button>
                     </div>
                 </div>
                 <div id="schedule-container" class="space-y-3.5"></div>
             </div>
 
-            <!-- Р’Р†Р”РњР†Р§РђРќРќРЇ + Р’Р‘РЈР”РћР’РђРќРР™ Р–РЈР РќРђР› -->
+            <!-- ВІДМІЧАННЯ + ВБУДОВАНИЙ ЖУРНАЛ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <div>
                         <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
-                            <span id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600">рџЋ„</span>
-                            <span id="attendance-block-title">Р’С–РґРјС–С‡Р°РЅРЅСЏ РЅР° РїР°СЂС– С‚Р° Р¶СѓСЂРЅР°Р»</span>
+                            <span id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600">🎄</span>
+                            <span id="attendance-block-title">Відмічання на парі та журнал</span>
                         </h3>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Р’С–РґРјС–С‚РєР° РґРѕСЃС‚СѓРїРЅР° РїС–Рґ С‡Р°СЃ РїР°СЂРё (80 С…РІ) вЂў Р—РІРµРґРµРЅР° С‚Р°Р±Р»РёС†СЏ Р·Р±РµСЂС–РіР°С”С‚СЊСЃСЏ РІ Р±Р°Р·С–</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Авто-відмітка при натисканні «Підключитись» для авторизованих • Відмітка доступна під час пари (80 хв)</p>
                     </div>
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-                        <button id="tab-marks" onclick="switchAttendanceTab('marks')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">вњ… Р’С–РґРјС–С‚РєРё</button>
-                        <button id="tab-journal" onclick="switchAttendanceTab('journal')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">рџ“ Р–СѓСЂРЅР°Р» С‚РёР¶РЅСЏ</button>
+                        <button id="tab-marks" onclick="switchAttendanceTab('marks')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">✅ Відмітки</button>
+                        <button id="tab-journal" onclick="switchAttendanceTab('journal')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">📘 Журнал тижня</button>
                     </div>
                 </div>
 
@@ -385,75 +364,75 @@
                 <div id="inline-journal-section" class="hidden space-y-4">
                     <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
                         <div class="text-xs font-bold text-slate-700">
-                            Р—РІРµРґРµРЅРёР№ Р¶СѓСЂРЅР°Р» Р·Р° РїРѕС‚РѕС‡РЅРёР№ С‚РёР¶РґРµРЅСЊ (<span id="journal-week-label"></span>)
+                            Зведений журнал за поточний тиждень (<span id="journal-week-label"></span>)
                         </div>
                         <button onclick="exportJournalCsv()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
-                            рџ“Ґ Р•РєСЃРїРѕСЂС‚ Сѓ CSV/Excel
+                            📥 Експорт у CSV/Excel
                         </button>
                     </div>
                     <div id="journal-table-wrap" class="overflow-x-auto rounded-2xl border border-slate-200/80"></div>
                 </div>
             </div>
 
-            <!-- РЁР’РР”РљР† РЎР•Р Р’Р†РЎР -->
+            <!-- ШВИДКІ СЕРВІСИ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
-                        <span id="services-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">рџЋЃ</span> РЁРІРёРґРєС– СЃРµСЂРІС–СЃРё
+                        <span id="services-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎁</span> Швидкі сервіси
                     </h3>
                     <button id="add-service-btn" onclick="checkAdminAndDo(openServiceModal)" class="hidden btn-accent-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-                        + Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ
+                        + Додати сервіс
                     </button>
                 </div>
                 <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
             </div>
         </div>
 
-        <!-- РџР РђР’Рђ РљРћР›РћРќРљРђ: Р”РћРњРђРЁРќР† Р—РђР’Р”РђРќРќРЇ + Р’РРљР›РђР”РђР§Р† -->
+        <!-- ПРАВА КОЛОНКА: ДОМАШНІ ЗАВДАННЯ + ВИКЛАДАЧІ (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) -->
         <div class="space-y-6">
-            <!-- Р”РћРњРђРЁРќР† Р—РђР’Р”РђРќРќРЇ -->
+            <!-- ДОМАШНІ ЗАВДАННЯ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
-                        <span id="tasks-icon-badge" class="p-2 bg-amber-50 rounded-xl text-amber-600">рџ§¦</span> Р”РѕРјР°С€РЅС– Р·Р°РІРґР°РЅРЅСЏ
+                        <span id="tasks-icon-badge" class="p-2 bg-amber-50 rounded-xl text-amber-600">🧦</span> Домашні завдання
                     </h3>
-                    <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">РђРІС‚Рѕ-РІС…С–Рґ Сѓ TG</span>
+                    <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">Авто-вхід у TG</span>
                 </div>
 
                 <div class="mb-4">
-                    <label for="task-subject-filter" class="block text-[11px] font-bold text-slate-500 mb-1">РџРµСЂРµРіР»СЏРЅСѓС‚Рё РїСЂРµРґРјРµС‚:</label>
+                    <label for="task-subject-filter" class="block text-[11px] font-bold text-slate-500 mb-1">Переглянути предмет:</label>
                     <select id="task-subject-filter" onchange="renderTasks()" class="w-full text-xs font-bold px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
-                        <option value="ALL">РЈСЃС– РїСЂРµРґРјРµС‚Рё</option>
+                        <option value="ALL">Усі предмети</option>
                     </select>
                 </div>
 
                 <form id="task-form" class="space-y-3 mb-5">
                     <div>
-                        <label for="task-subject" class="block text-[11px] font-bold text-slate-500 mb-1">РџСЂРµРґРјРµС‚</label>
+                        <label for="task-subject" class="block text-[11px] font-bold text-slate-500 mb-1">Предмет</label>
                         <select id="task-subject" class="w-full text-xs font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></select>
                     </div>
-                    <textarea id="task-text" rows="2" placeholder="РќР°РїСЂРёРєР»Р°Рґ: Р—РІС–С‚ Р· Р»РѕРіС–СЃС‚РёРєРё..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <textarea id="task-text" rows="2" placeholder="Наприклад: Звіт з логістики..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
                     <div class="flex gap-2.5">
                         <input type="date" id="task-date" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500">
-                        <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer active:scale-95 shrink-0">Р”РѕРґР°С‚Рё</button>
+                        <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer active:scale-95 shrink-0">Додати</button>
                     </div>
                 </form>
                 <div id="tasks-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Р’РРљР›РђР”РђР§Р† -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+            <!-- ВИКЛАДАЧІ (ПОКАЗУЄТЬСЯ ЛИШЕ АВТОРИЗОВАНИМ) -->
+            <div id="teachers-section-card" class="hidden bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center gap-2 mb-3">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
-                        <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">рџ‘ЁвЂЌрџЏ«</span> Р’РёРєР»Р°РґР°С‡С–
+                        <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">👨‍🏫</span> Викладачі
                     </h3>
                     <button id="add-teacher-btn" onclick="checkAdminAndDo(openTeacherModal)" class="hidden btn-primary-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
-                        + Р”РѕРґР°С‚Рё
+                        + Додати
                     </button>
                 </div>
 
                 <div class="mb-3.5">
-                    <input type="text" id="teacher-search-input" oninput="renderTeachers()" placeholder="рџ”Ќ РџРѕС€СѓРє Р·Р° РџР†Р‘ Р°Р±Рѕ РїСЂРµРґРјРµС‚РѕРј..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    <input type="text" id="teacher-search-input" oninput="renderTeachers()" placeholder="🔍 Пошук за ПІБ або предметом..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
 
                 <div id="teachers-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
@@ -461,187 +440,255 @@
         </div>
     </main>
 
-    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ Р”РћР”РђР’РђРќРќРЇ / Р Р•Р”РђР“РЈР’РђРќРќРЇ Р’РРљР›РђР”РђР§Рђ -->
+    <!-- АНІМОВАНИЙ ПЕРСОНАЖ «ФУФЛИК», ЯКИЙ ВИЇЗДЖАЄ З ПРАВОГО БОКУ ПРИ ВХОДІ НА САЙТ -->
+    <div id="fuflik-mascot" class="fuflik-container fuflik-slid-out fixed bottom-4 right-0 sm:bottom-6 z-40 flex items-end gap-2 sm:gap-2.5 pr-2 sm:pr-4 select-none">
+        <div id="fuflik-speech-bubble" onclick="interactWithFuflik()" class="fuflik-bubble-anim relative max-w-[210px] sm:max-w-[240px] bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl rounded-br-sm px-4 py-3 shadow-xl mb-6 cursor-pointer hover:border-amber-400 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+                <p id="fuflik-bubble-text" class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                    Привіт, я фуфлик!
+                </p>
+                <button type="button" onclick="event.stopPropagation(); dismissFuflikMascot();" aria-label="Сховати фуфлика" title="Сховати" class="text-slate-400 hover:text-rose-600 font-bold text-sm leading-none px-1 cursor-pointer">
+                    ×
+                </button>
+            </div>
+            <p id="fuflik-bubble-sub" class="text-[10px] font-semibold text-amber-700 mt-1">
+                Натисни на мене або на «Підключитись»!
+            </p>
+        </div>
+
+        <button id="fuflik-character-btn" type="button" onclick="interactWithFuflik()" aria-label="Фуфлик" title="Натисни на фуфлика!" class="fuflik-body-anim group focus:outline-none cursor-pointer shrink-0">
+            <svg width="96" height="112" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-20 h-24 sm:w-24 sm:h-28 drop-shadow-lg">
+                <!-- Антенка з помпоном -->
+                <path d="M60 20C60 10 68 7 74 10" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="76" cy="10" r="6.5" fill="#F43F5E"/>
+                <circle cx="74" cy="8" r="2" fill="#FFF1F2"/>
+
+                <!-- Ліва ручка, яка махає привітанням -->
+                <g class="fuflik-arm-wave">
+                    <path d="M26 76C13 70 8 56 14 47C18 41 26 43 28 50C30 56 27 64 34 69" fill="#FBBF24" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Права ручка -->
+                <path d="M94 78C105 82 109 92 103 98C99 102 92 99 91 93C90 88 92 84 88 82" fill="#FBBF24" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Пухке тіло фуфлика -->
+                <path d="M25 75C25 42 40 21 60 21C80 21 95 42 95 75C95 103 82 116 60 116C38 116 25 103 25 75Z" fill="#FDE047" stroke="#B45309" stroke-width="3.5"/>
+
+                <!-- Світлий животик -->
+                <ellipse cx="60" cy="90" rx="18" ry="15" fill="#FEF9C3"/>
+
+                <!-- Очі -->
+                <circle cx="46" cy="58" r="9.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="74" cy="58" r="9.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="47.5" cy="59" r="4.5" fill="#0F172A"/>
+                <circle cx="72.5" cy="59" r="4.5" fill="#0F172A"/>
+                <circle cx="49" cy="57" r="1.6" fill="#FFFFFF"/>
+                <circle cx="74" cy="57" r="1.6" fill="#FFFFFF"/>
+
+                <!-- Щічки -->
+                <ellipse cx="36" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+                <ellipse cx="84" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+
+                <!-- Усмішка -->
+                <path d="M49 71C53 77 67 77 71 71" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Ніжки -->
+                <rect x="40" y="113" width="13" height="14" rx="6.5" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+                <rect x="67" y="113" width="13" height="14" rx="6.5" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ДОДАВАННЯ / РЕДАГУВАННЯ ВИКЛАДАЧА -->
     <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
-                <h3 id="teacher-modal-title" class="text-lg font-extrabold text-slate-900">рџ‘ЁвЂЌрџЏ« Р”РѕРґР°С‚Рё РІРёРєР»Р°РґР°С‡Р°</h3>
-                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+                <h3 id="teacher-modal-title" class="text-lg font-extrabold text-slate-900">👨‍🏫 Додати викладача</h3>
+                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
             <form id="teacher-form" class="space-y-3.5">
                 <input type="hidden" id="teacher-edit-index">
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ *</label>
-                        <input type="text" id="teacher-lastname" placeholder="Р‘СЂР°С‚С–С€РєРѕ" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище *</label>
+                        <input type="text" id="teacher-lastname" placeholder="Братішко" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ *</label>
-                        <input type="text" id="teacher-firstname" placeholder="Р’'СЏС‡РµСЃР»Р°РІ" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я *</label>
+                        <input type="text" id="teacher-firstname" placeholder="В'ячеслав" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕ-Р±Р°С‚СЊРєРѕРІС–</label>
-                        <input type="text" id="teacher-middlename" placeholder="Р’'СЏС‡РµСЃР»Р°РІРѕРІРёС‡" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">По-батькові</label>
+                        <input type="text" id="teacher-middlename" placeholder="В'ячеславович" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">РќРѕРјРµСЂ С‚РµР»РµС„РѕРЅСѓ</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Номер телефону</label>
                         <input type="tel" id="teacher-phone" placeholder="+380 (XX) XXX-XX-XX" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Email / РџРѕС€С‚Р°</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Email / Пошта</label>
                         <input type="email" id="teacher-email" placeholder="teacher@nubip.edu.ua" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕСЃР°РґР° / РЎС‚СѓРїС–РЅСЊ</label>
-                        <input type="text" id="teacher-position" placeholder="Р”РѕС†РµРЅС‚, Рє.С‚.РЅ. / РЎС‚Р°СЂС€РёР№ РІРёРєР»Р°РґР°С‡" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Посада / Ступінь</label>
+                        <input type="text" id="teacher-position" placeholder="Доцент, к.т.н. / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">РљР°С„РµРґСЂР° / РљР°Р±С–РЅРµС‚</label>
-                        <input type="text" id="teacher-department" placeholder="РљР°С„. С‚СЂР°РЅСЃРїРѕСЂС‚РЅРёС… С‚РµС…РЅРѕР»РѕРіС–Р№, 202 Рє.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Кафедра / Кабінет</label>
+                        <input type="text" id="teacher-department" placeholder="Каф. транспортних технологій, 202 к.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
-                <!-- Р’РР‘Р†Р  РџР Р•Р”РњР•РўР†Р’: Р†РЎРќРЈР®Р§Р† + Р’Р РЈР§РќРЈ -->
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
-                    <label class="block text-xs font-extrabold text-slate-700">рџ“љ РЇРєС– РїСЂРµРґРјРµС‚Рё РІРµРґРµ РІРёРєР»Р°РґР°С‡:</label>
-                    <p class="text-[11px] text-slate-500">РќР°С‚РёСЃРЅС–С‚СЊ РЅР° С–СЃРЅСѓСЋС‡С– РїСЂРµРґРјРµС‚Рё Р·С– СЃРїРёСЃРєСѓ Р°Р±Рѕ РІРїРёС€С–С‚СЊ РІР»Р°СЃРЅРёР№ РЅРёР¶С‡Рµ:</p>
+                    <label class="block text-xs font-extrabold text-slate-700">📚 Які предмети веде викладач:</label>
+                    <p class="text-[11px] text-slate-500">Натисніть на існуючі предмети зі списку або впишіть власний нижче:</p>
 
                     <div id="teacher-existing-subjects-box" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1"></div>
 
                     <div class="flex gap-2 pt-1">
-                        <input type="text" id="teacher-custom-subject-input" placeholder="Р’РїРёСЃР°С‚Рё РїСЂРµРґРјРµС‚ РІСЂСѓС‡РЅСѓ..." class="flex-grow text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
-                        <button type="button" onclick="addCustomSubjectToTeacher()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">+ Р”РѕРґР°С‚Рё</button>
+                        <input type="text" id="teacher-custom-subject-input" placeholder="Вписати предмет вручну..." class="flex-grow text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="addCustomSubjectToTeacher()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">+ Додати</button>
                     </div>
 
                     <div id="teacher-selected-subjects-wrap" class="pt-1.5 border-t border-slate-200/70">
-                        <div class="text-[11px] font-bold text-slate-500 mb-1">РћР±СЂР°РЅС– РїСЂРµРґРјРµС‚Рё:</div>
+                        <div class="text-[11px] font-bold text-slate-500 mb-1">Обрані предмети:</div>
                         <div id="teacher-selected-subjects-list" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р”РѕРґР°С‚РєРѕРІР° С–РЅС„РѕСЂРјР°С†С–СЏ (Telegram, РєРѕРЅСЃСѓР»СЊС‚Р°С†С–С— С‚РѕС‰Рѕ)</label>
-                    <textarea id="teacher-notes" rows="2" placeholder="РќР°РїСЂРёРєР»Р°Рґ: РљРѕРЅСЃСѓР»СЊС‚Р°С†С–С— С‰РѕСЃРµСЂРµРґРё Рѕ 14:00, Telegram @..." class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Додаткова інформація (Telegram, консультації тощо)</label>
+                    <textarea id="teacher-notes" rows="2" placeholder="Наприклад: Консультації щосереди о 14:00, Telegram @..." class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
                 </div>
 
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeTeacherModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                    <button type="button" onclick="closeTeacherModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ РџР•Р Р•Р“Р›РЇР”РЈ РљРђР РўРљР Р’РРљР›РђР”РђР§Рђ -->
+    <!-- МОДАЛЬНЕ ВІКНО ПЕРЕГЛЯДУ КАРТКИ ВИКЛАДАЧА -->
     <div id="teacher-view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div class="flex justify-between items-start gap-2">
                 <div>
-                    <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 mb-1">рџ‘ЁвЂЌрџЏ« РљР°СЂС‚РєР° РІРёРєР»Р°РґР°С‡Р°</span>
-                    <h3 id="tv-fullname" class="text-lg font-extrabold text-slate-900">РџР†Р‘ РІРёРєР»Р°РґР°С‡Р°</h3>
+                    <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 mb-1">👨‍🏫 Картка викладача</span>
+                    <h3 id="tv-fullname" class="text-lg font-extrabold text-slate-900">ПІБ викладача</h3>
                     <p id="tv-position" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
                 </div>
-                <button onclick="closeTeacherViewModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+                <button onclick="closeTeacherViewModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
 
             <div id="tv-details" class="space-y-2.5 text-xs"></div>
 
             <div class="flex justify-end pt-2">
-                <button onclick="closeTeacherViewModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+                <button onclick="closeTeacherViewModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
             </div>
         </div>
     </div>
 
-    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ Р†Рњ'РЇ, РџР Р†Р—Р’РР©Р• РўРђ Р®Р—Р•Р РќР•Р™Рњ -->
+    <!-- МОДАЛЬНЕ ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ -->
     <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div>
-                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">вњ€пёЏ РџСЂРѕС„С–Р»СЊ Р°РєР°СѓРЅС‚Р°</span>
-                <h3 id="tg-profile-title" class="text-lg font-extrabold text-slate-900">Р’РєР°Р¶С–С‚СЊ Р†Рј'СЏ С‚Р° РџСЂС–Р·РІРёС‰Рµ</h3>
-                <p class="text-xs text-slate-500 mt-1">Р¦С– РґР°РЅС– С‚Р° РІР°С€ СЋР·РµСЂРЅРµР№Рј Telegram РІС–РґРѕР±СЂР°Р¶Р°С‚РёРјСѓС‚СЊСЃСЏ РІ Р°РєР°СѓРЅС‚С–.</p>
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">✈️ Профіль акаунта</span>
+                <h3 id="tg-profile-title" class="text-lg font-extrabold text-slate-900">Вкажіть Ім'я та Прізвище</h3>
+                <p class="text-xs text-slate-500 mt-1">Ці дані та ваш юзернейм Telegram відображатимуться в акаунті.</p>
             </div>
 
             <form id="tg-profile-form" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
-                    <input type="text" id="tg-profile-firstname" placeholder="Р’РІРµРґС–С‚СЊ С–Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
+                    <input type="text" id="tg-profile-firstname" placeholder="Введіть ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
-                    <input type="text" id="tg-profile-lastname" placeholder="Р’РІРµРґС–С‚СЊ РїСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="tg-profile-lastname" placeholder="Введіть прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј Telegram</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм Telegram</label>
                     <input type="text" id="tg-profile-username" placeholder="@username" class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500 text-slate-700">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" id="tg-profile-cancel-btn" onclick="closeTgProfileModal()" class="hidden px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё РїСЂРѕС„С–Р»СЊ</button>
+                    <button type="button" id="tg-profile-cancel-btn" onclick="closeTgProfileModal()" class="hidden px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти профіль</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ РќРђР›РђРЁРўРЈР’РђРќР¬ (вљ™пёЏ) -->
+    <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУВАНЬ (⚙️) -->
     <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">вљ™пёЏ РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">⚙️ Налаштування</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
 
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
                 <div>
-                    <div class="text-xs font-extrabold text-slate-800">вќ„пёЏ Р›С–С‚Р°СЋС‡С– С‡Р°СЃС‚РёРЅРєРё</div>
-                    <div class="text-[11px] text-slate-500">РЎРЅС–Рі, Р»РёСЃС‚СЏ С‚Р° С–РЅС€С– Р°РЅС–РјРѕРІР°РЅС– РµР»РµРјРµРЅС‚Рё</div>
+                    <div class="text-xs font-extrabold text-slate-800">❄️ Літаючі частинки</div>
+                    <div class="text-[11px] text-slate-500">Сніг, листя та інші анімовані елементи</div>
                 </div>
                 <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">
-                    РЈР’Р†РњРљ
+                    УВІМК
                 </button>
             </div>
 
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
                 <div>
-                    <div class="text-xs font-extrabold text-slate-800">рџЄЄ Р†Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‚Р° СЋР·РµСЂРЅРµР№Рј</div>
-                    <div id="settings-profile-preview" class="text-[11px] text-slate-500">РќРµ РІРєР°Р·Р°РЅРѕ</div>
+                    <div class="text-xs font-extrabold text-slate-800">👾 Персонаж «Фуфлик»</div>
+                    <div class="text-[11px] text-slate-500">Показати або сховати персонажа збоку екрана</div>
+                </div>
+                <button type="button" onclick="toggleFuflikMascot()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer shrink-0">
+                    Показати / Сховати
+                </button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-800">🪪 Ім'я, прізвище та юзернейм</div>
+                    <div id="settings-profile-preview" class="text-[11px] text-slate-500">Не вказано</div>
                 </div>
                 <button type="button" onclick="closeSettingsModal(); openTgProfileModal(true);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">
-                    Р—РјС–РЅРёС‚Рё
+                    Змінити
                 </button>
             </div>
 
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <div class="text-xs font-extrabold text-slate-800">рџ”— РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°</div>
-                        <div class="text-[11px] text-slate-500">Р—РіРµРЅРµСЂСѓР№С‚Рµ РєРѕРґ С‚СѓС‚ С– РІСЃС‚Р°РІС‚Рµ РЅР° РџРљ, С‰РѕР± СѓРІС–Р№С‚Рё</div>
+                        <div class="text-xs font-extrabold text-slate-800">🔗 Синхронізація акаунта</div>
+                        <div class="text-[11px] text-slate-500">Згенеруйте код тут і вставте на ПК, щоб увійти</div>
                     </div>
                     <button type="button" onclick="generateSyncCode()" class="btn-primary-season px-3 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">
-                        РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°
+                        Синхронізація акаунта
                     </button>
                 </div>
 
                 <div id="generated-code-box" class="hidden bg-white p-3 rounded-xl border border-blue-200 space-y-1.5">
-                    <div class="text-[11px] font-bold text-slate-500">Р’Р°С€ РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С— (РґС–С” 15 С…РІ):</div>
+                    <div class="text-[11px] font-bold text-slate-500">Ваш код синхронізації (діє 15 хв):</div>
                     <div class="flex items-center justify-between gap-2">
                         <span id="generated-sync-code" class="text-base font-extrabold tracking-wider text-blue-700 select-all">------</span>
-                        <button type="button" onclick="copyGeneratedCode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer">РљРѕРїС–СЋРІР°С‚Рё</button>
+                        <button type="button" onclick="copyGeneratedCode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer">Копіювати</button>
                     </div>
                 </div>
 
                 <div class="pt-2 border-t border-slate-200/70 space-y-2">
-                    <label class="block text-[11px] font-bold text-slate-600">Р’СЃС‚Р°РІРёС‚Рё РєРѕРґ РЅР° РџРљ:</label>
+                    <label class="block text-[11px] font-bold text-slate-600">Вставити код на ПК:</label>
                     <div class="flex gap-2">
-                        <input type="text" id="settings-sync-code-input" placeholder="РќР°РїСЂРёРєР»Р°Рґ: TL-A1B2C3" class="flex-grow text-xs font-bold uppercase px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="settings-sync-code-input" placeholder="Наприклад: TL-A1B2C3" class="flex-grow text-xs font-bold uppercase px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
                         <button type="button" onclick="redeemSyncCode(document.getElementById('settings-sync-code-input').value)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shrink-0">
-                            РЈРІС–Р№С‚Рё
+                            Увійти
                         </button>
                     </div>
                     <p id="settings-sync-msg" class="text-[11px] font-semibold hidden"></p>
@@ -649,32 +696,32 @@
             </div>
 
             <div class="flex justify-end">
-                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
             </div>
         </div>
     </div>
 
-    <!-- Р†РќРЁР† РњРћР”РђР›Р¬РќР† Р’Р†РљРќРђ -->
+    <!-- ІНШІ МОДАЛЬНІ ВІКНА -->
     <div id="lesson-hw-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div class="flex justify-between items-center mb-3">
-                <h3 class="text-lg font-extrabold text-slate-900">рџ“Њ Р—Р°РґР°С‚Рё Р”Р— РґРѕ РїР°СЂРё</h3>
-                <button onclick="closeLessonHwModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+                <h3 class="text-lg font-extrabold text-slate-900">📌 Задати ДЗ до пари</h3>
+                <button onclick="closeLessonHwModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
             <p id="lesson-hw-subject-label" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-2 rounded-xl mb-4"></p>
             <form id="lesson-hw-form" class="space-y-3.5">
                 <input type="hidden" id="lesson-hw-subject">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р©Рѕ Р·Р°РґР°Р»Рё?</label>
-                    <textarea id="lesson-hw-text" rows="3" placeholder="Р’РїРёС€Рё С‚РµРєСЃС‚ РґРѕРјР°С€РЅСЊРѕРіРѕ Р·Р°РІРґР°РЅРЅСЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Що задали?</label>
+                    <textarea id="lesson-hw-text" rows="3" placeholder="Впиши текст домашнього завдання..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕРєР°Р·СѓРІР°С‚Рё Р±С–Р»СЏ РїР°СЂРё РґРѕ (СЃС‚СЂРѕРє):</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Показувати біля пари до (строк):</label>
                     <input type="date" id="lesson-hw-until" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeLessonHwModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё Р”Р—</button>
+                    <button type="button" onclick="closeLessonHwModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Зберегти ДЗ</button>
                 </div>
             </form>
         </div>
@@ -684,47 +731,47 @@
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center pb-4 border-b border-slate-100">
                 <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">рџ›ЎпёЏ РђРґРјС–РЅ-РїР°РЅРµР»СЊ РїРѕСЂС‚Р°Р»Сѓ</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">РЎС‚РёР»СЊ СЃРµР·РѕРЅСѓ, РїСЂР°РІР° РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ С‚Р° РІС–РґРІС–РґСѓРІР°РЅС–СЃС‚СЊ</p>
+                    <h3 class="text-lg font-extrabold text-slate-900">🛡️ Адмін-панель порталу</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Стиль сезону, права користувачів та відвідуваність</p>
                 </div>
-                <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+                <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
             <div class="py-4 overflow-y-auto flex-grow space-y-5">
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h4 class="text-xs font-bold text-slate-800">рџЋЁ РЎС‚РёР»СЊ РѕС„РѕСЂРјР»РµРЅРЅСЏ РїРѕСЂС‚Р°Р»Сѓ</h4>
-                            <p class="text-[11px] text-slate-500">Р—Р°СЃС‚РѕСЃРѕРІСѓС”С‚СЊСЃСЏ РґР»СЏ РІСЃС–С… РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ</p>
+                            <h4 class="text-xs font-bold text-slate-800">🎨 Стиль оформлення порталу</h4>
+                            <p class="text-[11px] text-slate-500">Застосовується для всіх користувачів</p>
                         </div>
-                        <span id="admin-current-season-label" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800">РђРєС‚РёРІРЅРёР№: вќ„пёЏ Р—РёРјР°</span>
+                        <span id="admin-current-season-label" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800">Активний: ❄️ Зима</span>
                     </div>
                     <div id="admin-season-buttons" class="flex flex-wrap gap-2">
-                        <button type="button" data-season="winter" onclick="adminSetSeason('winter')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">вќ„пёЏ Р—РёРјР°</button>
-                        <button type="button" data-season="spring" onclick="adminSetSeason('spring')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџЊё Р’РµСЃРЅР°</button>
-                        <button type="button" data-season="summer" onclick="adminSetSeason('summer')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">вЂпёЏ Р›С–С‚Рѕ</button>
-                        <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџЌ‚ РћСЃС–РЅСЊ</button>
-                        <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџ“љ Р—РІРёС‡Р°Р№РЅРёР№</button>
+                        <button type="button" data-season="winter" onclick="adminSetSeason('winter')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
+                        <button type="button" data-season="spring" onclick="adminSetSeason('spring')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
+                        <button type="button" data-season="summer" onclick="adminSetSeason('summer')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
+                        <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
+                        <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
                     </div>
                 </div>
 
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
                     <div>
-                        <h4 class="text-xs font-bold text-slate-800">РћС‡РёСЃС‚РёС‚Рё РІСЃС– СЃРїРёСЃРєРё РІС–РґРІС–РґСѓРІР°РЅРѕСЃС‚С–</h4>
-                        <p class="text-[11px] text-slate-500">Р’РёРґР°Р»РёС‚СЊ СѓСЃС– РІС–РґРјС–С‚РєРё РЅР° РїР°СЂР°С… Р·Р° РїРѕС‚РѕС‡РЅРёР№ С‚РёР¶РґРµРЅСЊ</p>
+                        <h4 class="text-xs font-bold text-slate-800">Очистити всі списки відвідуваності</h4>
+                        <p class="text-[11px] text-slate-500">Видалить усі відмітки на парах за поточний тиждень</p>
                     </div>
-                    <button onclick="adminClearAttendance()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer">рџ—‘пёЏ РћС‡РёСЃС‚РёС‚Рё СЃРїРёСЃРєРё</button>
+                    <button onclick="adminClearAttendance()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer">🗑️ Очистити списки</button>
                 </div>
 
                 <div>
                     <div class="flex justify-between items-center mb-3">
-                        <h4 class="text-sm font-bold text-slate-800">рџ‘Ґ РљРѕСЂРёСЃС‚СѓРІР°С‡С– РїРѕСЂС‚Р°Р»Сѓ</h4>
-                        <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-semibold cursor-pointer">рџ”„ РћРЅРѕРІРёС‚Рё</button>
+                        <h4 class="text-sm font-bold text-slate-800">👥 Користувачі порталу</h4>
+                        <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-semibold cursor-pointer">🔄 Оновити</button>
                     </div>
                     <div id="admin-users-list" class="space-y-2.5"></div>
                 </div>
             </div>
             <div class="pt-3 border-t border-slate-100 flex justify-end">
-                <button onclick="closeAdminPanel()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+                <button onclick="closeAdminPanel()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
             </div>
         </div>
     </div>
@@ -732,59 +779,59 @@
     <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
             <div class="flex justify-between items-center mb-4">
-                <h3 id="auth-modal-title" class="text-lg font-extrabold text-slate-900">рџ”ђ Р’С…С–Рґ РІ СЃРёСЃС‚РµРјСѓ</h3>
-                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg cursor-pointer">Г—</button>
+                <h3 id="auth-modal-title" class="text-lg font-extrabold text-slate-900">🔐 Вхід в систему</h3>
+                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg cursor-pointer">×</button>
             </div>
             <form id="login-form" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј</label>
-                    <input type="text" id="login-nickname" placeholder="@username Р°Р±Рѕ РЅС–Рє..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
+                    <input type="text" id="login-nickname" placeholder="@username або нік..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџР°СЂРѕР»СЊ</label>
-                    <input type="password" id="login-password" placeholder="РџР°СЂРѕР»СЊ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Пароль..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
-                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">РќРµРїСЂР°РІРёР»СЊРЅРёР№ СЋР·РµСЂРЅРµР№Рј Р°Р±Рѕ РїР°СЂРѕР»СЊ!</p>
+                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний юзернейм або пароль!</p>
                 <div class="pt-2 flex flex-col gap-2">
-                    <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">РЈРІС–Р№С‚Рё</button>
-                    <button type="button" onclick="openAuthSyncBox()" class="text-xs text-emerald-700 hover:underline text-center font-bold cursor-pointer">рџ”— Р’С…С–Рґ Р·Р° РєРѕРґРѕРј СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С— (РџРљ)</button>
-                    <button type="button" onclick="switchToRegister()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Р©Рµ РЅРµРјР°С” Р°РєР°СѓРЅС‚Р°? Р—Р°СЂРµС”СЃС‚СЂСѓРІР°С‚РёСЃСЏ</button>
+                    <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Увійти</button>
+                    <button type="button" onclick="openAuthSyncBox()" class="text-xs text-emerald-700 hover:underline text-center font-bold cursor-pointer">🔗 Вхід за кодом синхронізації (ПК)</button>
+                    <button type="button" onclick="switchToRegister()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Ще немає акаунта? Зареєструватися</button>
                 </div>
             </form>
 
             <div id="auth-sync-box" class="space-y-3 hidden">
-                <p class="text-xs text-slate-500">Р’СЃС‚Р°РІС‚Рµ РєРѕРґ, Р·РіРµРЅРµСЂРѕРІР°РЅРёР№ Сѓ СЂРѕР·РґС–Р»С– В«РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°В» (вљ™пёЏ):</p>
-                <input type="text" id="modal-sync-code-input" placeholder="РќР°РїСЂРёРєР»Р°Рґ: TL-A1B2C3" class="w-full text-sm font-bold uppercase px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                <p class="text-xs text-slate-500">Вставте код, згенерований у розділі «Синхронізація акаунта» (⚙️):</p>
+                <input type="text" id="modal-sync-code-input" placeholder="Наприклад: TL-A1B2C3" class="w-full text-sm font-bold uppercase px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 <p id="modal-sync-error" class="text-xs text-rose-600 font-semibold hidden"></p>
                 <div class="flex flex-col gap-2 pt-1">
                     <button type="button" onclick="redeemSyncCode(document.getElementById('modal-sync-code-input').value, true)" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">
-                        РЈРІС–Р№С‚Рё Р·Р° РєРѕРґРѕРј
+                        Увійти за кодом
                     </button>
-                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">в†ђ РќР°Р·Р°Рґ РґРѕ РІС…РѕРґСѓ</button>
+                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">← Назад до входу</button>
                 </div>
             </div>
 
             <form id="register-form" class="space-y-3 hidden">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
-                    <input type="text" id="reg-firstname" placeholder="Р’Р°С€Рµ С–Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
+                    <input type="text" id="reg-firstname" placeholder="Ваше ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
-                    <input type="text" id="reg-lastname" placeholder="Р’Р°С€Рµ РїСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="reg-lastname" placeholder="Ваше прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Юзернейм</label>
                     <input type="text" id="reg-nickname" placeholder="@username..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџР°СЂРѕР»СЊ</label>
-                    <input type="password" id="reg-password" placeholder="РЎС‚РІРѕСЂС–С‚СЊ РїР°СЂРѕР»СЊ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
+                    <input type="password" id="reg-password" placeholder="Створіть пароль..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
-                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">РўР°РєРёР№ СЋР·РµСЂРЅРµР№Рј РІР¶Рµ Р·Р°Р№РЅСЏС‚РёР№!</p>
+                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">Такий юзернейм вже зайнятий!</p>
                 <div class="pt-2 flex flex-col gap-2">
-                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">РЎС‚РІРѕСЂРёС‚Рё Р°РєР°СѓРЅС‚</button>
-                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Р’Р¶Рµ С” Р°РєР°СѓРЅС‚? РЈРІС–Р№С‚Рё</button>
+                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Створити акаунт</button>
+                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Вже є акаунт? Увійти</button>
                 </div>
             </form>
         </div>
@@ -792,23 +839,23 @@
 
     <div id="manual-attendance-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">вњЌпёЏ Р’С–РґРјС–С‚РєР° РЅР° РїР°СЂС–</h3>
-            <p class="text-xs text-slate-500 mb-4">Р’РІРµРґС–С‚СЊ С–Рј'СЏ С‚Р° РїСЂС–Р·РІРёС‰Рµ РґР»СЏ РІС–РґРјС–С‚РєРё:</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">✍️ Відмітка на парі</h3>
+            <p class="text-xs text-slate-500 mb-4">Введіть ім'я та прізвище для відмітки:</p>
             <form id="manual-attendance-form" class="space-y-3">
                 <input type="hidden" id="manual-lesson-id">
                 <input type="hidden" id="manual-day-idx">
                 <input type="hidden" id="manual-lesson-idx">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
-                    <input type="text" id="manual-firstname" placeholder="Р†Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я</label>
+                    <input type="text" id="manual-firstname" placeholder="Ім'я..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
-                    <input type="text" id="manual-lastname" placeholder="РџСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище</label>
+                    <input type="text" id="manual-lastname" placeholder="Прізвище..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р’С–РґРјС–С‚РёС‚РёСЃСЏ</button>
+                    <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Відмітитися</button>
                 </div>
             </form>
         </div>
@@ -816,11 +863,11 @@
 
     <div id="attendance-list-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">рџ“‹ РЎРїРёСЃРѕРє РїСЂРёСЃСѓС‚РЅС–С…</h3>
-            <p id="attendance-modal-subtitle" class="text-xs text-slate-500 mb-4">РџСЂРµРґРјРµС‚</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">📋 Список присутніх</h3>
+            <p id="attendance-modal-subtitle" class="text-xs text-slate-500 mb-4">Предмет</p>
             <div id="attendance-names-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1 mb-4"></div>
             <div class="flex justify-end">
-                <button onclick="closeAttendanceListModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+                <button onclick="closeAttendanceListModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
             </div>
         </div>
     </div>
@@ -828,63 +875,63 @@
     <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
             <p id="info-modal-text" class="text-sm font-bold text-slate-800 mb-4"></p>
-            <button onclick="closeInfoModal()" class="btn-primary-season px-5 py-2 rounded-2xl text-xs font-bold cursor-pointer">Р—СЂРѕР·СѓРјС–Р»Рѕ</button>
+            <button onclick="closeInfoModal()" class="btn-primary-season px-5 py-2 rounded-2xl text-xs font-bold cursor-pointer">Зрозуміло</button>
         </div>
     </div>
 
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">рџ—‘пёЏ РџС–РґС‚РІРµСЂРґР¶РµРЅРЅСЏ</h3>
-            <p id="confirm-text" class="text-xs text-slate-600 mb-5">Р’Рё РґС–Р№СЃРЅРѕ С…РѕС‡РµС‚Рµ РІРёРґР°Р»РёС‚Рё С†РµР№ РµР»РµРјРµРЅС‚?</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🗑️ Підтвердження</h3>
+            <p id="confirm-text" class="text-xs text-slate-600 mb-5">Ви дійсно хочете видалити цей елемент?</p>
             <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р’РёРґР°Р»РёС‚Рё</button>
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Видалити</button>
             </div>
         </div>
     </div>
 
     <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Р”РѕРґР°С‚Рё РїР°СЂСѓ</h3>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати пару</h3>
             <form id="lesson-form" class="space-y-4">
                 <input type="hidden" id="edit-index">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Р”РµРЅСЊ С‚РёР¶РЅСЏ</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">День тижня</label>
                     <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 font-medium">
-                        <option value="1">РџРѕРЅРµРґС–Р»РѕРє</option><option value="2">Р’С–РІС‚РѕСЂРѕРє</option><option value="3">РЎРµСЂРµРґР°</option><option value="4">Р§РµС‚РІРµСЂ</option><option value="5">Рџ'СЏС‚РЅРёС†СЏ</option>
+                        <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Р§Р°СЃ РїРѕС‡Р°С‚РєСѓ</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Час початку</label>
                         <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">РўРёРї Р·Р°РЅСЏС‚С‚СЏ</label>
-                        <input type="text" id="lesson-type" placeholder="Р›РµРєС†С–СЏ / РџСЂР°РєС‚РёРєР°" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Тип заняття</label>
+                        <input type="text" id="lesson-type" placeholder="Лекція / Практика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РќР°Р·РІР° РїСЂРµРґРјРµС‚Сѓ</label>
-                    <input type="text" id="lesson-name" placeholder="Р’РёС‰Р° РјР°С‚РµРјР°С‚РёРєР°" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва предмету</label>
+                    <input type="text" id="lesson-name" placeholder="Вища математика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Р’РёРєР»Р°РґР°С‡</label>
-                        <input type="text" id="lesson-teacher" placeholder="Р†РІР°РЅРѕРІ Р†.Р†." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Викладач</label>
+                        <input type="text" id="lesson-teacher" placeholder="Іванов І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">РђСѓРґРёС‚РѕСЂС–СЏ</label>
-                        <input type="text" id="lesson-room" placeholder="202 Рє.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Аудиторія</label>
+                        <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РџРѕСЃРёР»Р°РЅРЅСЏ (Zoom / Meet)</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (Zoom / Meet)</label>
                     <input type="url" id="lesson-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
                 </div>
             </form>
         </div>
@@ -892,124 +939,38 @@
 
     <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="service-modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ</h3>
+            <h3 id="service-modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати сервіс</h3>
             <form id="service-form" class="space-y-4">
                 <input type="hidden" id="service-edit-index">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РќР°Р·РІР° СЃРµСЂРІС–СЃСѓ</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва сервісу</label>
                     <input type="text" id="service-name" placeholder="Google Classroom" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РћРїРёСЃ</label>
-                    <input type="text" id="service-desc" placeholder="Р—Р°РІРґР°РЅРЅСЏ С‚Р° РјР°С‚РµСЂС–Р°Р»Рё" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Опис</label>
+                    <input type="text" id="service-desc" placeholder="Завдання та матеріали" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Р†РєРѕРЅРєР° (РµРјР°РґР·С–)</label>
-                    <input type="text" id="service-icon" placeholder="рџЋ“" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Іконка (емадзі)</label>
+                    <input type="text" id="service-icon" placeholder="🎓" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РџРѕСЃРёР»Р°РЅРЅСЏ (URL)</label>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (URL)</label>
                     <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
-                    <button type="submit" class="btn-accent-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                    <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="btn-accent-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
                 </div>
             </form>
         </div>
     </div>
 
-
-    <!-- Р¤РЈР¤Р›РРљ Р’РР›РђР—РРўР¬ Р—Р‘РћРљРЈ -->
-    <div id="fuflyk-widget" aria-live="polite">
-        <div id="fuflyk-bubble" class="fuflyk-bubble-hidden">
-            <div class="flex items-start justify-between gap-2">
-                <span id="fuflyk-speech-text">РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє</span>
-                <button type="button" onclick="hideFuflykBubble()" aria-label="Р—Р°РєСЂРёС‚Рё РїС–РґРєР°Р·РєСѓ" class="text-slate-400 hover:text-slate-700 font-bold text-xs leading-none cursor-pointer px-0.5">Г—</button>
-            </div>
-        </div>
-        <button id="fuflyk-avatar-btn" type="button" onclick="toggleFuflykGreeting()" title="РџРѕРіРѕРІРѕСЂРёС‚Рё Р· Р¤СѓС„Р»РёРєРѕРј" aria-label="Р¤СѓС„Р»РёРє">
-            <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Р’СѓС€РєР° -->
-                <path d="M22 34L15 13L35 24Z" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M23 30L19 18L31 25Z" fill="#fde68a"/>
-                <path d="M58 34L65 13L45 24Z" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M57 30L61 18L49 25Z" fill="#fde68a"/>
-                <!-- Р“РѕР»РѕРІР° -->
-                <ellipse cx="40" cy="44" rx="22" ry="19" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
-                <!-- Р§СѓР±С‡РёРє -->
-                <path d="M36 25L40 19L43 25L47 21L45 27" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- РћС‡С– -->
-                <circle cx="32" cy="42" r="3.4" fill="#0f172a"/>
-                <circle cx="31" cy="40.8" r="1.2" fill="#ffffff"/>
-                <circle cx="48" cy="42" r="3.4" fill="#0f172a"/>
-                <circle cx="47" cy="40.8" r="1.2" fill="#ffffff"/>
-                <!-- Р©С–С‡РєРё -->
-                <ellipse cx="26" cy="47" rx="3.5" ry="2.2" fill="#fca5a5" opacity="0.75"/>
-                <ellipse cx="54" cy="47" rx="3.5" ry="2.2" fill="#fca5a5" opacity="0.75"/>
-                <!-- РќС–СЃ С‚Р° РїРѕСЃРјС–С€РєР° -->
-                <ellipse cx="40" cy="46.5" rx="3" ry="2.2" fill="#fb7185"/>
-                <path d="M35.5 50.5C37.2 53 39.2 53 40 50.5C40.8 53 42.8 53 44.5 50.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Р›РѕРіС–СЃС‚РёС‡РЅРёР№ Р±РµР№РґР¶РёРє/РєРѕРјС–СЂ -->
-                <path d="M26 62L40 68L54 62" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="40" cy="68" r="3" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
-            </svg>
-        </button>
-    </div>
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
         const LESSON_DURATION_MINUTES = 80;
         const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
-
-        // === Р¤РЈР¤Р›РРљ: РџРћРЇР’Рђ Р—Р‘РћРљРЈ Р— РџР РР’Р†РўРђРќРќРЇРњ ===
-        let fuflykSpeechTimer = null;
-        const fuflykPhrases = [
-            "РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє рџ‘‹",
-            "РќР°С‚РёСЃРЅРё В«РџС–РґРєР»СЋС‡РёС‚РёСЃСЊВ» РїС–Рґ С‡Р°СЃ Р°РєС‚РёРІРЅРѕС— РїР°СЂРё вЂ” С– СЏ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ РІС–РґРјС–С‡Сѓ С‚РµР±Рµ!",
-            "РЈСЃС– РїР°СЂРё, Р”Р— С– РєРѕРЅС‚Р°РєС‚Рё РІРёРєР»Р°РґР°С‡С–РІ СѓР¶Рµ СЂРѕР·РєР»Р°РґРµРЅС– РїРѕ РїРѕР»РёС‡РєР°С… рџ“¦",
-            "Р—Р°Р·РёСЂРЅРё Сѓ В«рџ“ Р–СѓСЂРЅР°Р» С‚РёР¶РЅСЏВ», С‰РѕР± РїРµСЂРµРІС–СЂРёС‚Рё РІС–РґРІС–РґСѓРІР°РЅС–СЃС‚СЊ Р°Р±Рѕ РІРёРІР°РЅС‚Р°Р¶РёС‚Рё CSV."
-        ];
-        let fuflykPhraseIdx = 0;
-
-        function showFuflykMessage(text, autoHideMs = 7500) {
-            const widget = document.getElementById('fuflyk-widget');
-            const bubble = document.getElementById('fuflyk-bubble');
-            const speechEl = document.getElementById('fuflyk-speech-text');
-            if (!widget || !bubble || !speechEl) return;
-
-            speechEl.innerText = text;
-            widget.classList.add('fuflyk-visible');
-            bubble.classList.remove('fuflyk-bubble-hidden');
-
-            if (fuflykSpeechTimer) clearTimeout(fuflykSpeechTimer);
-            if (autoHideMs > 0) {
-                fuflykSpeechTimer = setTimeout(() => {
-                    bubble.classList.add('fuflyk-bubble-hidden');
-                }, autoHideMs);
-            }
-        }
-
-        function hideFuflykBubble() {
-            const bubble = document.getElementById('fuflyk-bubble');
-            if (bubble) bubble.classList.add('fuflyk-bubble-hidden');
-        }
-
-        function toggleFuflykGreeting() {
-            const bubble = document.getElementById('fuflyk-bubble');
-            if (!bubble) return;
-            if (bubble.classList.contains('fuflyk-bubble-hidden')) {
-                fuflykPhraseIdx = (fuflykPhraseIdx + 1) % fuflykPhrases.length;
-                showFuflykMessage(fuflykPhrases[fuflykPhraseIdx], 7500);
-            } else {
-                hideFuflykBubble();
-            }
-        }
-
-        setTimeout(() => {
-            showFuflykMessage("РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє рџ‘‹", 8500);
-        }, 550);
-
 
         const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
         const tgUser = tgWebApp && tgWebApp.initDataUnsafe ? tgWebApp.initDataUnsafe.user : null;
@@ -1022,6 +983,65 @@
                 if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor('#ffffff');
             } catch (_) {}
         }
+
+        // === ПЕРСОНАЖ «ФУФЛИК»: ВИЇЗД ЗБОКУ ПРИ ЗАХОДІ НА САЙТ ТА ІНТЕРАКТИВ ===
+        const fuflikReplies = [
+            { main: "Привіт, я фуфлик!", sub: "Радий бачити тебе на порталі ТЛ-26008Б!" },
+            { main: "Натиснув «Підключитись» — і вже відмічений!", sub: "Авто-відмітка працює для авторизованих." },
+            { main: "Фуфлик перевірив розклад!", sub: "Не забудь глянути домашні завдання." },
+            { main: "Ще трошки і кінець пари!", sub: "Тисни на мене, якщо хочеш привітатись ще раз!" }
+        ];
+        let fuflikReplyIndex = 0;
+        let fuflikShown = false;
+
+        function showFuflikMascot(customMain = null, customSub = null) {
+            const el = document.getElementById('fuflik-mascot');
+            const mainText = document.getElementById('fuflik-bubble-text');
+            const subText = document.getElementById('fuflik-bubble-sub');
+            const charBtn = document.getElementById('fuflik-character-btn');
+            if (!el) return;
+
+            if (customMain) mainText.innerText = customMain;
+            if (customSub) subText.innerText = customSub;
+
+            el.classList.remove('fuflik-slid-out');
+            el.classList.add('fuflik-slid-in');
+            fuflikShown = true;
+
+            if (charBtn) {
+                charBtn.classList.remove('fuflik-excited');
+                void charBtn.offsetWidth;
+                charBtn.classList.add('fuflik-excited');
+            }
+        }
+
+        function dismissFuflikMascot() {
+            const el = document.getElementById('fuflik-mascot');
+            if (!el) return;
+            el.classList.remove('fuflik-slid-in');
+            el.classList.add('fuflik-slid-out');
+            fuflikShown = false;
+        }
+
+        function toggleFuflikMascot() {
+            if (fuflikShown) {
+                dismissFuflikMascot();
+            } else {
+                showFuflikMascot("Привіт, я фуфлик!", "Знову на зв'язку! Тисни на мене!");
+            }
+        }
+
+        function interactWithFuflik() {
+            fuflikReplyIndex = (fuflikReplyIndex + 1) % fuflikReplies.length;
+            const item = fuflikReplies[fuflikReplyIndex];
+            showFuflikMascot(item.main, item.sub);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                showFuflikMascot("Привіт, я фуфлик!", "Радий бачити тебе на порталі ТЛ-26008Б!");
+            }, 500);
+        });
 
         function sanitizeDbKey(str) {
             return String(str || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_');
@@ -1042,11 +1062,15 @@
         }
 
         function formatUserFullDisplay(user) {
-            if (!user) return 'Р“С–СЃС‚СЊ';
+            if (!user) return 'Гість';
             const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
             const uname = formatUsernameDisplay(user);
             if (fullName && uname) return `${fullName} ${uname}`;
-            return fullName || uname || 'Р“С–СЃС‚СЊ';
+            return fullName || uname || 'Гість';
+        }
+
+        function isAuthorizedUser() {
+            return Boolean(currentUser && (currentUser.firstname || currentUser.lastname || currentUser.nickname));
         }
 
         function populateFallingLayer(layerId, icons, count) {
@@ -1065,75 +1089,75 @@
             }
         }
 
-        populateFallingLayer('snow-layer', ['вќ„пёЏ', 'вќ…', 'вќ†', 'вЂў'], 24);
-        populateFallingLayer('spring-leaves-layer', ['рџЊї', 'рџЊё', 'рџЌѓ', 'рџЊ±'], 18);
-        populateFallingLayer('autumn-leaves-layer', ['рџЌ‚', 'рџЌЃ', 'рџЌѓ'], 20);
+        populateFallingLayer('snow-layer', ['❄️', '❅', '❆', '•'], 24);
+        populateFallingLayer('spring-leaves-layer', ['🌿', '🌸', '🍃', '🌱'], 18);
+        populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 20);
 
         const SEASON_CONFIGS = {
             winter: {
-                bodyClass: 'season-winter', adminBadge: 'вќ„пёЏ Р—РёРјР°',
+                bodyClass: 'season-winter', adminBadge: '❄️ Зима',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: 'рџЋ„', groupAccentClass: 'text-red-600', avatarEmoji: 'рџЋ…',
-                scheduleTitle: 'РќРѕРІРѕСЂС–С‡РЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЋ…',
+                brandIcon: '🎄', groupAccentClass: 'text-red-600', avatarEmoji: '🎅',
+                scheduleTitle: 'Новорічний розклад занять', scheduleIcon: '🎅',
                 scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                attendanceIcon: 'рџЋ„', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: 'рџЋЃ', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                tasksIcon: 'рџ§¦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: 'вќ„пёЏ ', weekDenPrefix: 'рџЋ„ '
+                attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                tasksIcon: '🧦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
             },
             spring: {
-                bodyClass: 'season-spring', adminBadge: 'рџЊё Р’РµСЃРЅР°',
+                bodyClass: 'season-spring', adminBadge: '🌸 Весна',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: 'рџЊё', groupAccentClass: 'text-emerald-600', avatarEmoji: 'рџЊ·',
-                scheduleTitle: 'Р’РµСЃРЅСЏРЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЊ·',
+                brandIcon: '🌸', groupAccentClass: 'text-emerald-600', avatarEmoji: '🌷',
+                scheduleTitle: 'Весняний розклад занять', scheduleIcon: '🌷',
                 scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                attendanceIcon: 'рџЊ±', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
-                servicesIcon: 'рџЊє', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                tasksIcon: 'рџЊј', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                teachersIcon: 'рџ‘©вЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                weekNumPrefix: 'рџЊё ', weekDenPrefix: 'рџЊ· '
+                attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
+                servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                tasksIcon: '🌼', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👩‍🏫', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
             },
             summer: {
-                bodyClass: 'season-summer', adminBadge: 'вЂпёЏ Р›С–С‚Рѕ',
+                bodyClass: 'season-summer', adminBadge: '☀️ Літо',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-amber-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: 'вЂпёЏ', groupAccentClass: 'text-amber-600', avatarEmoji: 'рџЋ',
-                scheduleTitle: 'Р›С–С‚РЅС–Р№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'вЂпёЏ',
+                brandIcon: '☀️', groupAccentClass: 'text-amber-600', avatarEmoji: '😎',
+                scheduleTitle: 'Літній розклад занять', scheduleIcon: '☀️',
                 scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                attendanceIcon: 'рџЊЉ', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
-                servicesIcon: 'рџЊ»', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                tasksIcon: 'рџЏ–пёЏ', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
-                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: 'вЂпёЏ ', weekDenPrefix: 'рџЊ» '
+                attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                tasksIcon: '🏖️', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
             },
             autumn: {
-                bodyClass: 'season-autumn', adminBadge: 'рџЌ‚ РћСЃС–РЅСЊ',
+                bodyClass: 'season-autumn', adminBadge: '🍂 Осінь',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-orange-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: 'рџЌ‚', groupAccentClass: 'text-orange-600', avatarEmoji: 'рџЌЃ',
-                scheduleTitle: 'РћСЃС–РЅРЅС–Р№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЌ‚',
+                brandIcon: '🍂', groupAccentClass: 'text-orange-600', avatarEmoji: '🍁',
+                scheduleTitle: 'Осінній розклад занять', scheduleIcon: '🍂',
                 scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                attendanceIcon: 'рџЌЃ', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
-                servicesIcon: 'рџЋ’', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                tasksIcon: 'в•', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
-                teachersIcon: 'рџЋ“', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                weekNumPrefix: 'рџЌ‚ ', weekDenPrefix: 'рџЌЃ '
+                attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                tasksIcon: '☕', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                teachersIcon: '🎓', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
             },
             normal: {
-                bodyClass: 'season-normal', adminBadge: 'рџ“љ Р—РІРёС‡Р°Р№РЅРёР№',
+                bodyClass: 'season-normal', adminBadge: '📚 Звичайний',
                 headerClass: 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors',
                 iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: 'рџ“љ', groupAccentClass: 'text-blue-600', avatarEmoji: 'рџ‘¤',
-                scheduleTitle: 'Р РѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџ“…',
+                brandIcon: '📚', groupAccentClass: 'text-blue-600', avatarEmoji: '👤',
+                scheduleTitle: 'Розклад занять', scheduleIcon: '📅',
                 scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
-                attendanceIcon: 'вњ…', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: 'рџ”—', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                tasksIcon: 'рџ“ќ', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: 'рџ“Њ ', weekDenPrefix: 'рџ“Њ '
+                attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                tasksIcon: '📝', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
             }
         };
 
@@ -1145,7 +1169,7 @@
             document.body.classList.toggle('particles-active', particlesEnabled);
             const btn = document.getElementById('particles-toggle-btn');
             if (btn) {
-                btn.innerText = particlesEnabled ? 'РЈР’Р†РњРљ' : 'Р’РРњРљ';
+                btn.innerText = particlesEnabled ? 'УВІМК' : 'ВИМК';
                 btn.className = particlesEnabled
                     ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
                     : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 hover:bg-slate-400 text-slate-800 cursor-pointer";
@@ -1164,7 +1188,7 @@
             if (preview) {
                 preview.innerText = currentUser
                     ? formatUserFullDisplay(currentUser)
-                    : 'РќРµ РІРєР°Р·Р°РЅРѕ';
+                    : 'Не вказано';
             }
             document.getElementById('settings-sync-msg').classList.add('hidden');
             document.getElementById('settings-modal').classList.remove('hidden');
@@ -1173,7 +1197,7 @@
             document.getElementById('settings-modal').classList.add('hidden');
         }
 
-        // === Р’Р†РљРќРћ Р†Рњ'РЇ, РџР Р†Р—Р’РР©Р• РўРђ Р®Р—Р•Р РќР•Р™Рњ ===
+        // === ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ ===
         let tgPendingUserKey = null;
         let tgPendingUsername = '';
         let tgPendingIsOwner = false;
@@ -1186,13 +1210,13 @@
             const titleEl = document.getElementById('tg-profile-title');
 
             if (isEditingExisting && currentUser) {
-                titleEl.innerText = "Р РµРґР°РіСѓРІР°С‚Рё Р†Рј'СЏ, РџСЂС–Р·РІРёС‰Рµ С‚Р° Р®Р·РµСЂРЅРµР№Рј";
+                titleEl.innerText = "Редагувати Ім'я, Прізвище та Юзернейм";
                 firstInput.value = currentUser.firstname || '';
                 lastInput.value = currentUser.lastname || '';
                 unameInput.value = formatUsernameDisplay(currentUser);
                 cancelBtn.classList.remove('hidden');
             } else {
-                titleEl.innerText = "Р’РєР°Р¶С–С‚СЊ Р†Рј'СЏ С‚Р° РџСЂС–Р·РІРёС‰Рµ";
+                titleEl.innerText = "Вкажіть Ім'я та Прізвище";
                 firstInput.value = '';
                 lastInput.value = '';
                 unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : '';
@@ -1252,12 +1276,13 @@
             localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
             closeTgProfileModal();
             renderAll();
+            showFuflikMascot(`Привіт, ${firstname}! Я фуфлик!`, "Тепер натисни «Підключитись» — і я відмічу тебе!");
         };
 
-        // === РЎРРќРҐР РћРќР†Р—РђР¦Р†РЇ РђРљРђРЈРќРўРђ Р”Р›РЇ РџРљ Р§Р•Р Р•Р— РљРћР” ===
+        // === СИНХРОНІЗАЦІЯ АКАУНТА ДЛЯ ПК ЧЕРЕЗ КОД ===
         async function generateSyncCode() {
             if (!currentUser) {
-                showInfoModal("РЎРїРѕС‡Р°С‚РєСѓ СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚, С‰РѕР± Р·РіРµРЅРµСЂСѓРІР°С‚Рё РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—!");
+                showInfoModal("Спочатку увійдіть у свій акаунт, щоб згенерувати код синхронізації!");
                 return;
             }
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1279,7 +1304,7 @@
                 document.getElementById('generated-sync-code').innerText = code;
                 document.getElementById('generated-code-box').classList.remove('hidden');
             } catch (_) {
-                showInfoModal("РќРµ РІРґР°Р»РѕСЃСЏ Р·РіРµРЅРµСЂСѓРІР°С‚Рё РєРѕРґ. РџРµСЂРµРІС–СЂС‚Рµ Р·'С”РґРЅР°РЅРЅСЏ Р· С–РЅС‚РµСЂРЅРµС‚РѕРј.");
+                showInfoModal("Не вдалося згенерувати код. Перевірте з'єднання з інтернетом.");
             }
         }
 
@@ -1287,7 +1312,7 @@
             const code = document.getElementById('generated-sync-code').innerText.trim();
             if (!code || code === '------') return;
             navigator.clipboard.writeText(code).then(() => {
-                showInfoModal(`РљРѕРґ ${code} СЃРєРѕРїС–Р№РѕРІР°РЅРѕ!`);
+                showInfoModal(`Код ${code} скопійовано!`);
             });
         }
 
@@ -1298,7 +1323,7 @@
                 : document.getElementById('settings-sync-msg');
 
             if (!code) {
-                targetMsg.textContent = "Р’РІРµРґС–С‚СЊ РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—.";
+                targetMsg.textContent = "Введіть код синхронізації.";
                 targetMsg.className = "text-[11px] font-bold text-rose-600";
                 targetMsg.classList.remove('hidden');
                 return;
@@ -1308,7 +1333,7 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`);
                 const data = await res.json();
                 if (!data || !data.user || (data.expiresAt && Date.now() > data.expiresAt)) {
-                    targetMsg.textContent = "РљРѕРґ РЅРµРґС–Р№СЃРЅРёР№ Р°Р±Рѕ С‡Р°СЃ Р№РѕРіРѕ РґС–С— РІРёР№С€РѕРІ.";
+                    targetMsg.textContent = "Код недійсний або час його дії вийшов.";
                     targetMsg.className = "text-[11px] font-bold text-rose-600";
                     targetMsg.classList.remove('hidden');
                     return;
@@ -1328,9 +1353,9 @@
                 } else {
                     closeSettingsModal();
                 }
-                showInfoModal(`РђРєР°СѓРЅС‚ ${formatUserFullDisplay(currentUser)} СѓСЃРїС–С€РЅРѕ СЃРёРЅС…СЂРѕРЅС–Р·РѕРІР°РЅРѕ! вњ…`);
+                showInfoModal(`Акаунт ${formatUserFullDisplay(currentUser)} успішно синхронізовано! ✅`);
             } catch (_) {
-                targetMsg.textContent = "РџРѕРјРёР»РєР° РїРµСЂРµРІС–СЂРєРё РєРѕРґСѓ.";
+                targetMsg.textContent = "Помилка перевірки коду.";
                 targetMsg.className = "text-[11px] font-bold text-rose-600";
                 targetMsg.classList.remove('hidden');
             }
@@ -1339,7 +1364,7 @@
         function updateAdminSeasonButtonsUI() {
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
             const currentLabel = document.getElementById('admin-current-season-label');
-            if (currentLabel) currentLabel.innerText = `РђРєС‚РёРІРЅРёР№: ${cfg.adminBadge}`;
+            if (currentLabel) currentLabel.innerText = `Активний: ${cfg.adminBadge}`;
 
             document.querySelectorAll('.season-choice-btn').forEach(btn => {
                 const s = btn.getAttribute('data-season');
@@ -1415,7 +1440,7 @@
             if (diffMs <= 0) {
                 countdownBox.classList.add('hidden');
                 if (!congratsDismissed) {
-                    document.getElementById('ny-congrats-title').innerText = `Р— РќРѕРІРёРј ${year + 1} СЂРѕРєРѕРј, РўР›-26008Р‘! рџЋ‰`;
+                    document.getElementById('ny-congrats-title').innerText = `З Новим ${year + 1} роком, ТЛ-26008Б! 🎉`;
                     congratsBox.classList.remove('hidden');
                 }
                 return;
@@ -1423,7 +1448,7 @@
 
             countdownBox.classList.remove('hidden');
             congratsBox.classList.add('hidden');
-            document.getElementById('ny-target-label').innerText = `Р”Рѕ РќРѕРІРѕРіРѕ ${year + 1} СЂРѕРєСѓ Р·Р°Р»РёС€РёР»РѕСЃСЊ`;
+            document.getElementById('ny-target-label').innerText = `До Нового ${year + 1} року залишилось`;
 
             const totalSec = Math.floor(diffMs / 1000);
             document.getElementById('ny-days').innerText = String(Math.floor(totalSec / 86400)).padStart(2, '0');
@@ -1551,13 +1576,13 @@
                 }
                 pendingAction = () => {
                     if (hasAdminRights()) actionCallback();
-                    else showInfoModal("в›” Р РµРґР°РіСѓРІР°С‚Рё РјРѕР¶Рµ С‚С–Р»СЊРєРё Р°РґРјС–РЅС–СЃС‚СЂР°С‚РѕСЂ!");
+                    else showInfoModal("⛔ Редагувати може тільки адміністратор!");
                 };
                 openAuthModal();
                 return;
             }
             if (!hasAdminRights()) {
-                showInfoModal("в›” Р”РѕСЃС‚СѓРї Р·Р°Р±РѕСЂРѕРЅРµРЅРѕ! РџРѕС‚СЂС–Р±РЅС– РїСЂР°РІР° Р°РґРјС–РЅС–СЃС‚СЂР°С‚РѕСЂР°.");
+                showInfoModal("⛔ Доступ заборонено! Потрібні права адміністратора.");
                 return;
             }
             actionCallback();
@@ -1570,7 +1595,7 @@
         function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); pendingAction = null; }
 
         function openAuthSyncBox() {
-            document.getElementById('auth-modal-title').innerText = "рџ”— Р’С…С–Рґ Р·Р° РєРѕРґРѕРј СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—";
+            document.getElementById('auth-modal-title').innerText = "🔗 Вхід за кодом синхронізації";
             document.getElementById('login-form').classList.add('hidden');
             document.getElementById('register-form').classList.add('hidden');
             document.getElementById('modal-sync-error').classList.add('hidden');
@@ -1578,14 +1603,14 @@
         }
 
         function switchToRegister() {
-            document.getElementById('auth-modal-title').innerText = "рџ“ќ Р РµС”СЃС‚СЂР°С†С–СЏ Р°РєР°СѓРЅС‚Р°";
+            document.getElementById('auth-modal-title').innerText = "📝 Реєстрація акаунта";
             document.getElementById('login-form').classList.add('hidden');
             document.getElementById('auth-sync-box').classList.add('hidden');
             document.getElementById('register-form').classList.remove('hidden');
         }
 
         function switchToLogin() {
-            document.getElementById('auth-modal-title').innerText = "рџ”ђ Р’С…С–Рґ РІ СЃРёСЃС‚РµРјСѓ";
+            document.getElementById('auth-modal-title').innerText = "🔐 Вхід в систему";
             document.getElementById('register-form').classList.add('hidden');
             document.getElementById('auth-sync-box').classList.add('hidden');
             document.getElementById('login-form').classList.remove('hidden');
@@ -1616,8 +1641,9 @@
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                 renderAll();
                 closeAuthModal();
+                showFuflikMascot(`Привіт, ${firstname}! Я фуфлик!`, "Акаунт готовий! Натисни «Підключитись» для авто-відмітки.");
                 if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
-            } catch (_) { showInfoModal("РџРѕРјРёР»РєР° РїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ Р±Р°Р·Рё РґР°РЅРёС…!"); }
+            } catch (_) { showInfoModal("Помилка підключення до бази даних!"); }
         };
 
         document.getElementById('login-form').onsubmit = async function(e) {
@@ -1641,11 +1667,12 @@
                     renderAll();
                     closeAuthModal();
                     document.getElementById('login-error').classList.add('hidden');
+                    showFuflikMascot(`Привіт, ${user.firstname}! Я фуфлик!`, "Тепер при натисканні «Підключитись» я тебе відмічу!");
                     if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
                 } else {
                     document.getElementById('login-error').classList.remove('hidden');
                 }
-            } catch (_) { showInfoModal("РџРѕРјРёР»РєР° РїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ Р±Р°Р·Рё РґР°РЅРёС…!"); }
+            } catch (_) { showInfoModal("Помилка підключення до бази даних!"); }
         };
 
         async function syncCurrentUserRights() {
@@ -1665,11 +1692,12 @@
 
         function logoutUser() {
             if (isTelegramMiniApp) {
-                showInfoModal("РЈ Telegram Mini App Р°РєР°СѓРЅС‚ РїСЂРёРІ'СЏР·Р°РЅРёР№ РґРѕ РІР°С€РѕРіРѕ Telegram. Р’Рё РјРѕР¶РµС‚Рµ Р·РјС–РЅРёС‚Рё С–Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‡Рё СЋР·РµСЂРЅРµР№Рј РєРЅРѕРїРєРѕСЋ вњЏпёЏ Р°Р±Рѕ РІ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏС… вљ™пёЏ.");
+                showInfoModal("У Telegram Mini App акаунт прив'язаний до вашого Telegram. Ви можете змінити ім'я, прізвище чи юзернейм кнопкою ✏️ або в налаштуваннях ⚙️.");
                 return;
             }
             currentUser = null;
             localStorage.removeItem('tl_current_user');
+            closeTeacherViewModal();
             renderAll();
         }
 
@@ -1682,9 +1710,12 @@
             const addLessonBtn = document.getElementById('add-lesson-btn');
             const addServiceBtn = document.getElementById('add-service-btn');
             const addTeacherBtn = document.getElementById('add-teacher-btn');
+            const teachersSectionCard = document.getElementById('teachers-section-card');
 
-            if (currentUser && (currentUser.firstname || currentUser.lastname)) {
-                const badge = isSuperAdmin() ? ' рџ‘‘' : (hasAdminRights() ? ' рџ›ЎпёЏ' : '');
+            const isAuthed = isAuthorizedUser();
+
+            if (isAuthed) {
+                const badge = isSuperAdmin() ? ' 👑' : (hasAdminRights() ? ' 🛡️' : '');
                 nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${badge}`;
                 statusDiv.classList.remove('hidden');
                 statusDiv.classList.add('flex');
@@ -1694,6 +1725,10 @@
                 statusDiv.classList.add('hidden');
                 statusDiv.classList.remove('flex');
                 loginBtn.classList.remove('hidden');
+            }
+
+            if (teachersSectionCard) {
+                teachersSectionCard.classList.toggle('hidden', !isAuthed);
             }
 
             const showAdmin = hasAdminRights();
@@ -1714,12 +1749,12 @@
 
         async function loadUsersForAdmin() {
             const container = document.getElementById('admin-users-list');
-            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ СЃРїРёСЃРєСѓ...</p>`;
+            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження списку...</p>`;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
                 const usersArr = Object.values(await res.json() || {});
                 if (!usersArr.length) {
-                    container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">РљРѕСЂРёСЃС‚СѓРІР°С‡С–РІ С‰Рµ РЅРµРјР°С”</p>`;
+                    container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Користувачів ще немає</p>`;
                     return;
                 }
                 container.innerHTML = '';
@@ -1729,20 +1764,20 @@
                     let controlsHTML = '';
 
                     if (isOwner) {
-                        controlsHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">рџ‘‘ Р“РѕР»РѕРІРЅРёР№ Р°РґРјС–РЅ</span>`;
+                        controlsHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">👑 Головний адмін</span>`;
                     } else if (isSuperAdmin()) {
                         controlsHTML = `
                             <div class="flex items-center gap-1.5">
                                 <button onclick="toggleUserAdmin('${escapeHtml(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
-                                    ${isUserAdmin ? 'Р—Р°Р±СЂР°С‚Рё Р°РґРјС–РЅР°' : 'Р’РёРґР°С‚Рё Р°РґРјС–РЅР°'}
+                                    ${isUserAdmin ? 'Забрати адміна' : 'Видати адміна'}
                                 </button>
-                                <button onclick="deleteUserAccount('${escapeHtml(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">рџ—‘пёЏ</button>
+                                <button onclick="deleteUserAccount('${escapeHtml(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">🗑️</button>
                             </div>
                         `;
                     } else {
                         controlsHTML = isUserAdmin
-                            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700">рџ›ЎпёЏ РђРґРјС–РЅ</span>`
-                            : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-500">РЎС‚СѓРґРµРЅС‚</span>`;
+                            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700">🛡️ Адмін</span>`
+                            : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-500">Студент</span>`;
                     }
 
                     const unameText = formatUsernameDisplay(u);
@@ -1751,14 +1786,14 @@
                     card.innerHTML = `
                         <div>
                             <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} ${unameText ? `<span class="text-blue-600">${escapeHtml(unameText)}</span>` : ''}</div>
-                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Р’РµР±-Р°РєР°СѓРЅС‚'}</div>
+                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Веб-акаунт'}</div>
                         </div>
                         <div>${controlsHTML}</div>
                     `;
                     container.appendChild(card);
                 });
             } catch (_) {
-                container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">РџРѕРјРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ</p>`;
+                container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">Помилка завантаження користувачів</p>`;
             }
         }
 
@@ -1774,7 +1809,7 @@
 
         function deleteUserAccount(nickname) {
             if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
-            openConfirmModal(`Р’РёРґР°Р»РёС‚Рё Р°РєР°СѓРЅС‚ ${nickname}?`, async function() {
+            openConfirmModal(`Видалити акаунт ${nickname}?`, async function() {
                 await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, { method: 'DELETE' });
                 loadUsersForAdmin();
             });
@@ -1782,30 +1817,44 @@
 
         function adminClearAttendance() {
             if (!hasAdminRights()) return;
-            openConfirmModal("РћС‡РёСЃС‚РёС‚Рё РІСЃС– СЃРїРёСЃРєРё РІС–РґРјС–С‡РµРЅРёС… РЅР° РїР°СЂР°С…?", async function() {
+            openConfirmModal("Очистити всі списки відмічених на парах?", async function() {
                 attendanceData = {};
                 await saveCloudData();
                 renderAttendanceSection();
                 renderInlineJournal();
-                showInfoModal("РЈСЃС– СЃРїРёСЃРєРё РІС–РґРІС–РґСѓРІР°РЅРѕСЃС‚С– РѕС‡РёС‰РµРЅРѕ! вњ…");
+                showInfoModal("Усі списки відвідуваності очищено! ✅");
             });
         }
 
-        // === Р’Р†Р”РњР†Р§РђРќРќРЇ, РђР’РўРћ-Р’Р†Р”РњР†РўРљРђ Р’ РўР“ РўРђ Р’Р‘РЈР”РћР’РђРќРР™ Р–РЈР РќРђР› ===
+        // === ВІДМІЧАННЯ ПРИ НАТИСКАННІ «ПІДКЛЮЧИТИСЬ» ТА ВБУДОВАНИЙ ЖУРНАЛ ===
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
         async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
-            if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
-            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
 
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            const marked = await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
-            if (marked) {
-                showFuflykMessage(`РџСЂРёРІС–С‚, ${currentUser.firstname}! РЇ Р¤СѓС„Р»РёРє вЂ” РІС–РґРјС–С‚РёРІ С‚РµР±Рµ РЅР° РїР°СЂС– В«${lessonName}В» вњ…`, 6500);
+            const status = getLessonTimeStatus(dayIndex, lesson.time);
+
+            if (!isAuthorizedUser() || !currentUser.firstname || !currentUser.lastname) {
+                showFuflikMascot("Привіт, я фуфлик!", "Увійди в акаунт, щоб я відмічав тебе автоматично!");
+                if (!isTelegramMiniApp) {
+                    showInfoModal("Автоматична відмітка працює для авторизованих користувачів. Увійдіть у свій акаунт, щоб система фіксувала присутність при натисканні «Підключитись»!");
+                }
+                return;
             }
+
+            if (status !== 'active') {
+                showFuflikMascot("Привіт, я фуфлик!", "Відмітка спрацьовує під час активної пари!");
+                return;
+            }
+
+            await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
+            showFuflikMascot(
+                `Привіт, я фуфлик! Відмітив тебе на «${lesson.name}»!`,
+                `${currentUser.firstname} ${currentUser.lastname} — присутній ✅`
+            );
         }
 
         function switchAttendanceTab(tab) {
@@ -1850,7 +1899,7 @@
             }
 
             if (!rows.length) {
-                wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">РќРµРјР°С” РґР°РЅРёС… РґР»СЏ Р¶СѓСЂРЅР°Р»Сѓ</p>`;
+                wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Немає даних для журналу</p>`;
                 return;
             }
 
@@ -1858,11 +1907,11 @@
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
                         <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                            <th class="p-2.5 font-extrabold">Р”РµРЅСЊ</th>
-                            <th class="p-2.5 font-extrabold">Р§Р°СЃ</th>
-                            <th class="p-2.5 font-extrabold">РџСЂРµРґРјРµС‚</th>
-                            <th class="p-2.5 font-extrabold">Рљ-СЃС‚СЊ</th>
-                            <th class="p-2.5 font-extrabold">РџСЂРёСЃСѓС‚РЅС–</th>
+                            <th class="p-2.5 font-extrabold">День</th>
+                            <th class="p-2.5 font-extrabold">Час</th>
+                            <th class="p-2.5 font-extrabold">Предмет</th>
+                            <th class="p-2.5 font-extrabold">К-сть</th>
+                            <th class="p-2.5 font-extrabold">Присутні</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1872,7 +1921,7 @@
                                 <td class="p-2.5 font-semibold text-blue-700 whitespace-nowrap">${escapeHtml(r.time)}</td>
                                 <td class="p-2.5 font-bold text-slate-900">${escapeHtml(r.subject)}</td>
                                 <td class="p-2.5 font-extrabold text-emerald-700">${r.count}</td>
-                                <td class="p-2.5 text-slate-600">${r.students ? escapeHtml(r.students) : '<span class="text-slate-400">вЂ”</span>'}</td>
+                                <td class="p-2.5 text-slate-600">${r.students ? escapeHtml(r.students) : '<span class="text-slate-400">—</span>'}</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -1881,7 +1930,7 @@
         }
 
         function exportJournalCsv() {
-            const lines = ['"Р”РµРЅСЊ";"Р§Р°СЃ";"РџСЂРµРґРјРµС‚";"РљС–Р»СЊРєС–СЃС‚СЊ РїСЂРёСЃСѓС‚РЅС–С…";"РџСЂРёСЃСѓС‚РЅС–"'];
+            const lines = ['"День";"Час";"Предмет";"Кількість присутніх";"Присутні"'];
             for (let d = 1; d <= 5; d++) {
                 (scheduleData[d] || []).forEach((lesson, idx) => {
                     const key = `${d}_${idx}_${lesson.name}`;
@@ -1903,7 +1952,7 @@
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
             if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') {
-                showInfoModal("Р’С–РґРјС–С‚РёС‚РёСЃСЏ РјРѕР¶РЅР° Р»РёС€Рµ РїС–Рґ С‡Р°СЃ СЃР°РјРѕС— РїР°СЂРё!");
+                showInfoModal("Відмітитися можна лише під час самої пари!");
                 renderAttendanceSection();
                 return;
             }
@@ -1931,7 +1980,7 @@
 
             if (!lesson || getLessonTimeStatus(dayIdx, lesson.time) !== 'active') {
                 closeManualModal();
-                showInfoModal("Р§Р°СЃ РїР°СЂРё РІР¶Рµ РІРёР№С€РѕРІ!");
+                showInfoModal("Час пари вже вийшов!");
                 renderAttendanceSection();
                 return;
             }
@@ -1954,10 +2003,10 @@
                 renderAttendanceSection();
                 renderInlineJournal();
                 if (!silentIfAlreadyMarked) {
-                    showInfoModal(`Р’Рё СѓСЃРїС–С€РЅРѕ РІС–РґРјС–С‚РёР»РёСЃСЏ РЅР° РїР°СЂС– СЏРє ${firstname} ${lastname}! вњ…`);
+                    showInfoModal(`Ви успішно відмітилися на парі як ${firstname} ${lastname}! ✅`);
                 }
             } else if (!silentIfAlreadyMarked) {
-                showInfoModal("Р’Рё РІР¶Рµ РІС–РґРјС–С‚РёР»РёСЃСЏ РЅР° С†С–Р№ РїР°СЂС–!");
+                showInfoModal("Ви вже відмітилися на цій парі!");
             }
         }
 
@@ -1969,10 +2018,10 @@
                 ? students.map((st, idx) => `
                     <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-700">
                         <span>${idx + 1}. ${escapeHtml(st.firstname)} ${escapeHtml(st.lastname)}</span>
-                        <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">РџСЂРёСЃСѓС‚РЅС–Р№</span>
+                        <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Присутній</span>
                     </div>
                 `).join('')
-                : `<p class="text-xs text-slate-400 text-center py-4">Р©Рµ РЅС–С…С‚Рѕ РЅРµ РІС–РґРјС–С‚РёРІСЃСЏ</p>`;
+                : `<p class="text-xs text-slate-400 text-center py-4">Ще ніхто не відмітився</p>`;
             document.getElementById('attendance-list-modal').classList.remove('hidden');
         }
         function closeAttendanceListModal() { document.getElementById('attendance-list-modal').classList.add('hidden'); }
@@ -1993,67 +2042,67 @@
         window.copyLink = function(btn, link) {
             navigator.clipboard.writeText(link).then(() => {
                 const orig = btn.innerHTML;
-                btn.innerHTML = "вњ…";
+                btn.innerHTML = "✅";
                 setTimeout(() => btn.innerHTML = orig, 1500);
             });
         };
 
-        window.copyTextValue = function(text, label = "РЎРєРѕРїС–Р№РѕРІР°РЅРѕ") {
+        window.copyTextValue = function(text, label = "Скопійовано") {
             navigator.clipboard.writeText(text).then(() => {
-                showInfoModal(`${label}: ${text} вњ…`);
+                showInfoModal(`${label}: ${text} ✅`);
             });
         };
 
         const defaultSchedule = {
             1: [
-                { time: "8:30", name: "Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ С‚Р° Р°РєР°РґРµРјС–С‡РЅР° РґРѕР±СЂРѕС‡РµСЃРЅС–СЃС‚СЊ", room: "202 Рє.11", type: "РўРµРѕСЂС–СЏ", teacher: "Р‘СЂР°С‚С–С€РєРѕ Р’.Р’.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
-                { time: "10:10", name: "Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°", room: "136 Рє.11", type: "РўРµРѕСЂС–СЏ", teacher: "Р›СЏС€РµРЅРєРѕ РЇ.Р“.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
-                { time: "11:50", name: "Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–", room: "213 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎР°РІС‡РµРЅРєРѕ Р›.Рђ.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "13:30", name: "РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё", room: "213 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎС‚РµРїР°РЅРѕРІРёС‡ Рћ.Р’.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
+                { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
+                { time: "10:10", name: "Вища та прикладна математика", room: "136 к.11", type: "Теорія", teacher: "Ляшенко Я.Г.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
+                { time: "11:50", name: "Інформаційні технології у логістиці", room: "213 к.11", type: "Лекція", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
+                { time: "13:30", name: "Транспортні засоби", room: "213 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
             ],
             2: [
-                { time: "8:30", name: "Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°", room: "340 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "РЎРѕРєСѓР»СЊСЃСЊРєРёР№ Рћ.Р„.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
-                { time: "10:10", name: "РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј", room: "205 Рє.11", type: "РџСЂР°РєС‚РёС‡РЅС–", teacher: "Р‘СѓСЂРјР°Рє Рђ.РЎ.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
-                { time: "11:50", name: "Р¤С–Р·РёС‡РЅРµ РІРёС…РѕРІР°РЅРЅСЏ", room: "РЎРїРѕСЂС‚Р·Р°Р»", type: "РџСЂР°РєС‚РёРєР°", teacher: "Р’РµСЂР±РёС†СЊРєРёР№ РЎ.Рћ.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
+                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
+                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А.С.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
+                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
             ],
             3: [
-                { time: "8:30", name: "Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–", room: "308 Рє.11", type: "Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°", teacher: "РЎР°РІС‡РµРЅРєРѕ Р›.Рђ.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "10:10", name: "РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј", room: "202 Рє.11", type: "Р›РµРєС†С–С—", teacher: "РџСѓР·Р°СЂРµРЅРєРѕ РЇ.Р’.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
+                { time: "8:30", name: "Інформаційні технології у логістиці", room: "308 к.11", type: "Лабораторна", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
+                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "202 к.11", type: "Лекції", teacher: "Пузаренко Я.В.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
             ],
             4: [
-                { time: "8:30", name: "Р†РЅРѕР·РµРјРЅР° РјРѕРІР°", room: "103 Рє.7Р°", type: "РџСЂР°РєС‚РёРєР°", teacher: "РЎРѕСЂРѕРєС–РЅР° Рў.Рњ.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
-                { time: "10:10", name: "Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ", room: "360 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "РљРѕР»С”СЃРЅС–Рє Р†.Р’.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
-                { time: "11:50", name: "Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ", room: "136 Рє.111", type: "РўРµРѕСЂС–СЏ", teacher: "Р’Р°СЃРёР»РµРЅРєРѕ РџР°С‰РµРЅРєРѕ Рћ.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
-                { time: "13:30", name: "Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ", room: "136 Рє.11", type: "РЎРµРјС–РЅР°СЂ", teacher: "Р“РѕР»РѕРІР°С‚Р° Рќ.Рђ.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
+                { time: "8:30", name: "Іноземна мова", room: "103 к.7а", type: "Практика", teacher: "Сорокіна Т.М.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
+                { time: "10:10", name: "Вступ до фаху", room: "360 к.11", type: "Практика", teacher: "Колєснік І.В.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
+                { time: "11:50", name: "Економічна теорія", room: "136 к.111", type: "Теорія", teacher: "Василенко Пащенко О.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
+                { time: "13:30", name: "Ділова комунікація", room: "136 к.11", type: "Семінар", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
             ],
             5: [
-                { time: "8:30", name: "Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ", room: "317 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "Р“СѓС‰Р° Р†.Рћ.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
-                { time: "10:10", name: "РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё", room: "205 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎС‚РµРїР°РЅРѕРІРёС‡ Рћ.Р’.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
-                { time: "11:50", name: "Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ", room: "354 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "Р“РѕР»РѕРІР°С‚Р° Рќ.Рђ.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
+                { time: "8:30", name: "Економічна теорія", room: "317 к.11", type: "Практика", teacher: "Гуща І.О.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
+                { time: "10:10", name: "Транспортні засоби", room: "205 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
+                { time: "11:50", name: "Ділова комунікація", room: "354 к.11", type: "Лекція", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
             ]
         };
 
         const defaultServices = [
-            { name: "Google Classroom", desc: "Р—Р°РІРґР°РЅРЅСЏ С‚Р° РјР°С‚РµСЂС–Р°Р»Рё", icon: "рџЋ“", link: "https://classroom.google.com" },
-            { name: "E-Learn NUBIP", desc: "РЈСЃРїС–С€РЅС–СЃС‚СЊ С‚Р° Р±Р°Р»Рё", icon: "рџ’»", link: "https://elearn.nubip.edu.ua" },
-            { name: "РџРѕС€С‚Р°", desc: "Outlook С‚Р° Р»РёСЃС‚Рё", icon: "вњ‰пёЏ", link: "https://outlook.office.com" },
-            { name: "Telegram С‡Р°С‚", desc: "РћРіРѕР»РѕС€РµРЅРЅСЏ РіСЂСѓРїРё", icon: "рџ’¬", link: "https://t.me" }
+            { name: "Google Classroom", desc: "Завдання та матеріали", icon: "🎓", link: "https://classroom.google.com" },
+            { name: "E-Learn NUBIP", desc: "Успішність та бали", icon: "💻", link: "https://elearn.nubip.edu.ua" },
+            { name: "Пошта", desc: "Outlook та листи", icon: "✉️", link: "https://outlook.office.com" },
+            { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
         ];
 
         const defaultTeachers = [
-            { lastname: "Р‘СЂР°С‚С–С€РєРѕ", firstname: "Р’'СЏС‡РµСЃР»Р°РІ", middlename: "Р’'СЏС‡РµСЃР»Р°РІРѕРІРёС‡", phone: "", email: "", position: "РџСЂРѕС„РµСЃРѕСЂ, Рґ.С‚.РЅ.", department: "202 Рє.11", subjects: ["Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ С‚Р° Р°РєР°РґРµРјС–С‡РЅР° РґРѕР±СЂРѕС‡РµСЃРЅС–СЃС‚СЊ"], notes: "" },
-            { lastname: "Р›СЏС€РµРЅРєРѕ", firstname: "РЇ.Р“.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "136 Рє.11", subjects: ["Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°"], notes: "" },
-            { lastname: "РЎРѕРєСѓР»СЊСЃСЊРєРёР№", firstname: "Рћ.Р„.", middlename: "", phone: "", email: "", position: "РџСЂР°РєС‚РёРє", department: "340 Рє.11", subjects: ["Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°"], notes: "" },
-            { lastname: "РЎР°РІС‡РµРЅРєРѕ", firstname: "Р›.Рђ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "213 Рє.11 / 308 Рє.11", subjects: ["Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–"], notes: "" },
-            { lastname: "РЎС‚РµРїР°РЅРѕРІРёС‡", firstname: "Рћ.Р’.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "213 Рє.11 / 205 Рє.11", subjects: ["РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё"], notes: "" },
-            { lastname: "Р‘СѓСЂРјР°Рє", firstname: "Рђ.РЎ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёС‡РЅС–)", department: "205 Рє.11", subjects: ["РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј"], notes: "" },
-            { lastname: "РџСѓР·Р°СЂРµРЅРєРѕ", firstname: "РЇ.Р’.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "202 Рє.11", subjects: ["РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј"], notes: "" },
-            { lastname: "Р’РµСЂР±РёС†СЊРєРёР№", firstname: "РЎ.Рћ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "РЎРїРѕСЂС‚Р·Р°Р»", subjects: ["Р¤С–Р·РёС‡РЅРµ РІРёС…РѕРІР°РЅРЅСЏ"], notes: "" },
-            { lastname: "РЎРѕСЂРѕРєС–РЅР°", firstname: "Рў.Рњ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "103 Рє.7Р°", subjects: ["Р†РЅРѕР·РµРјРЅР° РјРѕРІР°"], notes: "" },
-            { lastname: "РљРѕР»С”СЃРЅС–Рє", firstname: "Р†.Р’.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёРєР°)", department: "360 Рє.11", subjects: ["Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ"], notes: "" },
-            { lastname: "Р’Р°СЃРёР»РµРЅРєРѕ-РџР°С‰РµРЅРєРѕ", firstname: "Рћ.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "136 Рє.111", subjects: ["Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ"], notes: "" },
-            { lastname: "Р“СѓС‰Р°", firstname: "Р†.Рћ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёРєР°)", department: "317 Рє.11", subjects: ["Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ"], notes: "" },
-            { lastname: "Р“РѕР»РѕРІР°С‚Р°", firstname: "Рќ.Рђ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "136 Рє.11 / 354 Рє.11", subjects: ["Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ"], notes: "" }
+            { lastname: "Братішко", firstname: "В'ячеслав", middlename: "В'ячеславович", phone: "", email: "", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"], notes: "" },
+            { lastname: "Ляшенко", firstname: "Я.Г.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
+            { lastname: "Сокульський", firstname: "О.Є.", middlename: "", phone: "", email: "", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
+            { lastname: "Савченко", firstname: "Л.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 308 к.11", subjects: ["Інформаційні технології у логістиці"], notes: "" },
+            { lastname: "Степанович", firstname: "О.В.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 205 к.11", subjects: ["Транспортні засоби"], notes: "" },
+            { lastname: "Бурмак", firstname: "А.С.", middlename: "", phone: "", email: "", position: "Викладач (практичні)", department: "205 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
+            { lastname: "Пузаренко", firstname: "Я.В.", middlename: "", phone: "", email: "", position: "Лектор", department: "202 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
+            { lastname: "Вербицький", firstname: "С.О.", middlename: "", phone: "", email: "", position: "Викладач", department: "Спортзал", subjects: ["Фізичне виховання"], notes: "" },
+            { lastname: "Сорокіна", firstname: "Т.М.", middlename: "", phone: "", email: "", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"], notes: "" },
+            { lastname: "Колєснік", firstname: "І.В.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "360 к.11", subjects: ["Вступ до фаху"], notes: "" },
+            { lastname: "Василенко-Пащенко", firstname: "О.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.111", subjects: ["Економічна теорія"], notes: "" },
+            { lastname: "Гуща", firstname: "І.О.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "317 к.11", subjects: ["Економічна теорія"], notes: "" },
+            { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
         ];
 
         let scheduleData = defaultSchedule;
@@ -2078,13 +2127,12 @@
             const prevTaskSubject = taskSubjectSelect.value;
 
             taskSubjectSelect.innerHTML = subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-            filterSelect.innerHTML = `<option value="ALL">РЈСЃС– РїСЂРµРґРјРµС‚Рё</option>` + subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            filterSelect.innerHTML = `<option value="ALL">Усі предмети</option>` + subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
 
             if (Array.from(taskSubjectSelect.options).some(o => o.value === prevTaskSubject)) taskSubjectSelect.value = prevTaskSubject;
             if (Array.from(filterSelect.options).some(o => o.value === prevFilter)) filterSelect.value = prevFilter;
         }
 
-        // === Р РћР—Р”Р†Р› В«Р’РРљР›РђР”РђР§Р†В» ===
         function formatTeacherFullName(t) {
             return [t.lastname, t.firstname, t.middlename].filter(Boolean).join(' ').trim();
         }
@@ -2092,6 +2140,10 @@
         function renderTeachers() {
             const container = document.getElementById('teachers-list');
             if (!container) return;
+            if (!isAuthorizedUser()) {
+                container.innerHTML = '';
+                return;
+            }
             const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
             const canEdit = hasAdminRights();
 
@@ -2107,7 +2159,7 @@
                 : indexed;
 
             if (!filtered.length) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Р’РёРєР»Р°РґР°С‡С–РІ РЅРµ Р·РЅР°Р№РґРµРЅРѕ</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Викладачів не знайдено</p>`;
                 return;
             }
 
@@ -2117,19 +2169,19 @@
                 const subjectsArr = Array.isArray(t.subjects) ? t.subjects : [];
                 const subjectsBadges = subjectsArr.length
                     ? subjectsArr.map(s => `<span class="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-md break-words">${escapeHtml(s)}</span>`).join(' ')
-                    : `<span class="text-[10px] text-slate-400">РџСЂРµРґРјРµС‚Рё РЅРµ РІРєР°Р·Р°РЅРѕ</span>`;
+                    : `<span class="text-[10px] text-slate-400">Предмети не вказано</span>`;
 
                 const phoneHTML = t.phone
                     ? `<div class="flex items-center gap-1.5 mt-1.5">
-                           <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">рџ“ћ ${escapeHtml(t.phone)}</a>
-                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'РўРµР»РµС„РѕРЅ СЃРєРѕРїС–Р№РѕРІР°РЅРѕ')" title="РљРѕРїС–СЋРІР°С‚Рё РЅРѕРјРµСЂ" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">рџ“‹</button>
+                           <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">📞 ${escapeHtml(t.phone)}</a>
+                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
                        </div>`
                     : '';
 
                 const adminControls = canEdit ? `
                     <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="checkAdminAndDo(() => editTeacher(${idx}))" title="Р РµРґР°РіСѓРІР°С‚Рё" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">вњЏпёЏ</button>
-                        <button onclick="checkAdminAndDo(() => deleteTeacher(${idx}))" title="Р’РёРґР°Р»РёС‚Рё" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">Г—</button>
+                        <button onclick="checkAdminAndDo(() => editTeacher(${idx}))" title="Редагувати" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
+                        <button onclick="checkAdminAndDo(() => deleteTeacher(${idx}))" title="Видалити" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">×</button>
                     </div>
                 ` : '';
 
@@ -2139,10 +2191,10 @@
                     <div class="flex justify-between items-start gap-2">
                         <div class="min-w-0 flex-grow cursor-pointer" onclick="openTeacherViewModal(${idx})">
                             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 hover:text-indigo-700 transition-colors break-words">${escapeHtml(fullName)}</h4>
-                            ${(t.position || t.department) ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml([t.position, t.department].filter(Boolean).join(' вЂў '))}</p>` : ''}
+                            ${(t.position || t.department) ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml([t.position, t.department].filter(Boolean).join(' • '))}</p>` : ''}
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="openTeacherViewModal(${idx})" title="Р”РµС‚Р°Р»СЊРЅС–С€Рµ" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 cursor-pointer">в„№пёЏ Р†РЅС„Рѕ</button>
+                            <button onclick="openTeacherViewModal(${idx})" title="Детальніше" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 cursor-pointer">ℹ️ Інфо</button>
                             ${adminControls}
                         </div>
                     </div>
@@ -2154,40 +2206,45 @@
         }
 
         function openTeacherViewModal(index) {
+            if (!isAuthorizedUser()) {
+                showInfoModal("Інформація про викладачів доступна лише авторизованим користувачам!");
+                openAuthModal();
+                return;
+            }
             const t = teachersData[index];
             if (!t) return;
             document.getElementById('tv-fullname').innerText = formatTeacherFullName(t);
-            document.getElementById('tv-position').innerText = [t.position, t.department].filter(Boolean).join(' вЂў ') || 'Р’РёРєР»Р°РґР°С‡ РєР°С„РµРґСЂРё';
+            document.getElementById('tv-position').innerText = [t.position, t.department].filter(Boolean).join(' • ') || 'Викладач кафедри';
 
             const subjectsHTML = (t.subjects && t.subjects.length)
                 ? t.subjects.map(s => `<span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">${escapeHtml(s)}</span>`).join(' ')
-                : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>';
+                : '<span class="text-slate-400">Не вказано</span>';
 
             document.getElementById('tv-details').innerHTML = `
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-1.5">
-                    <div class="text-[11px] font-bold text-slate-500">рџ“љ РџСЂРµРґРјРµС‚Рё:</div>
+                    <div class="text-[11px] font-bold text-slate-500">📚 Предмети:</div>
                     <div class="flex flex-wrap gap-1.5">${subjectsHTML}</div>
                 </div>
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-2">
                     <div class="flex justify-between items-center gap-2">
-                        <span class="font-bold text-slate-600">рџ“ћ РўРµР»РµС„РѕРЅ:</span>
+                        <span class="font-bold text-slate-600">📞 Телефон:</span>
                         ${t.phone
                             ? `<div class="flex items-center gap-1.5">
                                    <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="font-extrabold text-emerald-700 hover:underline">${escapeHtml(t.phone)}</a>
-                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'РўРµР»РµС„РѕРЅ СЃРєРѕРїС–Р№РѕРІР°РЅРѕ')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">РљРѕРїС–СЋРІР°С‚Рё</button>
+                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
                                </div>`
-                            : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>'}
+                            : '<span class="text-slate-400">Не вказано</span>'}
                     </div>
                     <div class="flex justify-between items-center gap-2">
-                        <span class="font-bold text-slate-600">вњ‰пёЏ РџРѕС€С‚Р°:</span>
+                        <span class="font-bold text-slate-600">✉️ Пошта:</span>
                         ${t.email
                             ? `<a href="mailto:${escapeHtml(t.email)}" class="font-bold text-blue-600 hover:underline break-all">${escapeHtml(t.email)}</a>`
-                            : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>'}
+                            : '<span class="text-slate-400">Не вказано</span>'}
                     </div>
                 </div>
                 ${t.notes ? `
                     <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-200/70">
-                        <div class="text-[11px] font-bold text-amber-800 mb-1">рџ“ќ РќРѕС‚Р°С‚РєРё / РљРѕРЅСЃСѓР»СЊС‚Р°С†С–С—:</div>
+                        <div class="text-[11px] font-bold text-amber-800 mb-1">📝 Нотатки / Консультації:</div>
                         <div class="text-slate-700 whitespace-pre-line break-words">${escapeHtml(t.notes)}</div>
                     </div>
                 ` : ''}
@@ -2200,6 +2257,11 @@
         }
 
         function openTeacherByShortName(shortTeacherName) {
+            if (!isAuthorizedUser()) {
+                showInfoModal("Інформація про викладачів доступна лише авторизованим користувачам!");
+                openAuthModal();
+                return;
+            }
             const clean = String(shortTeacherName || '').trim().toLowerCase();
             if (!clean) return;
             const surnamePart = clean.split(/[\s-]+/)[0];
@@ -2210,7 +2272,7 @@
             if (foundIdx !== -1) {
                 openTeacherViewModal(foundIdx);
             } else {
-                showInfoModal(`Р”РµС‚Р°Р»СЊРЅР° РєР°СЂС‚РєР° РґР»СЏ В«${shortTeacherName}В» С‰Рµ РЅРµ Р·Р°РїРѕРІРЅРµРЅР° РІ СЂРѕР·РґС–Р»С– Р’РёРєР»Р°РґР°С‡С–.`);
+                showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
             }
         }
 
@@ -2227,20 +2289,20 @@
                             class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-left ${isSelected
                                 ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
                                 : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'}">
-                            ${isSelected ? 'вњ“ ' : '+ '}${escapeHtml(subj)}
+                            ${isSelected ? '✓ ' : '+ '}${escapeHtml(subj)}
                         </button>
                     `;
                 }).join('')
-                : `<span class="text-[11px] text-slate-400">РЈ СЂРѕР·РєР»Р°РґС– С‰Рµ РЅРµРјР°С” РїСЂРµРґРјРµС‚С–РІ</span>`;
+                : `<span class="text-[11px] text-slate-400">У розкладі ще немає предметів</span>`;
 
             selectedList.innerHTML = modalSelectedTeacherSubjects.length
                 ? modalSelectedTeacherSubjects.map(subj => `
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                         ${escapeHtml(subj)}
-                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">Г—</button>
+                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
                     </span>
                 `).join('')
-                : `<span class="text-[11px] text-slate-400">Р–РѕРґРЅРѕРіРѕ РїСЂРµРґРјРµС‚Р° РЅРµ РѕР±СЂР°РЅРѕ</span>`;
+                : `<span class="text-[11px] text-slate-400">Жодного предмета не обрано</span>`;
         }
 
         function toggleTeacherSubjectChoice(subjectName) {
@@ -2267,7 +2329,7 @@
         }
 
         function openTeacherModal() {
-            document.getElementById('teacher-modal-title').innerText = "рџ‘ЁвЂЌрџЏ« Р”РѕРґР°С‚Рё РІРёРєР»Р°РґР°С‡Р°";
+            document.getElementById('teacher-modal-title').innerText = "👨‍🏫 Додати викладача";
             document.getElementById('teacher-edit-index').value = "";
             document.getElementById('teacher-lastname').value = "";
             document.getElementById('teacher-firstname').value = "";
@@ -2286,7 +2348,7 @@
         function editTeacher(index) {
             const t = teachersData[index];
             if (!t) return;
-            document.getElementById('teacher-modal-title').innerText = "вњЏпёЏ Р РµРґР°РіСѓРІР°С‚Рё РІРёРєР»Р°РґР°С‡Р°";
+            document.getElementById('teacher-modal-title').innerText = "✏️ Редагувати викладача";
             document.getElementById('teacher-edit-index').value = index;
             document.getElementById('teacher-lastname').value = t.lastname || "";
             document.getElementById('teacher-firstname').value = t.firstname || "";
@@ -2309,7 +2371,7 @@
         function deleteTeacher(index) {
             const t = teachersData[index];
             if (!t) return;
-            openConfirmModal(`Р’РёРґР°Р»РёС‚Рё РІРёРєР»Р°РґР°С‡Р° В«${formatTeacherFullName(t)}В» Р·С– СЃРїРёСЃРєСѓ?`, function() {
+            openConfirmModal(`Видалити викладача «${formatTeacherFullName(t)}» зі списку?`, function() {
                 teachersData.splice(index, 1);
                 saveCloudData();
                 updateSubjectSelects();
@@ -2357,12 +2419,12 @@
 
         function openLessonHwModal(subjectName) {
             if (!currentUser) {
-                showInfoModal("Р©РѕР± РґРѕРґР°С‚Рё РґРѕРјР°С€РЅС” Р·Р°РІРґР°РЅРЅСЏ, СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚!");
+                showInfoModal("Щоб додати домашнє завдання, увійдіть у свій акаунт!");
                 openAuthModal();
                 return;
             }
             document.getElementById('lesson-hw-subject').value = subjectName;
-            document.getElementById('lesson-hw-subject-label').innerText = `РџСЂРµРґРјРµС‚: ${subjectName}`;
+            document.getElementById('lesson-hw-subject-label').innerText = `Предмет: ${subjectName}`;
             document.getElementById('lesson-hw-text').value = '';
             document.getElementById('lesson-hw-until').value = getTodayIsoDate();
             document.getElementById('lesson-hw-modal').classList.remove('hidden');
@@ -2430,10 +2492,10 @@
                     storedWeekId = currentWeek;
                     await saveCloudData();
                 }
-                statusBadge.innerText = "рџџў РЎРёРЅС…СЂРѕРЅС–Р·РѕРІР°РЅРѕ";
+                statusBadge.innerText = "🟢 Синхронізовано";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (_) {
-                statusBadge.innerText = "рџ”ґ РџРѕРјРёР»РєР° РјРµСЂРµР¶С–";
+                statusBadge.innerText = "🔴 Помилка мережі";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
             }
             renderAll();
@@ -2443,7 +2505,7 @@
 
         async function saveCloudData() {
             const statusBadge = document.getElementById('sync-status');
-            statusBadge.innerText = "вЏі Р—Р±РµСЂРµР¶РµРЅРЅСЏ...";
+            statusBadge.innerText = "⏳ Збереження...";
             try {
                 await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
                     method: 'PUT',
@@ -2458,10 +2520,10 @@
                         attendanceWeekId: storedWeekId
                     })
                 });
-                statusBadge.innerText = "рџџў РћРЅРѕРІР»РµРЅРѕ РґР»СЏ РІСЃС–С…";
+                statusBadge.innerText = "🟢 Оновлено для всіх";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (_) {
-                statusBadge.innerText = "рџ”ґ РџРѕРјРёР»РєР° Р·Р±РµСЂРµР¶РµРЅРЅСЏ";
+                statusBadge.innerText = "🔴 Помилка збереження";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
             }
         }
@@ -2478,7 +2540,7 @@
             renderTeachers();
         }
 
-        const daysNames = { 1: "РџРѕРЅРµРґС–Р»РѕРє", 2: "Р’С–РІС‚РѕСЂРѕРє", 3: "РЎРµСЂРµРґР°", 4: "Р§РµС‚РІРµСЂ", 5: "Рџ'СЏС‚РЅРёС†СЏ" };
+        const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
         let currentDay = new Date().getDay();
         if (currentDay === 0 || currentDay === 6) currentDay = 1;
 
@@ -2486,7 +2548,7 @@
             const now = new Date();
             document.getElementById('live-datetime').innerText =
                 now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) +
-                ' вЂ” ' + now.toLocaleTimeString('uk-UA');
+                ' — ' + now.toLocaleTimeString('uk-UA');
         }
         setInterval(updateDateTime, 1000);
         setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
@@ -2498,7 +2560,7 @@
             const weekNumber = Math.ceil((((d - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
             const isNum = weekNumber % 2 === 0;
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Р§РёСЃРµР»СЊРЅРёРє` : `${cfg.weekDenPrefix}Р—РЅР°РјРµРЅРЅРёРє`;
+            document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
         }
         updateWeekBadge();
 
@@ -2519,13 +2581,14 @@
             container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
+            const isAuthed = isAuthorizedUser();
 
             const visibleEntries = dayLessons
                 .map((lesson, index) => ({ lesson, index }))
                 .filter(({ lesson }) => canEdit || !lesson.hidden);
 
             if (!visibleEntries.length) {
-                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">РЎСЊРѕРіРѕРґРЅС– РїР°СЂ РЅРµРјР°С” рџЋ‰</div>`;
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Сьогодні пар немає 🎉</div>`;
                 return;
             }
 
@@ -2533,17 +2596,21 @@
                 const isHidden = Boolean(lesson.hidden);
                 const activeHw = getActiveLessonHomework(lesson.name);
 
+                const teacherDisplayHTML = isAuthed
+                    ? `<button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
+                    : `<span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span>`;
+
                 const adminButtons = canEdit ? `
                     <button onclick="checkAdminAndDo(() => toggleLessonHidden(${currentDay}, ${index}))" class="px-2.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${isHidden ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
-                        ${isHidden ? 'рџ‘ЃпёЏ РџРѕРєР°Р·Р°С‚Рё' : 'рџ™€ РЎС…РѕРІР°С‚Рё'}
+                        ${isHidden ? '👁️ Показати' : '🙈 Сховати'}
                     </button>
-                    <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">вњЏпёЏ</button>
-                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">Г—</button>
+                    <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
+                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">×</button>
                 ` : '';
 
                 const hwBoxHTML = activeHw.length ? `
                     <div class="w-full mt-3 pt-3 border-t border-slate-100 space-y-1.5">
-                        <div class="text-[11px] font-bold text-amber-700">рџ“Њ РђРєС‚СѓР°Р»СЊРЅРµ Р”Р— (РґРѕ ${escapeHtml(activeHw[0].showUntilLessonDate)}):</div>
+                        <div class="text-[11px] font-bold text-amber-700">📌 Актуальне ДЗ (до ${escapeHtml(activeHw[0].showUntilLessonDate)}):</div>
                         ${activeHw.map(hw => `<div class="text-xs text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3 py-2 whitespace-pre-line break-words">${escapeHtml(hw.text)}</div>`).join('')}
                     </div>
                 ` : '';
@@ -2557,18 +2624,18 @@
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h4 class="text-sm font-bold text-slate-900">${escapeHtml(lesson.name)}</h4>
-                                    ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">РџСЂРёС…РѕРІР°РЅРѕ</span>` : ''}
+                                    ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Приховано</span>` : ''}
                                 </div>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Р’РёРєР»Р°РґР°С‡: <button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button> вЂў РђСѓРґРёС‚РѕСЂС–СЏ: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
+                                    Викладач: ${teacherDisplayHTML} • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
                                 </p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
                             <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
-                            <button onclick="openLessonHwModal('${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-bold rounded-xl cursor-pointer">рџ“ќ Р”Р—</button>
-                            <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">рџ“‹</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">РџС–РґРєР»СЋС‡РёС‚РёСЃСЊ</a>
+                            <button onclick="openLessonHwModal('${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-bold rounded-xl cursor-pointer">📝 ДЗ</button>
+                            <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
+                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
                             ${adminButtons}
                         </div>
                     </div>
@@ -2589,7 +2656,7 @@
                 .filter(({ lesson }) => canEdit || !lesson.hidden);
 
             if (!visibleEntries.length) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">РЈ С†РµР№ РґРµРЅСЊ РЅРµРјР°С” РїР°СЂ РґР»СЏ РІС–РґРјС–С‚РєРё</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">У цей день немає пар для відмітки</p>`;
                 return;
             }
 
@@ -2600,11 +2667,11 @@
 
                 let actionButtonHTML = '';
                 if (status === 'active') {
-                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">вњ… РЇ С” РЅР° РїР°СЂС–</button>`;
+                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
                 } else if (status === 'upcoming') {
-                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">вЏі Р©Рµ РЅРµ РїРѕС‡Р°Р»Р°СЃСЊ</button>`;
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Ще не почалась</button>`;
                 } else {
-                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200/70 rounded-xl text-xs font-bold cursor-not-allowed">рџ”’ Р”РѕСЃС‚СѓРї Р·Р°РєСЂРёС‚Рѕ</button>`;
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200/70 rounded-xl text-xs font-bold cursor-not-allowed">🔒 Доступ закрито</button>`;
                 }
 
                 const item = document.createElement('div');
@@ -2615,11 +2682,11 @@
                             <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">${escapeHtml(lesson.time)}</span>
                             <h4 class="text-sm font-bold text-slate-800">${escapeHtml(lesson.name)}</h4>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-1">Р’С–РґРјС–С‚РёР»РѕСЃСЊ СЃС‚СѓРґРµРЅС‚С–РІ: <strong class="text-slate-700">${count}</strong></p>
+                        <p class="text-[11px] text-slate-500 mt-1">Відмітилось студентів: <strong class="text-slate-700">${count}</strong></p>
                     </div>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                         ${actionButtonHTML}
-                        <button onclick="openAttendanceList('${escapeHtml(lessonKey).replace(/'/g, "\\'")}', '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">рџ“‹ РЎРїРёСЃРѕРє (${count})</button>
+                        <button onclick="openAttendanceList('${escapeHtml(lessonKey).replace(/'/g, "\\'")}', '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">📋 Список (${count})</button>
                     </div>
                 `;
                 container.appendChild(item);
@@ -2634,8 +2701,8 @@
             servicesData.forEach((service, index) => {
                 const adminButtons = canEdit ? `
                     <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                        <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">вњЏпёЏ</button>
-                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm">Г—</button>
+                        <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">✏️</button>
+                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm">×</button>
                     </div>
                 ` : '';
 
@@ -2656,7 +2723,7 @@
         }
 
         function openAddModal() {
-            document.getElementById('modal-title').innerText = "Р”РѕРґР°С‚Рё РїР°СЂСѓ";
+            document.getElementById('modal-title').innerText = "Додати пару";
             document.getElementById('edit-index').value = "";
             document.getElementById('lesson-day').value = currentDay;
             document.getElementById('lesson-time').value = "";
@@ -2670,7 +2737,7 @@
 
         function editLesson(day, index) {
             const lesson = scheduleData[day][index];
-            document.getElementById('modal-title').innerText = "Р РµРґР°РіСѓРІР°С‚Рё РїР°СЂСѓ";
+            document.getElementById('modal-title').innerText = "Редагувати пару";
             document.getElementById('edit-index').value = index;
             document.getElementById('lesson-day').value = day;
             document.getElementById('lesson-time').value = lesson.time;
@@ -2684,7 +2751,7 @@
         function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
 
         function deleteLesson(day, index) {
-            openConfirmModal("Р’РёРґР°Р»РёС‚Рё С†СЋ РїР°СЂСѓ РґР»СЏ РІСЃС–С…?", function() {
+            openConfirmModal("Видалити цю пару для всіх?", function() {
                 scheduleData[day].splice(index, 1);
                 saveCloudData();
                 updateSubjectSelects();
@@ -2724,18 +2791,18 @@
         };
 
         function openServiceModal() {
-            document.getElementById('service-modal-title').innerText = "Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ";
+            document.getElementById('service-modal-title').innerText = "Додати сервіс";
             document.getElementById('service-edit-index').value = "";
             document.getElementById('service-name').value = "";
             document.getElementById('service-desc').value = "";
-            document.getElementById('service-icon').value = "рџЋ“";
+            document.getElementById('service-icon').value = "🎓";
             document.getElementById('service-link').value = "";
             document.getElementById('service-modal').classList.remove('hidden');
         }
 
         function editService(index) {
             const s = servicesData[index];
-            document.getElementById('service-modal-title').innerText = "Р РµРґР°РіСѓРІР°С‚Рё СЃРµСЂРІС–СЃ";
+            document.getElementById('service-modal-title').innerText = "Редагувати сервіс";
             document.getElementById('service-edit-index').value = index;
             document.getElementById('service-name').value = s.name;
             document.getElementById('service-desc').value = s.desc;
@@ -2746,7 +2813,7 @@
         function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
 
         function deleteService(index) {
-            openConfirmModal("Р’РёРґР°Р»РёС‚Рё С†РµР№ СЃРµСЂРІС–СЃ РґР»СЏ РІСЃС–С…?", function() {
+            openConfirmModal("Видалити цей сервіс для всіх?", function() {
                 servicesData.splice(index, 1);
                 saveCloudData();
                 renderServices();
@@ -2777,22 +2844,22 @@
 
             const filteredTasks = selectedFilter === 'ALL'
                 ? tasks
-                : tasks.filter(t => (t.subject || 'Р‘РµР· РїСЂРµРґРјРµС‚Р°') === selectedFilter);
+                : tasks.filter(t => (t.subject || 'Без предмета') === selectedFilter);
 
             if (!filteredTasks.length) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">РќРµРјР°С” Р°РєС‚РёРІРЅРёС… Р·Р°РІРґР°РЅСЊ</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Немає активних завдань</p>`;
                 return;
             }
             filteredTasks.forEach(task => {
                 const subjectBadge = task.subject
                     ? `<span class="inline-block text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2 py-0.5 rounded-md mb-1 break-words">${escapeHtml(task.subject)}</span>`
                     : '';
-                const authorBadge = task.author ? `<span class="text-[10px] text-slate-400 block mt-1">Р”РѕРґР°РІ: ${escapeHtml(task.author)}</span>` : '';
+                const authorBadge = task.author ? `<span class="text-[10px] text-slate-400 block mt-1">Додав: ${escapeHtml(task.author)}</span>` : '';
                 const controls = currentUser
                     ? `<input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="rounded border-slate-300 text-blue-600 cursor-pointer w-4 h-4 shrink-0 mt-0.5">`
-                    : `<span class="text-xs shrink-0 mt-0.5">${task.completed ? 'вњ…' : 'рџ“Њ'}</span>`;
+                    : `<span class="text-xs shrink-0 mt-0.5">${task.completed ? '✅' : '📌'}</span>`;
                 const deleteBtn = currentUser
-                    ? `<button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0">Г—</button>`
+                    ? `<button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0">×</button>`
                     : '';
 
                 const item = document.createElement('div');
@@ -2834,7 +2901,7 @@
         document.getElementById('task-form').onsubmit = function(e) {
             e.preventDefault();
             if (!currentUser) {
-                showInfoModal("Р©РѕР± РґРѕРґР°С‚Рё РґРѕРјР°С€РЅС” Р·Р°РІРґР°РЅРЅСЏ, СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚!");
+                showInfoModal("Щоб додати домашнє завдання, увійдіть у свій акаунт!");
                 openAuthModal();
                 return;
             }
@@ -2845,7 +2912,7 @@
 
             tasks.unshift({
                 id: Date.now(),
-                subject: subjectInput.value || 'Р—Р°РіР°Р»СЊРЅРµ',
+                subject: subjectInput.value || 'Загальне',
                 text: textInput.value.trim(),
                 date: dateInput.value,
                 completed: false,
