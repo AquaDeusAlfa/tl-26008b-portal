@@ -1,11 +1,174 @@
-with open('Бекап тг 2 05.12.2026.html', 'r', encoding='utf-8') as f:
-    html = f.read()
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>РќР°РІС‡Р°Р»СЊРЅРёР№ РїРѕСЂС‚Р°Р» РўР›-26008Р‘</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%);
+            transition: background 0.35s ease;
+        }
 
-print("Original length:", len(html))
+        body.season-winter {
+            background: radial-gradient(circle at top right, rgba(220, 38, 38, 0.08), transparent 45%),
+                        radial-gradient(circle at top left, rgba(16, 185, 129, 0.11), transparent 45%),
+                        linear-gradient(135deg, #f0f9ff 0%, #f8fafc 45%, #fef2f2 100%);
+        }
 
-# 1. Add CSS for Fuflyk sliding out from the side with speech bubble
-fuflyk_css = """
-        /* === ФУФЛИК ЗБОКУ З ПІДКАЗКОЮ === */
+        body.season-spring {
+            background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.11), transparent 45%),
+                        radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 45%),
+                        linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fdf2f8 100%);
+        }
+
+        body.season-summer {
+            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
+                        radial-gradient(circle at top left, rgba(6, 182, 212, 0.14), transparent 45%),
+                        linear-gradient(135deg, #fefce8 0%, #ecfeff 50%, #fffbeb 100%);
+        }
+
+        body.season-autumn {
+            background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.13), transparent 45%),
+                        radial-gradient(circle at top left, rgba(180, 83, 9, 0.13), transparent 45%),
+                        linear-gradient(135deg, #fff7ed 0%, #fefce8 50%, #ffedd5 100%);
+        }
+
+        .falling-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            overflow: hidden;
+        }
+
+        body.particles-active.season-winter .falling-layer.winter-snow,
+        body.particles-active.season-spring .falling-layer.spring-leaves,
+        body.particles-active.season-autumn .falling-layer.autumn-leaves {
+            display: block;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -28px;
+            user-select: none;
+            animation: seasonalFall linear infinite;
+        }
+
+        .winter-snow .falling-item {
+            color: #93c5fd;
+            opacity: 0.78;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+        }
+
+        .spring-leaves .falling-item,
+        .autumn-leaves .falling-item {
+            opacity: 0.8;
+        }
+
+        @keyframes seasonalFall {
+            0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+            100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
+        }
+
+        .side-decor {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            user-select: none;
+        }
+
+        .side-left {
+            left: 10px;
+            top: 22%;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .side-right {
+            right: 10px;
+            bottom: 10%;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        body.season-spring .side-decor.spring-decor.side-left,
+        body.season-spring .side-decor.spring-decor.side-right,
+        body.season-summer .side-decor.summer-decor.side-left,
+        body.season-summer .side-decor.summer-decor.side-right,
+        body.season-autumn .side-decor.autumn-decor.side-left,
+        body.season-autumn .side-decor.autumn-decor.side-right {
+            display: flex;
+        }
+
+        @media (max-width: 1180px) {
+            .side-decor { display: none !important; }
+        }
+
+        .garland-bar {
+            display: none;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ef4444 0px, #ef4444 14px,
+                #fbbf24 14px, #fbbf24 28px,
+                #10b981 28px, #10b981 42px,
+                #3b82f6 42px, #3b82f6 56px
+            );
+        }
+
+        body.season-winter .garland-bar { display: block; }
+
+        .btn-primary-season, .btn-accent-season { transition: all 0.2s ease; }
+
+        body.season-winter .btn-primary-season {
+            background: linear-gradient(to right, #dc2626, #e11d48);
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.25);
+        }
+        body.season-winter .btn-primary-season:hover { background: linear-gradient(to right, #b91c1c, #be123c); }
+
+        body.season-spring .btn-primary-season {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.28);
+        }
+        body.season-spring .btn-primary-season:hover { background: linear-gradient(to right, #059669, #047857); }
+        body.season-spring .btn-accent-season { background: linear-gradient(to right, #ec4899, #f43f5e); color: #ffffff; }
+
+        body.season-summer .btn-primary-season {
+            background: linear-gradient(to right, #0284c7, #0ea5e9);
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.28);
+        }
+        body.season-summer .btn-primary-season:hover { background: linear-gradient(to right, #0369a1, #0284c7); }
+        body.season-summer .btn-accent-season { background: linear-gradient(to right, #f59e0b, #ea580c); color: #ffffff; }
+
+        body.season-autumn .btn-primary-season {
+            background: linear-gradient(to right, #ea580c, #c2410c);
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(234, 88, 12, 0.28);
+        }
+        body.season-autumn .btn-primary-season:hover { background: linear-gradient(to right, #c2410c, #9a3412); }
+        body.season-autumn .btn-accent-season { background: linear-gradient(to right, #b45309, #92400e); color: #ffffff; }
+
+        body.season-normal .btn-primary-season {
+            background: linear-gradient(to right, #2563eb, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
+        }
+        body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
+
+        /* === Р¤РЈР¤Р›РРљ Р—Р‘РћРљРЈ Р— РџР†Р”РљРђР—РљРћР® === */
         #fuflyk-widget {
             position: fixed;
             right: -96px;
@@ -73,61 +236,739 @@ fuflyk_css = """
                 font-size: 11px;
             }
         }
-"""
+    </style>
+</head>
+<body class="season-winter particles-active text-slate-800 min-h-screen flex flex-col antialiased">
+    <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
+    <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
+    <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
 
-html = html.replace("    </style>", fuflyk_css + "    </style>", 1)
+    <div class="side-decor spring-decor side-left" aria-hidden="true">
+        <span class="text-4xl">рџЊ±</span><span class="text-3xl">рџЊё</span><span class="text-3xl">рџЊї</span><span class="text-4xl">рџЊ·</span>
+    </div>
+    <div class="side-decor spring-decor side-right" aria-hidden="true">
+        <span class="text-3xl">рџЊј</span><span class="text-4xl">рџЊ±</span><span class="text-3xl">рџЊє</span><span class="text-3xl">рџЊї</span>
+    </div>
+    <div class="side-decor summer-decor side-left" aria-hidden="true">
+        <span class="text-5xl">вЂпёЏ</span><span class="text-3xl">рџЏ–пёЏ</span><span class="text-4xl">рџЊЉ</span>
+    </div>
+    <div class="side-decor summer-decor side-right" aria-hidden="true">
+        <span class="text-4xl">рџЊґ</span><span class="text-3xl">рџђљ</span><span class="text-4xl">рџЊЉ</span>
+    </div>
+    <div class="side-decor autumn-decor side-left" aria-hidden="true">
+        <span class="text-4xl">рџЌ‚</span><span class="text-3xl">рџЌЃ</span><span class="text-3xl">рџЌ„</span>
+    </div>
+    <div class="side-decor autumn-decor side-right" aria-hidden="true">
+        <span class="text-3xl">рџЋѓ</span><span class="text-4xl">рџЌЃ</span><span class="text-3xl">рџЌ‚</span>
+    </div>
 
-# 2. Add Fuflyk HTML widget right before the <script> tag
-fuflyk_html = """
-    <!-- ФУФЛИК ВИЛАЗИТЬ ЗБОКУ -->
+    <header id="main-header" class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors">
+        <div class="garland-bar"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div id="brand-icon-box" class="bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md">
+                    <span id="brand-icon" class="text-xl leading-none">рџЋ„</span>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                        РќР°РІС‡Р°Р»СЊРЅРёР№ РїРѕСЂС‚Р°Р» <span id="brand-group-accent" class="text-red-600">РўР›-26008Р‘</span>
+                    </h1>
+                    <p id="live-datetime" class="text-xs text-slate-500 font-medium">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ...</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">вњ€пёЏ Telegram Mini App</span>
+
+                <button id="settings-btn" onclick="openSettingsModal()" aria-label="РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ" title="РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
+                    вљ™пёЏ
+                </button>
+
+                <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition-all shadow-sm cursor-pointer">
+                    рџ›ЎпёЏ РђРґРјС–РЅ-РїР°РЅРµР»СЊ
+                </button>
+
+                <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
+                    <span id="user-avatar-emoji">рџЋ…</span> <span id="current-user-name">Р“С–СЃС‚СЊ</span>
+                    <button id="edit-profile-btn" onclick="openTgProfileModal(true)" title="Р—РјС–РЅРёС‚Рё С–Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‚Р° СЋР·РµСЂРЅРµР№Рј" class="text-xs text-blue-700 hover:underline ml-0.5 cursor-pointer">вњЏпёЏ</button>
+                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Р’РёР№С‚Рё</button>
+                </div>
+
+                <button id="login-btn-header" onclick="openAuthModal()" class="btn-primary-season px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+                    рџ”‘ РЈРІС–Р№С‚Рё / Р РµС”СЃС‚СЂР°С†С–СЏ
+                </button>
+
+                <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">вЏі РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ...</span>
+                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Р’РёР·РЅР°С‡РµРЅРЅСЏ С‚РёР¶РЅСЏ...</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="new-year-banner-wrap" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 w-full">
+        <div id="ny-countdown-box" class="hidden bg-gradient-to-r from-red-600/95 via-rose-600/95 to-emerald-700/95 text-white rounded-3xl px-5 py-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-2xl sm:text-3xl">рџЋ†</span>
+                <div>
+                    <div id="ny-target-label" class="text-xs uppercase tracking-wider font-extrabold text-amber-200">Р”Рѕ РќРѕРІРѕРіРѕ СЂРѕРєСѓ Р·Р°Р»РёС€РёР»РѕСЃСЊ</div>
+                    <div class="text-sm sm:text-base font-bold">РЎРІСЏС‚РєРѕРІРёР№ РІС–РґР»С–Рє РґР»СЏ РіСЂСѓРїРё РўР›-26008Р‘</div>
+                </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center shrink-0">
+                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
+                    <div id="ny-days" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">РґРЅС–РІ</div>
+                </div>
+                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
+                    <div id="ny-hours" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">РіРѕРґ</div>
+                </div>
+                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
+                    <div id="ny-minutes" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">С…РІ</div>
+                </div>
+                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
+                    <div id="ny-seconds" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
+                    <div class="text-[10px] uppercase text-white/80 font-bold">СЃРµРє</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ny-congrats-box" class="hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 text-white rounded-3xl px-6 py-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <span class="text-3xl sm:text-4xl">рџҐ‚рџЋ„</span>
+                <div>
+                    <h2 id="ny-congrats-title" class="text-lg sm:text-xl font-extrabold">Р— РќРѕРІРёРј СЂРѕРєРѕРј, РўР›-26008Р‘! рџЋ‰</h2>
+                    <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">Р‘Р°Р¶Р°С”РјРѕ Р»РµРіРєРёС… РїР°СЂ, РІРёСЃРѕРєРёС… Р±Р°Р»С–РІ, С‚РµРїР»Р°, Р·Р°С‚РёС€РєСѓ С‚Р° СѓСЃРїС–С…С–РІ Сѓ РЅРѕРІРѕРјСѓ СЂРѕС†С–!</p>
+                </div>
+            </div>
+            <button onclick="dismissCongratsBanner()" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all cursor-pointer shrink-0">Р—РіРѕСЂРЅСѓС‚Рё</button>
+        </div>
+    </div>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Р РћР—РљР›РђР” -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">рџЋ…</span>
+                        <span id="schedule-title-text">РќРѕРІРѕСЂС–С‡РЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ</span>
+                    </h2>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
+                        <div id="days-tabs" class="flex flex-wrap gap-1 bg-slate-100/90 p-1 rounded-2xl"></div>
+                        <button id="add-lesson-btn" onclick="checkAdminAndDo(openAddModal)" class="hidden btn-primary-season px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
+                            + Р”РѕРґР°С‚Рё РїР°СЂСѓ
+                        </button>
+                    </div>
+                </div>
+                <div id="schedule-container" class="space-y-3.5"></div>
+            </div>
+
+            <!-- Р’Р†Р”РњР†Р§РђРќРќРЇ + Р’Р‘РЈР”РћР’РђРќРР™ Р–РЈР РќРђР› -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <div>
+                        <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                            <span id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600">рџЋ„</span>
+                            <span id="attendance-block-title">Р’С–РґРјС–С‡Р°РЅРЅСЏ РЅР° РїР°СЂС– С‚Р° Р¶СѓСЂРЅР°Р»</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Р’С–РґРјС–С‚РєР° РґРѕСЃС‚СѓРїРЅР° РїС–Рґ С‡Р°СЃ РїР°СЂРё (80 С…РІ) вЂў Р—РІРµРґРµРЅР° С‚Р°Р±Р»РёС†СЏ Р·Р±РµСЂС–РіР°С”С‚СЊСЃСЏ РІ Р±Р°Р·С–</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                        <button id="tab-marks" onclick="switchAttendanceTab('marks')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">вњ… Р’С–РґРјС–С‚РєРё</button>
+                        <button id="tab-journal" onclick="switchAttendanceTab('journal')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">рџ“ Р–СѓСЂРЅР°Р» С‚РёР¶РЅСЏ</button>
+                    </div>
+                </div>
+
+                <div id="attendance-section" class="space-y-3"></div>
+
+                <div id="inline-journal-section" class="hidden space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <div class="text-xs font-bold text-slate-700">
+                            Р—РІРµРґРµРЅРёР№ Р¶СѓСЂРЅР°Р» Р·Р° РїРѕС‚РѕС‡РЅРёР№ С‚РёР¶РґРµРЅСЊ (<span id="journal-week-label"></span>)
+                        </div>
+                        <button onclick="exportJournalCsv()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                            рџ“Ґ Р•РєСЃРїРѕСЂС‚ Сѓ CSV/Excel
+                        </button>
+                    </div>
+                    <div id="journal-table-wrap" class="overflow-x-auto rounded-2xl border border-slate-200/80"></div>
+                </div>
+            </div>
+
+            <!-- РЁР’РР”РљР† РЎР•Р Р’Р†РЎР -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span id="services-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">рџЋЃ</span> РЁРІРёРґРєС– СЃРµСЂРІС–СЃРё
+                    </h3>
+                    <button id="add-service-btn" onclick="checkAdminAndDo(openServiceModal)" class="hidden btn-accent-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+                        + Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ
+                    </button>
+                </div>
+                <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+        </div>
+
+        <!-- РџР РђР’Рђ РљРћР›РћРќРљРђ: Р”РћРњРђРЁРќР† Р—РђР’Р”РђРќРќРЇ + Р’РРљР›РђР”РђР§Р† -->
+        <div class="space-y-6">
+            <!-- Р”РћРњРђРЁРќР† Р—РђР’Р”РђРќРќРЇ -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span id="tasks-icon-badge" class="p-2 bg-amber-50 rounded-xl text-amber-600">рџ§¦</span> Р”РѕРјР°С€РЅС– Р·Р°РІРґР°РЅРЅСЏ
+                    </h3>
+                    <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">РђРІС‚Рѕ-РІС…С–Рґ Сѓ TG</span>
+                </div>
+
+                <div class="mb-4">
+                    <label for="task-subject-filter" class="block text-[11px] font-bold text-slate-500 mb-1">РџРµСЂРµРіР»СЏРЅСѓС‚Рё РїСЂРµРґРјРµС‚:</label>
+                    <select id="task-subject-filter" onchange="renderTasks()" class="w-full text-xs font-bold px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <option value="ALL">РЈСЃС– РїСЂРµРґРјРµС‚Рё</option>
+                    </select>
+                </div>
+
+                <form id="task-form" class="space-y-3 mb-5">
+                    <div>
+                        <label for="task-subject" class="block text-[11px] font-bold text-slate-500 mb-1">РџСЂРµРґРјРµС‚</label>
+                        <select id="task-subject" class="w-full text-xs font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></select>
+                    </div>
+                    <textarea id="task-text" rows="2" placeholder="РќР°РїСЂРёРєР»Р°Рґ: Р—РІС–С‚ Р· Р»РѕРіС–СЃС‚РёРєРё..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <div class="flex gap-2.5">
+                        <input type="date" id="task-date" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer active:scale-95 shrink-0">Р”РѕРґР°С‚Рё</button>
+                    </div>
+                </form>
+                <div id="tasks-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Р’РРљР›РђР”РђР§Р† -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex justify-between items-center gap-2 mb-3">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">рџ‘ЁвЂЌрџЏ«</span> Р’РёРєР»Р°РґР°С‡С–
+                    </h3>
+                    <button id="add-teacher-btn" onclick="checkAdminAndDo(openTeacherModal)" class="hidden btn-primary-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
+                        + Р”РѕРґР°С‚Рё
+                    </button>
+                </div>
+
+                <div class="mb-3.5">
+                    <input type="text" id="teacher-search-input" oninput="renderTeachers()" placeholder="рџ”Ќ РџРѕС€СѓРє Р·Р° РџР†Р‘ Р°Р±Рѕ РїСЂРµРґРјРµС‚РѕРј..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div id="teachers-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ Р”РћР”РђР’РђРќРќРЇ / Р Р•Р”РђР“РЈР’РђРќРќРЇ Р’РРљР›РђР”РђР§Рђ -->
+    <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="teacher-modal-title" class="text-lg font-extrabold text-slate-900">рџ‘ЁвЂЌрџЏ« Р”РѕРґР°С‚Рё РІРёРєР»Р°РґР°С‡Р°</h3>
+                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+            </div>
+            <form id="teacher-form" class="space-y-3.5">
+                <input type="hidden" id="teacher-edit-index">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ *</label>
+                        <input type="text" id="teacher-lastname" placeholder="Р‘СЂР°С‚С–С€РєРѕ" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ *</label>
+                        <input type="text" id="teacher-firstname" placeholder="Р’'СЏС‡РµСЃР»Р°РІ" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕ-Р±Р°С‚СЊРєРѕРІС–</label>
+                        <input type="text" id="teacher-middlename" placeholder="Р’'СЏС‡РµСЃР»Р°РІРѕРІРёС‡" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">РќРѕРјРµСЂ С‚РµР»РµС„РѕРЅСѓ</label>
+                        <input type="tel" id="teacher-phone" placeholder="+380 (XX) XXX-XX-XX" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Email / РџРѕС€С‚Р°</label>
+                        <input type="email" id="teacher-email" placeholder="teacher@nubip.edu.ua" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕСЃР°РґР° / РЎС‚СѓРїС–РЅСЊ</label>
+                        <input type="text" id="teacher-position" placeholder="Р”РѕС†РµРЅС‚, Рє.С‚.РЅ. / РЎС‚Р°СЂС€РёР№ РІРёРєР»Р°РґР°С‡" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">РљР°С„РµРґСЂР° / РљР°Р±С–РЅРµС‚</label>
+                        <input type="text" id="teacher-department" placeholder="РљР°С„. С‚СЂР°РЅСЃРїРѕСЂС‚РЅРёС… С‚РµС…РЅРѕР»РѕРіС–Р№, 202 Рє.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <!-- Р’РР‘Р†Р  РџР Р•Р”РњР•РўР†Р’: Р†РЎРќРЈР®Р§Р† + Р’Р РЈР§РќРЈ -->
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                    <label class="block text-xs font-extrabold text-slate-700">рџ“љ РЇРєС– РїСЂРµРґРјРµС‚Рё РІРµРґРµ РІРёРєР»Р°РґР°С‡:</label>
+                    <p class="text-[11px] text-slate-500">РќР°С‚РёСЃРЅС–С‚СЊ РЅР° С–СЃРЅСѓСЋС‡С– РїСЂРµРґРјРµС‚Рё Р·С– СЃРїРёСЃРєСѓ Р°Р±Рѕ РІРїРёС€С–С‚СЊ РІР»Р°СЃРЅРёР№ РЅРёР¶С‡Рµ:</p>
+
+                    <div id="teacher-existing-subjects-box" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1"></div>
+
+                    <div class="flex gap-2 pt-1">
+                        <input type="text" id="teacher-custom-subject-input" placeholder="Р’РїРёСЃР°С‚Рё РїСЂРµРґРјРµС‚ РІСЂСѓС‡РЅСѓ..." class="flex-grow text-xs font-medium px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="addCustomSubjectToTeacher()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">+ Р”РѕРґР°С‚Рё</button>
+                    </div>
+
+                    <div id="teacher-selected-subjects-wrap" class="pt-1.5 border-t border-slate-200/70">
+                        <div class="text-[11px] font-bold text-slate-500 mb-1">РћР±СЂР°РЅС– РїСЂРµРґРјРµС‚Рё:</div>
+                        <div id="teacher-selected-subjects-list" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р”РѕРґР°С‚РєРѕРІР° С–РЅС„РѕСЂРјР°С†С–СЏ (Telegram, РєРѕРЅСЃСѓР»СЊС‚Р°С†С–С— С‚РѕС‰Рѕ)</label>
+                    <textarea id="teacher-notes" rows="2" placeholder="РќР°РїСЂРёРєР»Р°Рґ: РљРѕРЅСЃСѓР»СЊС‚Р°С†С–С— С‰РѕСЃРµСЂРµРґРё Рѕ 14:00, Telegram @..." class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeTeacherModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ РџР•Р Р•Р“Р›РЇР”РЈ РљРђР РўРљР Р’РРљР›РђР”РђР§Рђ -->
+    <div id="teacher-view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-start gap-2">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 mb-1">рџ‘ЁвЂЌрџЏ« РљР°СЂС‚РєР° РІРёРєР»Р°РґР°С‡Р°</span>
+                    <h3 id="tv-fullname" class="text-lg font-extrabold text-slate-900">РџР†Р‘ РІРёРєР»Р°РґР°С‡Р°</h3>
+                    <p id="tv-position" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+                </div>
+                <button onclick="closeTeacherViewModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+            </div>
+
+            <div id="tv-details" class="space-y-2.5 text-xs"></div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeTeacherViewModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ Р†Рњ'РЇ, РџР Р†Р—Р’РР©Р• РўРђ Р®Р—Р•Р РќР•Р™Рњ -->
+    <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div>
+                <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 mb-2">вњ€пёЏ РџСЂРѕС„С–Р»СЊ Р°РєР°СѓРЅС‚Р°</span>
+                <h3 id="tg-profile-title" class="text-lg font-extrabold text-slate-900">Р’РєР°Р¶С–С‚СЊ Р†Рј'СЏ С‚Р° РџСЂС–Р·РІРёС‰Рµ</h3>
+                <p class="text-xs text-slate-500 mt-1">Р¦С– РґР°РЅС– С‚Р° РІР°С€ СЋР·РµСЂРЅРµР№Рј Telegram РІС–РґРѕР±СЂР°Р¶Р°С‚РёРјСѓС‚СЊСЃСЏ РІ Р°РєР°СѓРЅС‚С–.</p>
+            </div>
+
+            <form id="tg-profile-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
+                    <input type="text" id="tg-profile-firstname" placeholder="Р’РІРµРґС–С‚СЊ С–Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
+                    <input type="text" id="tg-profile-lastname" placeholder="Р’РІРµРґС–С‚СЊ РїСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј Telegram</label>
+                    <input type="text" id="tg-profile-username" placeholder="@username" class="w-full text-xs font-bold px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500 text-slate-700">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="tg-profile-cancel-btn" onclick="closeTgProfileModal()" class="hidden px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё РїСЂРѕС„С–Р»СЊ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- РњРћР”РђР›Р¬РќР• Р’Р†РљРќРћ РќРђР›РђРЁРўРЈР’РђРќР¬ (вљ™пёЏ) -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">вљ™пёЏ РќР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-800">вќ„пёЏ Р›С–С‚Р°СЋС‡С– С‡Р°СЃС‚РёРЅРєРё</div>
+                    <div class="text-[11px] text-slate-500">РЎРЅС–Рі, Р»РёСЃС‚СЏ С‚Р° С–РЅС€С– Р°РЅС–РјРѕРІР°РЅС– РµР»РµРјРµРЅС‚Рё</div>
+                </div>
+                <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">
+                    РЈР’Р†РњРљ
+                </button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-slate-800">рџЄЄ Р†Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‚Р° СЋР·РµСЂРЅРµР№Рј</div>
+                    <div id="settings-profile-preview" class="text-[11px] text-slate-500">РќРµ РІРєР°Р·Р°РЅРѕ</div>
+                </div>
+                <button type="button" onclick="closeSettingsModal(); openTgProfileModal(true);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">
+                    Р—РјС–РЅРёС‚Рё
+                </button>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-xs font-extrabold text-slate-800">рџ”— РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°</div>
+                        <div class="text-[11px] text-slate-500">Р—РіРµРЅРµСЂСѓР№С‚Рµ РєРѕРґ С‚СѓС‚ С– РІСЃС‚Р°РІС‚Рµ РЅР° РџРљ, С‰РѕР± СѓРІС–Р№С‚Рё</div>
+                    </div>
+                    <button type="button" onclick="generateSyncCode()" class="btn-primary-season px-3 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">
+                        РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°
+                    </button>
+                </div>
+
+                <div id="generated-code-box" class="hidden bg-white p-3 rounded-xl border border-blue-200 space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500">Р’Р°С€ РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С— (РґС–С” 15 С…РІ):</div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="generated-sync-code" class="text-base font-extrabold tracking-wider text-blue-700 select-all">------</span>
+                        <button type="button" onclick="copyGeneratedCode()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer">РљРѕРїС–СЋРІР°С‚Рё</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-200/70 space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-600">Р’СЃС‚Р°РІРёС‚Рё РєРѕРґ РЅР° РџРљ:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="settings-sync-code-input" placeholder="РќР°РїСЂРёРєР»Р°Рґ: TL-A1B2C3" class="flex-grow text-xs font-bold uppercase px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+                        <button type="button" onclick="redeemSyncCode(document.getElementById('settings-sync-code-input').value)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shrink-0">
+                            РЈРІС–Р№С‚Рё
+                        </button>
+                    </div>
+                    <p id="settings-sync-msg" class="text-[11px] font-semibold hidden"></p>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Р†РќРЁР† РњРћР”РђР›Р¬РќР† Р’Р†РљРќРђ -->
+    <div id="lesson-hw-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">рџ“Њ Р—Р°РґР°С‚Рё Р”Р— РґРѕ РїР°СЂРё</h3>
+                <button onclick="closeLessonHwModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+            </div>
+            <p id="lesson-hw-subject-label" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-2 rounded-xl mb-4"></p>
+            <form id="lesson-hw-form" class="space-y-3.5">
+                <input type="hidden" id="lesson-hw-subject">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р©Рѕ Р·Р°РґР°Р»Рё?</label>
+                    <textarea id="lesson-hw-text" rows="3" placeholder="Р’РїРёС€Рё С‚РµРєСЃС‚ РґРѕРјР°С€РЅСЊРѕРіРѕ Р·Р°РІРґР°РЅРЅСЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџРѕРєР°Р·СѓРІР°С‚Рё Р±С–Р»СЏ РїР°СЂРё РґРѕ (СЃС‚СЂРѕРє):</label>
+                    <input type="date" id="lesson-hw-until" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLessonHwModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё Р”Р—</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">рџ›ЎпёЏ РђРґРјС–РЅ-РїР°РЅРµР»СЊ РїРѕСЂС‚Р°Р»Сѓ</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">РЎС‚РёР»СЊ СЃРµР·РѕРЅСѓ, РїСЂР°РІР° РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ С‚Р° РІС–РґРІС–РґСѓРІР°РЅС–СЃС‚СЊ</p>
+                </div>
+                <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">Г—</button>
+            </div>
+            <div class="py-4 overflow-y-auto flex-grow space-y-5">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">рџЋЁ РЎС‚РёР»СЊ РѕС„РѕСЂРјР»РµРЅРЅСЏ РїРѕСЂС‚Р°Р»Сѓ</h4>
+                            <p class="text-[11px] text-slate-500">Р—Р°СЃС‚РѕСЃРѕРІСѓС”С‚СЊСЃСЏ РґР»СЏ РІСЃС–С… РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ</p>
+                        </div>
+                        <span id="admin-current-season-label" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800">РђРєС‚РёРІРЅРёР№: вќ„пёЏ Р—РёРјР°</span>
+                    </div>
+                    <div id="admin-season-buttons" class="flex flex-wrap gap-2">
+                        <button type="button" data-season="winter" onclick="adminSetSeason('winter')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">вќ„пёЏ Р—РёРјР°</button>
+                        <button type="button" data-season="spring" onclick="adminSetSeason('spring')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџЊё Р’РµСЃРЅР°</button>
+                        <button type="button" data-season="summer" onclick="adminSetSeason('summer')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">вЂпёЏ Р›С–С‚Рѕ</button>
+                        <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџЌ‚ РћСЃС–РЅСЊ</button>
+                        <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">рџ“љ Р—РІРёС‡Р°Р№РЅРёР№</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800">РћС‡РёСЃС‚РёС‚Рё РІСЃС– СЃРїРёСЃРєРё РІС–РґРІС–РґСѓРІР°РЅРѕСЃС‚С–</h4>
+                        <p class="text-[11px] text-slate-500">Р’РёРґР°Р»РёС‚СЊ СѓСЃС– РІС–РґРјС–С‚РєРё РЅР° РїР°СЂР°С… Р·Р° РїРѕС‚РѕС‡РЅРёР№ С‚РёР¶РґРµРЅСЊ</p>
+                    </div>
+                    <button onclick="adminClearAttendance()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer">рџ—‘пёЏ РћС‡РёСЃС‚РёС‚Рё СЃРїРёСЃРєРё</button>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-sm font-bold text-slate-800">рџ‘Ґ РљРѕСЂРёСЃС‚СѓРІР°С‡С– РїРѕСЂС‚Р°Р»Сѓ</h4>
+                        <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-semibold cursor-pointer">рџ”„ РћРЅРѕРІРёС‚Рё</button>
+                    </div>
+                    <div id="admin-users-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex justify-end">
+                <button onclick="closeAdminPanel()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="auth-modal-title" class="text-lg font-extrabold text-slate-900">рџ”ђ Р’С…С–Рґ РІ СЃРёСЃС‚РµРјСѓ</h3>
+                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg cursor-pointer">Г—</button>
+            </div>
+            <form id="login-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј</label>
+                    <input type="text" id="login-nickname" placeholder="@username Р°Р±Рѕ РЅС–Рє..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџР°СЂРѕР»СЊ</label>
+                    <input type="password" id="login-password" placeholder="РџР°СЂРѕР»СЊ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">РќРµРїСЂР°РІРёР»СЊРЅРёР№ СЋР·РµСЂРЅРµР№Рј Р°Р±Рѕ РїР°СЂРѕР»СЊ!</p>
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">РЈРІС–Р№С‚Рё</button>
+                    <button type="button" onclick="openAuthSyncBox()" class="text-xs text-emerald-700 hover:underline text-center font-bold cursor-pointer">рџ”— Р’С…С–Рґ Р·Р° РєРѕРґРѕРј СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С— (РџРљ)</button>
+                    <button type="button" onclick="switchToRegister()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Р©Рµ РЅРµРјР°С” Р°РєР°СѓРЅС‚Р°? Р—Р°СЂРµС”СЃС‚СЂСѓРІР°С‚РёСЃСЏ</button>
+                </div>
+            </form>
+
+            <div id="auth-sync-box" class="space-y-3 hidden">
+                <p class="text-xs text-slate-500">Р’СЃС‚Р°РІС‚Рµ РєРѕРґ, Р·РіРµРЅРµСЂРѕРІР°РЅРёР№ Сѓ СЂРѕР·РґС–Р»С– В«РЎРёРЅС…СЂРѕРЅС–Р·Р°С†С–СЏ Р°РєР°СѓРЅС‚Р°В» (вљ™пёЏ):</p>
+                <input type="text" id="modal-sync-code-input" placeholder="РќР°РїСЂРёРєР»Р°Рґ: TL-A1B2C3" class="w-full text-sm font-bold uppercase px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                <p id="modal-sync-error" class="text-xs text-rose-600 font-semibold hidden"></p>
+                <div class="flex flex-col gap-2 pt-1">
+                    <button type="button" onclick="redeemSyncCode(document.getElementById('modal-sync-code-input').value, true)" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">
+                        РЈРІС–Р№С‚Рё Р·Р° РєРѕРґРѕРј
+                    </button>
+                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">в†ђ РќР°Р·Р°Рґ РґРѕ РІС…РѕРґСѓ</button>
+                </div>
+            </div>
+
+            <form id="register-form" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
+                    <input type="text" id="reg-firstname" placeholder="Р’Р°С€Рµ С–Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
+                    <input type="text" id="reg-lastname" placeholder="Р’Р°С€Рµ РїСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р®Р·РµСЂРЅРµР№Рј</label>
+                    <input type="text" id="reg-nickname" placeholder="@username..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџР°СЂРѕР»СЊ</label>
+                    <input type="password" id="reg-password" placeholder="РЎС‚РІРѕСЂС–С‚СЊ РїР°СЂРѕР»СЊ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <p id="reg-error" class="text-xs text-rose-600 font-semibold hidden">РўР°РєРёР№ СЋР·РµСЂРЅРµР№Рј РІР¶Рµ Р·Р°Р№РЅСЏС‚РёР№!</p>
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">РЎС‚РІРѕСЂРёС‚Рё Р°РєР°СѓРЅС‚</button>
+                    <button type="button" onclick="switchToLogin()" class="text-xs text-blue-600 hover:underline text-center font-semibold cursor-pointer">Р’Р¶Рµ С” Р°РєР°СѓРЅС‚? РЈРІС–Р№С‚Рё</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="manual-attendance-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">вњЌпёЏ Р’С–РґРјС–С‚РєР° РЅР° РїР°СЂС–</h3>
+            <p class="text-xs text-slate-500 mb-4">Р’РІРµРґС–С‚СЊ С–Рј'СЏ С‚Р° РїСЂС–Р·РІРёС‰Рµ РґР»СЏ РІС–РґРјС–С‚РєРё:</p>
+            <form id="manual-attendance-form" class="space-y-3">
+                <input type="hidden" id="manual-lesson-id">
+                <input type="hidden" id="manual-day-idx">
+                <input type="hidden" id="manual-lesson-idx">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Р†Рј'СЏ</label>
+                    <input type="text" id="manual-firstname" placeholder="Р†Рј'СЏ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">РџСЂС–Р·РІРёС‰Рµ</label>
+                    <input type="text" id="manual-lastname" placeholder="РџСЂС–Р·РІРёС‰Рµ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р’С–РґРјС–С‚РёС‚РёСЃСЏ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="attendance-list-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">рџ“‹ РЎРїРёСЃРѕРє РїСЂРёСЃСѓС‚РЅС–С…</h3>
+            <p id="attendance-modal-subtitle" class="text-xs text-slate-500 mb-4">РџСЂРµРґРјРµС‚</p>
+            <div id="attendance-names-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1 mb-4"></div>
+            <div class="flex justify-end">
+                <button onclick="closeAttendanceListModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Р—Р°РєСЂРёС‚Рё</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
+            <p id="info-modal-text" class="text-sm font-bold text-slate-800 mb-4"></p>
+            <button onclick="closeInfoModal()" class="btn-primary-season px-5 py-2 rounded-2xl text-xs font-bold cursor-pointer">Р—СЂРѕР·СѓРјС–Р»Рѕ</button>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">рџ—‘пёЏ РџС–РґС‚РІРµСЂРґР¶РµРЅРЅСЏ</h3>
+            <p id="confirm-text" class="text-xs text-slate-600 mb-5">Р’Рё РґС–Р№СЃРЅРѕ С…РѕС‡РµС‚Рµ РІРёРґР°Р»РёС‚Рё С†РµР№ РµР»РµРјРµРЅС‚?</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Р’РёРґР°Р»РёС‚Рё</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Р”РѕРґР°С‚Рё РїР°СЂСѓ</h3>
+            <form id="lesson-form" class="space-y-4">
+                <input type="hidden" id="edit-index">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Р”РµРЅСЊ С‚РёР¶РЅСЏ</label>
+                    <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 font-medium">
+                        <option value="1">РџРѕРЅРµРґС–Р»РѕРє</option><option value="2">Р’С–РІС‚РѕСЂРѕРє</option><option value="3">РЎРµСЂРµРґР°</option><option value="4">Р§РµС‚РІРµСЂ</option><option value="5">Рџ'СЏС‚РЅРёС†СЏ</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Р§Р°СЃ РїРѕС‡Р°С‚РєСѓ</label>
+                        <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">РўРёРї Р·Р°РЅСЏС‚С‚СЏ</label>
+                        <input type="text" id="lesson-type" placeholder="Р›РµРєС†С–СЏ / РџСЂР°РєС‚РёРєР°" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РќР°Р·РІР° РїСЂРµРґРјРµС‚Сѓ</label>
+                    <input type="text" id="lesson-name" placeholder="Р’РёС‰Р° РјР°С‚РµРјР°С‚РёРєР°" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Р’РёРєР»Р°РґР°С‡</label>
+                        <input type="text" id="lesson-teacher" placeholder="Р†РІР°РЅРѕРІ Р†.Р†." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">РђСѓРґРёС‚РѕСЂС–СЏ</label>
+                        <input type="text" id="lesson-room" placeholder="202 Рє.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РџРѕСЃРёР»Р°РЅРЅСЏ (Zoom / Meet)</label>
+                    <input type="url" id="lesson-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-3">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
+            <h3 id="service-modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ</h3>
+            <form id="service-form" class="space-y-4">
+                <input type="hidden" id="service-edit-index">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РќР°Р·РІР° СЃРµСЂРІС–СЃСѓ</label>
+                    <input type="text" id="service-name" placeholder="Google Classroom" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РћРїРёСЃ</label>
+                    <input type="text" id="service-desc" placeholder="Р—Р°РІРґР°РЅРЅСЏ С‚Р° РјР°С‚РµСЂС–Р°Р»Рё" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Р†РєРѕРЅРєР° (РµРјР°РґР·С–)</label>
+                    <input type="text" id="service-icon" placeholder="рџЋ“" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">РџРѕСЃРёР»Р°РЅРЅСЏ (URL)</label>
+                    <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-3">
+                    <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">РЎРєР°СЃСѓРІР°С‚Рё</button>
+                    <button type="submit" class="btn-accent-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Р—Р±РµСЂРµРіС‚Рё</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Р¤РЈР¤Р›РРљ Р’РР›РђР—РРўР¬ Р—Р‘РћРљРЈ -->
     <div id="fuflyk-widget" aria-live="polite">
         <div id="fuflyk-bubble" class="fuflyk-bubble-hidden">
             <div class="flex items-start justify-between gap-2">
-                <span id="fuflyk-speech-text">Привіт! Я Фуфлик</span>
-                <button type="button" onclick="hideFuflykBubble()" aria-label="Закрити підказку" class="text-slate-400 hover:text-slate-700 font-bold text-xs leading-none cursor-pointer px-0.5">×</button>
+                <span id="fuflyk-speech-text">РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє</span>
+                <button type="button" onclick="hideFuflykBubble()" aria-label="Р—Р°РєСЂРёС‚Рё РїС–РґРєР°Р·РєСѓ" class="text-slate-400 hover:text-slate-700 font-bold text-xs leading-none cursor-pointer px-0.5">Г—</button>
             </div>
         </div>
-        <button id="fuflyk-avatar-btn" type="button" onclick="toggleFuflykGreeting()" title="Поговорити з Фуфликом" aria-label="Фуфлик">
+        <button id="fuflyk-avatar-btn" type="button" onclick="toggleFuflykGreeting()" title="РџРѕРіРѕРІРѕСЂРёС‚Рё Р· Р¤СѓС„Р»РёРєРѕРј" aria-label="Р¤СѓС„Р»РёРє">
             <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Вушка -->
+                <!-- Р’СѓС€РєР° -->
                 <path d="M22 34L15 13L35 24Z" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
                 <path d="M23 30L19 18L31 25Z" fill="#fde68a"/>
                 <path d="M58 34L65 13L45 24Z" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
                 <path d="M57 30L61 18L49 25Z" fill="#fde68a"/>
-                <!-- Голова -->
+                <!-- Р“РѕР»РѕРІР° -->
                 <ellipse cx="40" cy="44" rx="22" ry="19" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
-                <!-- Чубчик -->
+                <!-- Р§СѓР±С‡РёРє -->
                 <path d="M36 25L40 19L43 25L47 21L45 27" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Очі -->
+                <!-- РћС‡С– -->
                 <circle cx="32" cy="42" r="3.4" fill="#0f172a"/>
                 <circle cx="31" cy="40.8" r="1.2" fill="#ffffff"/>
                 <circle cx="48" cy="42" r="3.4" fill="#0f172a"/>
                 <circle cx="47" cy="40.8" r="1.2" fill="#ffffff"/>
-                <!-- Щічки -->
+                <!-- Р©С–С‡РєРё -->
                 <ellipse cx="26" cy="47" rx="3.5" ry="2.2" fill="#fca5a5" opacity="0.75"/>
                 <ellipse cx="54" cy="47" rx="3.5" ry="2.2" fill="#fca5a5" opacity="0.75"/>
-                <!-- Ніс та посмішка -->
+                <!-- РќС–СЃ С‚Р° РїРѕСЃРјС–С€РєР° -->
                 <ellipse cx="40" cy="46.5" rx="3" ry="2.2" fill="#fb7185"/>
                 <path d="M35.5 50.5C37.2 53 39.2 53 40 50.5C40.8 53 42.8 53 44.5 50.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Логістичний бейджик/комір -->
+                <!-- Р›РѕРіС–СЃС‚РёС‡РЅРёР№ Р±РµР№РґР¶РёРє/РєРѕРјС–СЂ -->
                 <path d="M26 62L40 68L54 62" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="40" cy="68" r="3" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
             </svg>
         </button>
     </div>
-"""
+    <script>
+        const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
+        const LESSON_DURATION_MINUTES = 80;
+        const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
+        const SUPER_ADMIN_TG_IDS = [];
 
-html = html.replace("    <script>", fuflyk_html + "    <script>", 1)
-
-# 3. Add Fuflyk JS logic + auto-attendance on "Підключитись" for any authorized user
-fuflyk_js = """
-        // === ФУФЛИК: ПОЯВА ЗБОКУ З ПРИВІТАННЯМ ===
+        // === Р¤РЈР¤Р›РРљ: РџРћРЇР’Рђ Р—Р‘РћРљРЈ Р— РџР РР’Р†РўРђРќРќРЇРњ ===
         let fuflykSpeechTimer = null;
         const fuflykPhrases = [
-            "Привіт! Я Фуфлик 👋",
-            "Натисни «Підключитись» під час активної пари — і я автоматично відмічу тебе!",
-            "Усі пари, ДЗ і контакти викладачів уже розкладені по поличках 📦",
-            "Зазирни у «📘 Журнал тижня», щоб перевірити відвідуваність або вивантажити CSV."
+            "РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє рџ‘‹",
+            "РќР°С‚РёСЃРЅРё В«РџС–РґРєР»СЋС‡РёС‚РёСЃСЊВ» РїС–Рґ С‡Р°СЃ Р°РєС‚РёРІРЅРѕС— РїР°СЂРё вЂ” С– СЏ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ РІС–РґРјС–С‡Сѓ С‚РµР±Рµ!",
+            "РЈСЃС– РїР°СЂРё, Р”Р— С– РєРѕРЅС‚Р°РєС‚Рё РІРёРєР»Р°РґР°С‡С–РІ СѓР¶Рµ СЂРѕР·РєР»Р°РґРµРЅС– РїРѕ РїРѕР»РёС‡РєР°С… рџ“¦",
+            "Р—Р°Р·РёСЂРЅРё Сѓ В«рџ“ Р–СѓСЂРЅР°Р» С‚РёР¶РЅСЏВ», С‰РѕР± РїРµСЂРµРІС–СЂРёС‚Рё РІС–РґРІС–РґСѓРІР°РЅС–СЃС‚СЊ Р°Р±Рѕ РІРёРІР°РЅС‚Р°Р¶РёС‚Рё CSV."
         ];
         let fuflykPhraseIdx = 0;
 
@@ -166,23 +1007,795 @@ fuflyk_js = """
         }
 
         setTimeout(() => {
-            showFuflykMessage("Привіт! Я Фуфлик 👋", 8500);
+            showFuflykMessage("РџСЂРёРІС–С‚! РЇ Р¤СѓС„Р»РёРє рџ‘‹", 8500);
         }, 550);
-"""
 
-# Replace handleConnectClick so any authorized user is auto-marked when clicking "Підключитись" during an active lesson
-old_connect_fn = """        async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
-            if (!isTelegramMiniApp) return;
-            const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
-            if (!lesson) return;
-            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
-            if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
 
-            const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
-        }"""
+        const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        const tgUser = tgWebApp && tgWebApp.initDataUnsafe ? tgWebApp.initDataUnsafe.user : null;
+        const isTelegramMiniApp = Boolean(tgUser && tgUser.id);
 
-new_connect_fn = """        async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
+        if (tgWebApp) {
+            try {
+                tgWebApp.ready();
+                tgWebApp.expand();
+                if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor('#ffffff');
+            } catch (_) {}
+        }
+
+        function sanitizeDbKey(str) {
+            return String(str || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_');
+        }
+
+        function isSuperAdminNick(nick) {
+            const clean = String(nick || '').replace(/^@/, '').trim();
+            return SUPER_ADMIN_NICKS.includes(clean);
+        }
+
+        function formatUsernameDisplay(user) {
+            if (!user) return '';
+            const raw = String(user.username || '').replace(/^@/, '').trim();
+            if (raw && !raw.startsWith('tg_')) return `@${raw}`;
+            const nick = String(user.nickname || '').replace(/^@/, '').trim();
+            if (nick && !nick.startsWith('tg_')) return `@${nick}`;
+            return '';
+        }
+
+        function formatUserFullDisplay(user) {
+            if (!user) return 'Р“С–СЃС‚СЊ';
+            const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
+            const uname = formatUsernameDisplay(user);
+            if (fullName && uname) return `${fullName} ${uname}`;
+            return fullName || uname || 'Р“С–СЃС‚СЊ';
+        }
+
+        function populateFallingLayer(layerId, icons, count) {
+            const layer = document.getElementById(layerId);
+            if (!layer) return;
+            layer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'falling-item';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${(i * 4.2) % 100}%`;
+                el.style.fontSize = `${12 + (i % 4) * 4}px`;
+                el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
+                el.style.animationDelay = `${-(i % 9) * 1.4}s`;
+                layer.appendChild(el);
+            }
+        }
+
+        populateFallingLayer('snow-layer', ['вќ„пёЏ', 'вќ…', 'вќ†', 'вЂў'], 24);
+        populateFallingLayer('spring-leaves-layer', ['рџЊї', 'рџЊё', 'рџЌѓ', 'рџЊ±'], 18);
+        populateFallingLayer('autumn-leaves-layer', ['рџЌ‚', 'рџЌЃ', 'рџЌѓ'], 20);
+
+        const SEASON_CONFIGS = {
+            winter: {
+                bodyClass: 'season-winter', adminBadge: 'вќ„пёЏ Р—РёРјР°',
+                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-30 shadow-xs transition-colors',
+                iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
+                brandIcon: 'рџЋ„', groupAccentClass: 'text-red-600', avatarEmoji: 'рџЋ…',
+                scheduleTitle: 'РќРѕРІРѕСЂС–С‡РЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЋ…',
+                scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                attendanceIcon: 'рџЋ„', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: 'рџЋЃ', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                tasksIcon: 'рџ§¦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                weekNumPrefix: 'вќ„пёЏ ', weekDenPrefix: 'рџЋ„ '
+            },
+            spring: {
+                bodyClass: 'season-spring', adminBadge: 'рџЊё Р’РµСЃРЅР°',
+                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs transition-colors',
+                iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
+                brandIcon: 'рџЊё', groupAccentClass: 'text-emerald-600', avatarEmoji: 'рџЊ·',
+                scheduleTitle: 'Р’РµСЃРЅСЏРЅРёР№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЊ·',
+                scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                attendanceIcon: 'рџЊ±', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
+                servicesIcon: 'рџЊє', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                tasksIcon: 'рџЊј', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: 'рџ‘©вЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                weekNumPrefix: 'рџЊё ', weekDenPrefix: 'рџЊ· '
+            },
+            summer: {
+                bodyClass: 'season-summer', adminBadge: 'вЂпёЏ Р›С–С‚Рѕ',
+                headerClass: 'bg-white/85 backdrop-blur-md border-b border-amber-200/80 sticky top-0 z-30 shadow-xs transition-colors',
+                iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
+                brandIcon: 'вЂпёЏ', groupAccentClass: 'text-amber-600', avatarEmoji: 'рџЋ',
+                scheduleTitle: 'Р›С–С‚РЅС–Р№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'вЂпёЏ',
+                scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                attendanceIcon: 'рџЊЉ', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                servicesIcon: 'рџЊ»', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                tasksIcon: 'рџЏ–пёЏ', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
+                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                weekNumPrefix: 'вЂпёЏ ', weekDenPrefix: 'рџЊ» '
+            },
+            autumn: {
+                bodyClass: 'season-autumn', adminBadge: 'рџЌ‚ РћСЃС–РЅСЊ',
+                headerClass: 'bg-white/85 backdrop-blur-md border-b border-orange-200/80 sticky top-0 z-30 shadow-xs transition-colors',
+                iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
+                brandIcon: 'рџЌ‚', groupAccentClass: 'text-orange-600', avatarEmoji: 'рџЌЃ',
+                scheduleTitle: 'РћСЃС–РЅРЅС–Р№ СЂРѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџЌ‚',
+                scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                attendanceIcon: 'рџЌЃ', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                servicesIcon: 'рџЋ’', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                tasksIcon: 'в•', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
+                teachersIcon: 'рџЋ“', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                weekNumPrefix: 'рџЌ‚ ', weekDenPrefix: 'рџЌЃ '
+            },
+            normal: {
+                bodyClass: 'season-normal', adminBadge: 'рџ“љ Р—РІРёС‡Р°Р№РЅРёР№',
+                headerClass: 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors',
+                iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
+                brandIcon: 'рџ“љ', groupAccentClass: 'text-blue-600', avatarEmoji: 'рџ‘¤',
+                scheduleTitle: 'Р РѕР·РєР»Р°Рґ Р·Р°РЅСЏС‚СЊ', scheduleIcon: 'рџ“…',
+                scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
+                attendanceIcon: 'вњ…', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                servicesIcon: 'рџ”—', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                tasksIcon: 'рџ“ќ', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                teachersIcon: 'рџ‘ЁвЂЌрџЏ«', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                weekNumPrefix: 'рџ“Њ ', weekDenPrefix: 'рџ“Њ '
+            }
+        };
+
+        let currentSeason = 'winter';
+        let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
+        let congratsDismissed = false;
+
+        function updateParticlesUI() {
+            document.body.classList.toggle('particles-active', particlesEnabled);
+            const btn = document.getElementById('particles-toggle-btn');
+            if (btn) {
+                btn.innerText = particlesEnabled ? 'РЈР’Р†РњРљ' : 'Р’РРњРљ';
+                btn.className = particlesEnabled
+                    ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                    : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 hover:bg-slate-400 text-slate-800 cursor-pointer";
+            }
+        }
+
+        function toggleParticles() {
+            particlesEnabled = !particlesEnabled;
+            localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
+            updateParticlesUI();
+        }
+
+        function openSettingsModal() {
+            updateParticlesUI();
+            const preview = document.getElementById('settings-profile-preview');
+            if (preview) {
+                preview.innerText = currentUser
+                    ? formatUserFullDisplay(currentUser)
+                    : 'РќРµ РІРєР°Р·Р°РЅРѕ';
+            }
+            document.getElementById('settings-sync-msg').classList.add('hidden');
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        // === Р’Р†РљРќРћ Р†Рњ'РЇ, РџР Р†Р—Р’РР©Р• РўРђ Р®Р—Р•Р РќР•Р™Рњ ===
+        let tgPendingUserKey = null;
+        let tgPendingUsername = '';
+        let tgPendingIsOwner = false;
+
+        function openTgProfileModal(isEditingExisting = false) {
+            const unameInput = document.getElementById('tg-profile-username');
+            const firstInput = document.getElementById('tg-profile-firstname');
+            const lastInput = document.getElementById('tg-profile-lastname');
+            const cancelBtn = document.getElementById('tg-profile-cancel-btn');
+            const titleEl = document.getElementById('tg-profile-title');
+
+            if (isEditingExisting && currentUser) {
+                titleEl.innerText = "Р РµРґР°РіСѓРІР°С‚Рё Р†Рј'СЏ, РџСЂС–Р·РІРёС‰Рµ С‚Р° Р®Р·РµСЂРЅРµР№Рј";
+                firstInput.value = currentUser.firstname || '';
+                lastInput.value = currentUser.lastname || '';
+                unameInput.value = formatUsernameDisplay(currentUser);
+                cancelBtn.classList.remove('hidden');
+            } else {
+                titleEl.innerText = "Р’РєР°Р¶С–С‚СЊ Р†Рј'СЏ С‚Р° РџСЂС–Р·РІРёС‰Рµ";
+                firstInput.value = '';
+                lastInput.value = '';
+                unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : '';
+                cancelBtn.classList.add('hidden');
+            }
+
+            document.getElementById('tg-profile-modal').classList.remove('hidden');
+            setTimeout(() => firstInput.focus(), 50);
+        }
+
+        function closeTgProfileModal() {
+            document.getElementById('tg-profile-modal').classList.add('hidden');
+        }
+
+        document.getElementById('tg-profile-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const firstname = document.getElementById('tg-profile-firstname').value.trim();
+            const lastname = document.getElementById('tg-profile-lastname').value.trim();
+            const cleanUsername = document.getElementById('tg-profile-username').value.replace(/^@/, '').trim();
+            if (!firstname || !lastname) return;
+
+            const userKey = cleanUsername
+                ? sanitizeDbKey(cleanUsername)
+                : (currentUser ? sanitizeDbKey(currentUser.nickname) : (tgPendingUserKey || `user_${Date.now()}`));
+
+            const isAdminFlag = currentUser
+                ? (hasAdminRights() || isSuperAdminNick(cleanUsername) || isSuperAdminNick(userKey))
+                : (tgPendingIsOwner || isSuperAdminNick(cleanUsername) || isSuperAdminNick(userKey));
+
+            const profileData = {
+                firstname,
+                lastname,
+                nickname: userKey,
+                username: cleanUsername,
+                tgId: tgUser ? tgUser.id : (currentUser ? currentUser.tgId : null),
+                isAdmin: isAdminFlag,
+                authProvider: isTelegramMiniApp ? 'telegram' : 'web',
+                profileCompleted: true
+            };
+
+            try {
+                await fetch(`${FIREBASE_DB_URL}/users/${userKey}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profileData)
+                });
+            } catch (_) {}
+
+            currentUser = {
+                firstname,
+                lastname,
+                nickname: userKey,
+                username: cleanUsername,
+                tgId: profileData.tgId,
+                isAdmin: isAdminFlag
+            };
+            localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+            closeTgProfileModal();
+            renderAll();
+        };
+
+        // === РЎРРќРҐР РћРќР†Р—РђР¦Р†РЇ РђРљРђРЈРќРўРђ Р”Р›РЇ РџРљ Р§Р•Р Р•Р— РљРћР” ===
+        async function generateSyncCode() {
+            if (!currentUser) {
+                showInfoModal("РЎРїРѕС‡Р°С‚РєСѓ СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚, С‰РѕР± Р·РіРµРЅРµСЂСѓРІР°С‚Рё РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—!");
+                return;
+            }
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "TL-";
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const payload = {
+                user: currentUser,
+                createdAt: Date.now(),
+                expiresAt: Date.now() + 15 * 60 * 1000
+            };
+            try {
+                await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                document.getElementById('generated-sync-code').innerText = code;
+                document.getElementById('generated-code-box').classList.remove('hidden');
+            } catch (_) {
+                showInfoModal("РќРµ РІРґР°Р»РѕСЃСЏ Р·РіРµРЅРµСЂСѓРІР°С‚Рё РєРѕРґ. РџРµСЂРµРІС–СЂС‚Рµ Р·'С”РґРЅР°РЅРЅСЏ Р· С–РЅС‚РµСЂРЅРµС‚РѕРј.");
+            }
+        }
+
+        function copyGeneratedCode() {
+            const code = document.getElementById('generated-sync-code').innerText.trim();
+            if (!code || code === '------') return;
+            navigator.clipboard.writeText(code).then(() => {
+                showInfoModal(`РљРѕРґ ${code} СЃРєРѕРїС–Р№РѕРІР°РЅРѕ!`);
+            });
+        }
+
+        async function redeemSyncCode(rawCode, fromAuthModal = false) {
+            const code = String(rawCode || '').trim().toUpperCase();
+            const targetMsg = fromAuthModal
+                ? document.getElementById('modal-sync-error')
+                : document.getElementById('settings-sync-msg');
+
+            if (!code) {
+                targetMsg.textContent = "Р’РІРµРґС–С‚СЊ РєРѕРґ СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—.";
+                targetMsg.className = "text-[11px] font-bold text-rose-600";
+                targetMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`);
+                const data = await res.json();
+                if (!data || !data.user || (data.expiresAt && Date.now() > data.expiresAt)) {
+                    targetMsg.textContent = "РљРѕРґ РЅРµРґС–Р№СЃРЅРёР№ Р°Р±Рѕ С‡Р°СЃ Р№РѕРіРѕ РґС–С— РІРёР№С€РѕРІ.";
+                    targetMsg.className = "text-[11px] font-bold text-rose-600";
+                    targetMsg.classList.remove('hidden');
+                    return;
+                }
+
+                const syncedUser = Object.assign({}, data.user, {
+                    isAdmin: isSuperAdminNick(data.user.nickname) || isSuperAdminNick(data.user.username) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
+                });
+                currentUser = syncedUser;
+                localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+
+                await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, { method: 'DELETE' });
+
+                renderAll();
+                if (fromAuthModal) {
+                    closeAuthModal();
+                } else {
+                    closeSettingsModal();
+                }
+                showInfoModal(`РђРєР°СѓРЅС‚ ${formatUserFullDisplay(currentUser)} СѓСЃРїС–С€РЅРѕ СЃРёРЅС…СЂРѕРЅС–Р·РѕРІР°РЅРѕ! вњ…`);
+            } catch (_) {
+                targetMsg.textContent = "РџРѕРјРёР»РєР° РїРµСЂРµРІС–СЂРєРё РєРѕРґСѓ.";
+                targetMsg.className = "text-[11px] font-bold text-rose-600";
+                targetMsg.classList.remove('hidden');
+            }
+        }
+
+        function updateAdminSeasonButtonsUI() {
+            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
+            const currentLabel = document.getElementById('admin-current-season-label');
+            if (currentLabel) currentLabel.innerText = `РђРєС‚РёРІРЅРёР№: ${cfg.adminBadge}`;
+
+            document.querySelectorAll('.season-choice-btn').forEach(btn => {
+                const s = btn.getAttribute('data-season');
+                btn.className = s === currentSeason
+                    ? "season-choice-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white border border-blue-700 shadow-2xs cursor-pointer"
+                    : "season-choice-btn px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer";
+            });
+        }
+
+        function applySeasonUI() {
+            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
+            document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
+            document.body.classList.add(cfg.bodyClass);
+
+            document.getElementById('main-header').className = cfg.headerClass;
+            document.getElementById('brand-icon-box').className = cfg.iconBoxClass;
+            document.getElementById('brand-icon').innerText = cfg.brandIcon;
+            document.getElementById('brand-group-accent').className = cfg.groupAccentClass;
+            document.getElementById('user-avatar-emoji').innerText = cfg.avatarEmoji;
+
+            document.getElementById('schedule-title-text').innerText = cfg.scheduleTitle;
+            document.getElementById('schedule-icon-badge').className = cfg.scheduleIconBadgeClass;
+            document.getElementById('schedule-icon-badge').innerText = cfg.scheduleIcon;
+
+            document.getElementById('attendance-icon-badge').className = cfg.attendanceIconBadgeClass;
+            document.getElementById('attendance-icon-badge').innerText = cfg.attendanceIcon;
+
+            document.getElementById('services-icon-badge').className = cfg.servicesIconBadgeClass;
+            document.getElementById('services-icon-badge').innerText = cfg.servicesIcon;
+
+            document.getElementById('tasks-icon-badge').className = cfg.tasksIconBadgeClass;
+            document.getElementById('tasks-icon-badge').innerText = cfg.tasksIcon;
+
+            const teachersIconBadge = document.getElementById('teachers-icon-badge');
+            if (teachersIconBadge) {
+                teachersIconBadge.className = cfg.teachersIconBadgeClass;
+                teachersIconBadge.innerText = cfg.teachersIcon;
+            }
+
+            updateParticlesUI();
+            updateWeekBadge();
+            updateAdminSeasonButtonsUI();
+            updateNewYearCountdown();
+        }
+
+        async function adminSetSeason(seasonKey) {
+            if (!hasAdminRights() || !SEASON_CONFIGS[seasonKey]) return;
+            currentSeason = seasonKey;
+            applySeasonUI();
+            await saveCloudData();
+        }
+
+        function dismissCongratsBanner() {
+            congratsDismissed = true;
+            document.getElementById('ny-congrats-box').classList.add('hidden');
+        }
+
+        function updateNewYearCountdown() {
+            const countdownBox = document.getElementById('ny-countdown-box');
+            const congratsBox = document.getElementById('ny-congrats-box');
+            if (!countdownBox || !congratsBox) return;
+
+            if (currentSeason !== 'winter') {
+                countdownBox.classList.add('hidden');
+                congratsBox.classList.add('hidden');
+                return;
+            }
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const diffMs = new Date(year + 1, 0, 1, 0, 0, 0, 0).getTime() - now.getTime();
+
+            if (diffMs <= 0) {
+                countdownBox.classList.add('hidden');
+                if (!congratsDismissed) {
+                    document.getElementById('ny-congrats-title').innerText = `Р— РќРѕРІРёРј ${year + 1} СЂРѕРєРѕРј, РўР›-26008Р‘! рџЋ‰`;
+                    congratsBox.classList.remove('hidden');
+                }
+                return;
+            }
+
+            countdownBox.classList.remove('hidden');
+            congratsBox.classList.add('hidden');
+            document.getElementById('ny-target-label').innerText = `Р”Рѕ РќРѕРІРѕРіРѕ ${year + 1} СЂРѕРєСѓ Р·Р°Р»РёС€РёР»РѕСЃСЊ`;
+
+            const totalSec = Math.floor(diffMs / 1000);
+            document.getElementById('ny-days').innerText = String(Math.floor(totalSec / 86400)).padStart(2, '0');
+            document.getElementById('ny-hours').innerText = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+            document.getElementById('ny-minutes').innerText = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+            document.getElementById('ny-seconds').innerText = String(totalSec % 60).padStart(2, '0');
+        }
+        updateNewYearCountdown();
+        setInterval(updateNewYearCountdown, 1000);
+
+        let currentUser = null;
+        try {
+            const savedUser = localStorage.getItem('tl_current_user');
+            if (savedUser) currentUser = JSON.parse(savedUser);
+        } catch (_) { currentUser = null; }
+
+        let pendingAction = null;
+        let confirmCallback = null;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getTodayIsoDate() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function hasAdminRights() {
+            if (!currentUser) return false;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
+            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
+            return currentUser.isAdmin === true;
+        }
+
+        function isSuperAdmin() {
+            if (!currentUser) return false;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
+            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
+            return false;
+        }
+
+        function showInfoModal(msg) {
+            document.getElementById('info-modal-text').innerText = msg;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
+
+        function getCurrentWeekId() {
+            const now = new Date();
+            const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+            return `${sunday.getFullYear()}-${sunday.getMonth() + 1}-${sunday.getDate()}`;
+        }
+
+        function getLessonTimeStatus(dayIndex, timeStr) {
+            const now = new Date();
+            const todayDay = now.getDay();
+            if (todayDay !== dayIndex) {
+                return todayDay > dayIndex || todayDay === 0 ? 'finished' : 'upcoming';
+            }
+            const parts = String(timeStr || '').split(':');
+            if (parts.length < 2) return 'active';
+            const currentMin = now.getHours() * 60 + now.getMinutes();
+            const startMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+            const endMin = startMin + LESSON_DURATION_MINUTES;
+            if (currentMin < startMin) return 'upcoming';
+            if (currentMin >= startMin && currentMin <= endMin) return 'active';
+            return 'finished';
+        }
+
+        async function initTelegramAutoAuth() {
+            if (isTelegramMiniApp) {
+                document.getElementById('tg-badge').classList.remove('hidden');
+            }
+
+            const rawUsername = (tgUser && tgUser.username) ? String(tgUser.username).replace(/^@/, '').trim() : '';
+            const tgKey = rawUsername
+                ? sanitizeDbKey(rawUsername)
+                : (currentUser && currentUser.nickname ? sanitizeDbKey(currentUser.nickname) : null);
+
+            const isOwner = (tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
+
+            tgPendingUserKey = tgKey;
+            tgPendingUsername = rawUsername;
+            tgPendingIsOwner = isOwner;
+
+            if (tgKey) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
+                    const existing = await res.json();
+
+                    if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
+                        currentUser = {
+                            lastname: existing.lastname,
+                            firstname: existing.firstname,
+                            nickname: existing.nickname || tgKey,
+                            username: existing.username || rawUsername,
+                            tgId: tgUser ? tgUser.id : (existing.tgId || null),
+                            isAdmin: isOwner || isSuperAdminNick(existing.nickname) || isSuperAdminNick(existing.username) || existing.isAdmin === true
+                        };
+                        localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                        renderAll();
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            if (isTelegramMiniApp) {
+                currentUser = null;
+                localStorage.removeItem('tl_current_user');
+                renderAll();
+                openTgProfileModal(false);
+            }
+        }
+
+        function checkAdminAndDo(actionCallback) {
+            if (!currentUser) {
+                if (isTelegramMiniApp) {
+                    openTgProfileModal(false);
+                    return;
+                }
+                pendingAction = () => {
+                    if (hasAdminRights()) actionCallback();
+                    else showInfoModal("в›” Р РµРґР°РіСѓРІР°С‚Рё РјРѕР¶Рµ С‚С–Р»СЊРєРё Р°РґРјС–РЅС–СЃС‚СЂР°С‚РѕСЂ!");
+                };
+                openAuthModal();
+                return;
+            }
+            if (!hasAdminRights()) {
+                showInfoModal("в›” Р”РѕСЃС‚СѓРї Р·Р°Р±РѕСЂРѕРЅРµРЅРѕ! РџРѕС‚СЂС–Р±РЅС– РїСЂР°РІР° Р°РґРјС–РЅС–СЃС‚СЂР°С‚РѕСЂР°.");
+                return;
+            }
+            actionCallback();
+        }
+
+        function openAuthModal() {
+            switchToLogin();
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); pendingAction = null; }
+
+        function openAuthSyncBox() {
+            document.getElementById('auth-modal-title').innerText = "рџ”— Р’С…С–Рґ Р·Р° РєРѕРґРѕРј СЃРёРЅС…СЂРѕРЅС–Р·Р°С†С–С—";
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('modal-sync-error').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.remove('hidden');
+        }
+
+        function switchToRegister() {
+            document.getElementById('auth-modal-title').innerText = "рџ“ќ Р РµС”СЃС‚СЂР°С†С–СЏ Р°РєР°СѓРЅС‚Р°";
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function switchToLogin() {
+            document.getElementById('auth-modal-title').innerText = "рџ”ђ Р’С…С–Рґ РІ СЃРёСЃС‚РµРјСѓ";
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('auth-sync-box').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        document.getElementById('register-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const firstname = document.getElementById('reg-firstname').value.trim();
+            const lastname = document.getElementById('reg-lastname').value.trim();
+            const rawNick = document.getElementById('reg-nickname').value.replace(/^@/, '').trim();
+            const nickname = sanitizeDbKey(rawNick);
+            const password = document.getElementById('reg-password').value;
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`);
+                const users = await res.json();
+                if (users) {
+                    document.getElementById('reg-error').classList.remove('hidden');
+                    return;
+                }
+                const isOwner = isSuperAdminNick(rawNick);
+                await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ firstname, lastname, nickname, username: rawNick, password, isAdmin: isOwner })
+                });
+                currentUser = { firstname, lastname, nickname, username: rawNick, isAdmin: isOwner };
+                localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                renderAll();
+                closeAuthModal();
+                if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
+            } catch (_) { showInfoModal("РџРѕРјРёР»РєР° РїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ Р±Р°Р·Рё РґР°РЅРёС…!"); }
+        };
+
+        document.getElementById('login-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const rawNick = document.getElementById('login-nickname').value.replace(/^@/, '').trim();
+            const nickname = sanitizeDbKey(rawNick);
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`);
+                const user = await res.json();
+                if (user && user.password === password) {
+                    currentUser = {
+                        firstname: user.firstname,
+                        lastname: user.lastname,
+                        nickname: user.nickname,
+                        username: user.username || rawNick,
+                        isAdmin: isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || user.isAdmin === true
+                    };
+                    localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                    renderAll();
+                    closeAuthModal();
+                    document.getElementById('login-error').classList.add('hidden');
+                    if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
+                } else {
+                    document.getElementById('login-error').classList.remove('hidden');
+                }
+            } catch (_) { showInfoModal("РџРѕРјРёР»РєР° РїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ Р±Р°Р·Рё РґР°РЅРёС…!"); }
+        };
+
+        async function syncCurrentUserRights() {
+            if (!currentUser || !currentUser.nickname) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
+                const user = await res.json();
+                if (!user) return;
+                currentUser.isAdmin = isSuperAdmin() || (user.isAdmin === true);
+                currentUser.lastname = user.lastname || currentUser.lastname;
+                currentUser.firstname = user.firstname || currentUser.firstname;
+                currentUser.username = user.username || currentUser.username || '';
+                localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                renderAll();
+            } catch (_) {}
+        }
+
+        function logoutUser() {
+            if (isTelegramMiniApp) {
+                showInfoModal("РЈ Telegram Mini App Р°РєР°СѓРЅС‚ РїСЂРёРІ'СЏР·Р°РЅРёР№ РґРѕ РІР°С€РѕРіРѕ Telegram. Р’Рё РјРѕР¶РµС‚Рµ Р·РјС–РЅРёС‚Рё С–Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ С‡Рё СЋР·РµСЂРЅРµР№Рј РєРЅРѕРїРєРѕСЋ вњЏпёЏ Р°Р±Рѕ РІ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏС… вљ™пёЏ.");
+                return;
+            }
+            currentUser = null;
+            localStorage.removeItem('tl_current_user');
+            renderAll();
+        }
+
+        function updateUserUI() {
+            const statusDiv = document.getElementById('user-account-status');
+            const loginBtn = document.getElementById('login-btn-header');
+            const logoutBtn = document.getElementById('logout-btn');
+            const nameSpan = document.getElementById('current-user-name');
+            const adminBtn = document.getElementById('admin-panel-btn');
+            const addLessonBtn = document.getElementById('add-lesson-btn');
+            const addServiceBtn = document.getElementById('add-service-btn');
+            const addTeacherBtn = document.getElementById('add-teacher-btn');
+
+            if (currentUser && (currentUser.firstname || currentUser.lastname)) {
+                const badge = isSuperAdmin() ? ' рџ‘‘' : (hasAdminRights() ? ' рџ›ЎпёЏ' : '');
+                nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${badge}`;
+                statusDiv.classList.remove('hidden');
+                statusDiv.classList.add('flex');
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.toggle('hidden', isTelegramMiniApp);
+            } else {
+                statusDiv.classList.add('hidden');
+                statusDiv.classList.remove('flex');
+                loginBtn.classList.remove('hidden');
+            }
+
+            const showAdmin = hasAdminRights();
+            adminBtn.classList.toggle('hidden', !showAdmin);
+            addLessonBtn.classList.toggle('hidden', !showAdmin);
+            addServiceBtn.classList.toggle('hidden', !showAdmin);
+            if (addTeacherBtn) addTeacherBtn.classList.toggle('hidden', !showAdmin);
+            applySeasonUI();
+        }
+
+        function openAdminPanel() {
+            if (!hasAdminRights()) return;
+            updateAdminSeasonButtonsUI();
+            document.getElementById('admin-modal').classList.remove('hidden');
+            loadUsersForAdmin();
+        }
+        function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
+
+        async function loadUsersForAdmin() {
+            const container = document.getElementById('admin-users-list');
+            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ СЃРїРёСЃРєСѓ...</p>`;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+                const usersArr = Object.values(await res.json() || {});
+                if (!usersArr.length) {
+                    container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">РљРѕСЂРёСЃС‚СѓРІР°С‡С–РІ С‰Рµ РЅРµРјР°С”</p>`;
+                    return;
+                }
+                container.innerHTML = '';
+                usersArr.forEach(u => {
+                    const isOwner = isSuperAdminNick(u.nickname) || isSuperAdminNick(u.username) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
+                    const isUserAdmin = isOwner || u.isAdmin === true;
+                    let controlsHTML = '';
+
+                    if (isOwner) {
+                        controlsHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">рџ‘‘ Р“РѕР»РѕРІРЅРёР№ Р°РґРјС–РЅ</span>`;
+                    } else if (isSuperAdmin()) {
+                        controlsHTML = `
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleUserAdmin('${escapeHtml(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
+                                    ${isUserAdmin ? 'Р—Р°Р±СЂР°С‚Рё Р°РґРјС–РЅР°' : 'Р’РёРґР°С‚Рё Р°РґРјС–РЅР°'}
+                                </button>
+                                <button onclick="deleteUserAccount('${escapeHtml(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">рџ—‘пёЏ</button>
+                            </div>
+                        `;
+                    } else {
+                        controlsHTML = isUserAdmin
+                            ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700">рџ›ЎпёЏ РђРґРјС–РЅ</span>`
+                            : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-500">РЎС‚СѓРґРµРЅС‚</span>`;
+                    }
+
+                    const unameText = formatUsernameDisplay(u);
+                    const card = document.createElement('div');
+                    card.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2";
+                    card.innerHTML = `
+                        <div>
+                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} ${unameText ? `<span class="text-blue-600">${escapeHtml(unameText)}</span>` : ''}</div>
+                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Р’РµР±-Р°РєР°СѓРЅС‚'}</div>
+                        </div>
+                        <div>${controlsHTML}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (_) {
+                container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">РџРѕРјРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ</p>`;
+            }
+        }
+
+        async function toggleUserAdmin(nickname, makeAdmin) {
+            if (!isSuperAdmin()) return;
+            await fetch(`${FIREBASE_DB_URL}/users/${nickname}/isAdmin.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(makeAdmin)
+            });
+            loadUsersForAdmin();
+        }
+
+        function deleteUserAccount(nickname) {
+            if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
+            openConfirmModal(`Р’РёРґР°Р»РёС‚Рё Р°РєР°СѓРЅС‚ ${nickname}?`, async function() {
+                await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, { method: 'DELETE' });
+                loadUsersForAdmin();
+            });
+        }
+
+        function adminClearAttendance() {
+            if (!hasAdminRights()) return;
+            openConfirmModal("РћС‡РёСЃС‚РёС‚Рё РІСЃС– СЃРїРёСЃРєРё РІС–РґРјС–С‡РµРЅРёС… РЅР° РїР°СЂР°С…?", async function() {
+                attendanceData = {};
+                await saveCloudData();
+                renderAttendanceSection();
+                renderInlineJournal();
+                showInfoModal("РЈСЃС– СЃРїРёСЃРєРё РІС–РґРІС–РґСѓРІР°РЅРѕСЃС‚С– РѕС‡РёС‰РµРЅРѕ! вњ…");
+            });
+        }
+
+        // === Р’Р†Р”РњР†Р§РђРќРќРЇ, РђР’РўРћ-Р’Р†Р”РњР†РўРљРђ Р’ РўР“ РўРђ Р’Р‘РЈР”РћР’РђРќРР™ Р–РЈР РќРђР› ===
+        let attendanceData = {};
+        let storedWeekId = getCurrentWeekId();
+
+        async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
             if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
@@ -191,20 +1804,1063 @@ new_connect_fn = """        async function handleConnectClick(dayIndex, lessonIn
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
             const marked = await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
             if (marked) {
-                showFuflykMessage(`Привіт, ${currentUser.firstname}! Я Фуфлик — відмітив тебе на парі «${lessonName}» ✅`, 6500);
+                showFuflykMessage(`РџСЂРёРІС–С‚, ${currentUser.firstname}! РЇ Р¤СѓС„Р»РёРє вЂ” РІС–РґРјС–С‚РёРІ С‚РµР±Рµ РЅР° РїР°СЂС– В«${lessonName}В» вњ…`, 6500);
             }
-        }"""
+        }
 
-assert old_connect_fn in html, "old_connect_fn not found"
-html = html.replace(old_connect_fn, new_connect_fn, 1)
+        function switchAttendanceTab(tab) {
+            const tabMarks = document.getElementById('tab-marks');
+            const tabJournal = document.getElementById('tab-journal');
+            const secMarks = document.getElementById('attendance-section');
+            const secJournal = document.getElementById('inline-journal-section');
 
-# Insert fuflyk_js right after FIREBASE_DB_URL / SUPER_ADMIN_TG_IDS block
-anchor = "const SUPER_ADMIN_TG_IDS = [];"
-assert anchor in html, "anchor not found"
-html = html.replace(anchor, anchor + "\n" + fuflyk_js, 1)
+            if (tab === 'journal') {
+                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
+                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
+                secMarks.classList.add('hidden');
+                secJournal.classList.remove('hidden');
+                renderInlineJournal();
+            } else {
+                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
+                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
+                secJournal.classList.add('hidden');
+                secMarks.classList.remove('hidden');
+                renderAttendanceSection();
+            }
+        }
 
-output_filename = "portal-tl-26008b-fuflyk-v2.html"
-with open(output_filename, 'w', encoding='utf-8') as f:
-    f.write(html)
+        function renderInlineJournal() {
+            document.getElementById('journal-week-label').innerText = storedWeekId;
+            const wrap = document.getElementById('journal-table-wrap');
+            const rows = [];
 
-print("Saved:", output_filename, "Size:", len(html))
+            for (let d = 1; d <= 5; d++) {
+                (scheduleData[d] || []).forEach((lesson, idx) => {
+                    if (!hasAdminRights() && lesson.hidden) return;
+                    const key = `${d}_${idx}_${lesson.name}`;
+                    const list = attendanceData[key] || [];
+                    rows.push({
+                        day: daysNames[d],
+                        time: lesson.time,
+                        subject: lesson.name,
+                        count: list.length,
+                        students: list.map(s => `${s.firstname} ${s.lastname}`).join(', ')
+                    });
+                });
+            }
+
+            if (!rows.length) {
+                wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">РќРµРјР°С” РґР°РЅРёС… РґР»СЏ Р¶СѓСЂРЅР°Р»Сѓ</p>`;
+                return;
+            }
+
+            wrap.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                            <th class="p-2.5 font-extrabold">Р”РµРЅСЊ</th>
+                            <th class="p-2.5 font-extrabold">Р§Р°СЃ</th>
+                            <th class="p-2.5 font-extrabold">РџСЂРµРґРјРµС‚</th>
+                            <th class="p-2.5 font-extrabold">Рљ-СЃС‚СЊ</th>
+                            <th class="p-2.5 font-extrabold">РџСЂРёСЃСѓС‚РЅС–</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map(r => `
+                            <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+                                <td class="p-2.5 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.day)}</td>
+                                <td class="p-2.5 font-semibold text-blue-700 whitespace-nowrap">${escapeHtml(r.time)}</td>
+                                <td class="p-2.5 font-bold text-slate-900">${escapeHtml(r.subject)}</td>
+                                <td class="p-2.5 font-extrabold text-emerald-700">${r.count}</td>
+                                <td class="p-2.5 text-slate-600">${r.students ? escapeHtml(r.students) : '<span class="text-slate-400">вЂ”</span>'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function exportJournalCsv() {
+            const lines = ['"Р”РµРЅСЊ";"Р§Р°СЃ";"РџСЂРµРґРјРµС‚";"РљС–Р»СЊРєС–СЃС‚СЊ РїСЂРёСЃСѓС‚РЅС–С…";"РџСЂРёСЃСѓС‚РЅС–"'];
+            for (let d = 1; d <= 5; d++) {
+                (scheduleData[d] || []).forEach((lesson, idx) => {
+                    const key = `${d}_${idx}_${lesson.name}`;
+                    const list = attendanceData[key] || [];
+                    const names = list.map(s => `${s.firstname} ${s.lastname}`).join(', ');
+                    lines.push(`"${daysNames[d]}";"${lesson.time}";"${lesson.name}";"${list.length}";"${names}"`);
+                });
+            }
+            const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `zhurnal_TL26008B_${getTodayIsoDate()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function handleAttendanceClick(dayIndex, lessonIndex, lessonName) {
+            const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
+            if (!lesson) return;
+            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') {
+                showInfoModal("Р’С–РґРјС–С‚РёС‚РёСЃСЏ РјРѕР¶РЅР° Р»РёС€Рµ РїС–Рґ С‡Р°СЃ СЃР°РјРѕС— РїР°СЂРё!");
+                renderAttendanceSection();
+                return;
+            }
+            const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
+            if (currentUser && currentUser.firstname && currentUser.lastname) {
+                addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname);
+            } else {
+                document.getElementById('manual-lesson-id').value = lessonKey;
+                document.getElementById('manual-day-idx').value = dayIndex;
+                document.getElementById('manual-lesson-idx').value = lessonIndex;
+                document.getElementById('manual-firstname').value = '';
+                document.getElementById('manual-lastname').value = '';
+                document.getElementById('manual-attendance-modal').classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('manual-attendance-form').onsubmit = function(e) {
+            e.preventDefault();
+            const lessonKey = document.getElementById('manual-lesson-id').value;
+            const dayIdx = parseInt(document.getElementById('manual-day-idx').value, 10);
+            const lessonIdx = parseInt(document.getElementById('manual-lesson-idx').value, 10);
+            const firstname = document.getElementById('manual-firstname').value.trim();
+            const lastname = document.getElementById('manual-lastname').value.trim();
+            const lesson = (scheduleData[dayIdx] || [])[lessonIdx];
+
+            if (!lesson || getLessonTimeStatus(dayIdx, lesson.time) !== 'active') {
+                closeManualModal();
+                showInfoModal("Р§Р°СЃ РїР°СЂРё РІР¶Рµ РІРёР№С€РѕРІ!");
+                renderAttendanceSection();
+                return;
+            }
+            if (lastname && firstname) {
+                addStudentToAttendance(lessonKey, lastname, firstname);
+                closeManualModal();
+            }
+        };
+
+        function closeManualModal() { document.getElementById('manual-attendance-modal').classList.add('hidden'); }
+
+        async function addStudentToAttendance(lessonKey, lastname, firstname, silentIfAlreadyMarked = false) {
+            if (!attendanceData[lessonKey]) attendanceData[lessonKey] = [];
+            const exists = attendanceData[lessonKey].some(
+                s => s.lastname.toLowerCase() === lastname.toLowerCase() && s.firstname.toLowerCase() === firstname.toLowerCase()
+            );
+            if (!exists) {
+                attendanceData[lessonKey].push({ lastname, firstname });
+                await saveCloudData();
+                renderAttendanceSection();
+                renderInlineJournal();
+                if (!silentIfAlreadyMarked) {
+                    showInfoModal(`Р’Рё СѓСЃРїС–С€РЅРѕ РІС–РґРјС–С‚РёР»РёСЃСЏ РЅР° РїР°СЂС– СЏРє ${firstname} ${lastname}! вњ…`);
+                }
+            } else if (!silentIfAlreadyMarked) {
+                showInfoModal("Р’Рё РІР¶Рµ РІС–РґРјС–С‚РёР»РёСЃСЏ РЅР° С†С–Р№ РїР°СЂС–!");
+            }
+        }
+
+        function openAttendanceList(lessonKey, lessonName) {
+            const students = attendanceData[lessonKey] || [];
+            document.getElementById('attendance-modal-subtitle').innerText = lessonName;
+            const container = document.getElementById('attendance-names-list');
+            container.innerHTML = students.length
+                ? students.map((st, idx) => `
+                    <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-700">
+                        <span>${idx + 1}. ${escapeHtml(st.firstname)} ${escapeHtml(st.lastname)}</span>
+                        <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">РџСЂРёСЃСѓС‚РЅС–Р№</span>
+                    </div>
+                `).join('')
+                : `<p class="text-xs text-slate-400 text-center py-4">Р©Рµ РЅС–С…С‚Рѕ РЅРµ РІС–РґРјС–С‚РёРІСЃСЏ</p>`;
+            document.getElementById('attendance-list-modal').classList.remove('hidden');
+        }
+        function closeAttendanceListModal() { document.getElementById('attendance-list-modal').classList.add('hidden'); }
+
+        function openConfirmModal(message, onConfirm) {
+            document.getElementById('confirm-text').innerText = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
+
+        document.getElementById('confirm-yes-btn').onclick = function() {
+            const cb = confirmCallback;
+            closeConfirmModal();
+            if (cb) cb();
+        };
+
+        window.copyLink = function(btn, link) {
+            navigator.clipboard.writeText(link).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = "вњ…";
+                setTimeout(() => btn.innerHTML = orig, 1500);
+            });
+        };
+
+        window.copyTextValue = function(text, label = "РЎРєРѕРїС–Р№РѕРІР°РЅРѕ") {
+            navigator.clipboard.writeText(text).then(() => {
+                showInfoModal(`${label}: ${text} вњ…`);
+            });
+        };
+
+        const defaultSchedule = {
+            1: [
+                { time: "8:30", name: "Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ С‚Р° Р°РєР°РґРµРјС–С‡РЅР° РґРѕР±СЂРѕС‡РµСЃРЅС–СЃС‚СЊ", room: "202 Рє.11", type: "РўРµРѕСЂС–СЏ", teacher: "Р‘СЂР°С‚С–С€РєРѕ Р’.Р’.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
+                { time: "10:10", name: "Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°", room: "136 Рє.11", type: "РўРµРѕСЂС–СЏ", teacher: "Р›СЏС€РµРЅРєРѕ РЇ.Р“.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
+                { time: "11:50", name: "Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–", room: "213 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎР°РІС‡РµРЅРєРѕ Р›.Рђ.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
+                { time: "13:30", name: "РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё", room: "213 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎС‚РµРїР°РЅРѕРІРёС‡ Рћ.Р’.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
+            ],
+            2: [
+                { time: "8:30", name: "Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°", room: "340 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "РЎРѕРєСѓР»СЊСЃСЊРєРёР№ Рћ.Р„.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
+                { time: "10:10", name: "РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј", room: "205 Рє.11", type: "РџСЂР°РєС‚РёС‡РЅС–", teacher: "Р‘СѓСЂРјР°Рє Рђ.РЎ.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
+                { time: "11:50", name: "Р¤С–Р·РёС‡РЅРµ РІРёС…РѕРІР°РЅРЅСЏ", room: "РЎРїРѕСЂС‚Р·Р°Р»", type: "РџСЂР°РєС‚РёРєР°", teacher: "Р’РµСЂР±РёС†СЊРєРёР№ РЎ.Рћ.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
+            ],
+            3: [
+                { time: "8:30", name: "Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–", room: "308 Рє.11", type: "Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°", teacher: "РЎР°РІС‡РµРЅРєРѕ Р›.Рђ.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
+                { time: "10:10", name: "РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј", room: "202 Рє.11", type: "Р›РµРєС†С–С—", teacher: "РџСѓР·Р°СЂРµРЅРєРѕ РЇ.Р’.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
+            ],
+            4: [
+                { time: "8:30", name: "Р†РЅРѕР·РµРјРЅР° РјРѕРІР°", room: "103 Рє.7Р°", type: "РџСЂР°РєС‚РёРєР°", teacher: "РЎРѕСЂРѕРєС–РЅР° Рў.Рњ.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
+                { time: "10:10", name: "Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ", room: "360 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "РљРѕР»С”СЃРЅС–Рє Р†.Р’.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
+                { time: "11:50", name: "Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ", room: "136 Рє.111", type: "РўРµРѕСЂС–СЏ", teacher: "Р’Р°СЃРёР»РµРЅРєРѕ РџР°С‰РµРЅРєРѕ Рћ.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
+                { time: "13:30", name: "Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ", room: "136 Рє.11", type: "РЎРµРјС–РЅР°СЂ", teacher: "Р“РѕР»РѕРІР°С‚Р° Рќ.Рђ.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
+            ],
+            5: [
+                { time: "8:30", name: "Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ", room: "317 Рє.11", type: "РџСЂР°РєС‚РёРєР°", teacher: "Р“СѓС‰Р° Р†.Рћ.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
+                { time: "10:10", name: "РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё", room: "205 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "РЎС‚РµРїР°РЅРѕРІРёС‡ Рћ.Р’.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
+                { time: "11:50", name: "Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ", room: "354 Рє.11", type: "Р›РµРєС†С–СЏ", teacher: "Р“РѕР»РѕРІР°С‚Р° Рќ.Рђ.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
+            ]
+        };
+
+        const defaultServices = [
+            { name: "Google Classroom", desc: "Р—Р°РІРґР°РЅРЅСЏ С‚Р° РјР°С‚РµСЂС–Р°Р»Рё", icon: "рџЋ“", link: "https://classroom.google.com" },
+            { name: "E-Learn NUBIP", desc: "РЈСЃРїС–С€РЅС–СЃС‚СЊ С‚Р° Р±Р°Р»Рё", icon: "рџ’»", link: "https://elearn.nubip.edu.ua" },
+            { name: "РџРѕС€С‚Р°", desc: "Outlook С‚Р° Р»РёСЃС‚Рё", icon: "вњ‰пёЏ", link: "https://outlook.office.com" },
+            { name: "Telegram С‡Р°С‚", desc: "РћРіРѕР»РѕС€РµРЅРЅСЏ РіСЂСѓРїРё", icon: "рџ’¬", link: "https://t.me" }
+        ];
+
+        const defaultTeachers = [
+            { lastname: "Р‘СЂР°С‚С–С€РєРѕ", firstname: "Р’'СЏС‡РµСЃР»Р°РІ", middlename: "Р’'СЏС‡РµСЃР»Р°РІРѕРІРёС‡", phone: "", email: "", position: "РџСЂРѕС„РµСЃРѕСЂ, Рґ.С‚.РЅ.", department: "202 Рє.11", subjects: ["Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ С‚Р° Р°РєР°РґРµРјС–С‡РЅР° РґРѕР±СЂРѕС‡РµСЃРЅС–СЃС‚СЊ"], notes: "" },
+            { lastname: "Р›СЏС€РµРЅРєРѕ", firstname: "РЇ.Р“.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "136 Рє.11", subjects: ["Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°"], notes: "" },
+            { lastname: "РЎРѕРєСѓР»СЊСЃСЊРєРёР№", firstname: "Рћ.Р„.", middlename: "", phone: "", email: "", position: "РџСЂР°РєС‚РёРє", department: "340 Рє.11", subjects: ["Р’РёС‰Р° С‚Р° РїСЂРёРєР»Р°РґРЅР° РјР°С‚РµРјР°С‚РёРєР°"], notes: "" },
+            { lastname: "РЎР°РІС‡РµРЅРєРѕ", firstname: "Р›.Рђ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "213 Рє.11 / 308 Рє.11", subjects: ["Р†РЅС„РѕСЂРјР°С†С–Р№РЅС– С‚РµС…РЅРѕР»РѕРіС–С— Сѓ Р»РѕРіС–СЃС‚РёС†С–"], notes: "" },
+            { lastname: "РЎС‚РµРїР°РЅРѕРІРёС‡", firstname: "Рћ.Р’.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "213 Рє.11 / 205 Рє.11", subjects: ["РўСЂР°РЅСЃРїРѕСЂС‚РЅС– Р·Р°СЃРѕР±Рё"], notes: "" },
+            { lastname: "Р‘СѓСЂРјР°Рє", firstname: "Рђ.РЎ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёС‡РЅС–)", department: "205 Рє.11", subjects: ["РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј"], notes: "" },
+            { lastname: "РџСѓР·Р°СЂРµРЅРєРѕ", firstname: "РЇ.Р’.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "202 Рє.11", subjects: ["РЈРєСЂР°С—РЅСЃСЊРєР° РјРѕРІР° Р·Р° РїСЂРѕС„РµСЃС–Р№РЅРёРј СЃРїСЂСЏРјСѓРІР°РЅРЅСЏРј"], notes: "" },
+            { lastname: "Р’РµСЂР±РёС†СЊРєРёР№", firstname: "РЎ.Рћ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "РЎРїРѕСЂС‚Р·Р°Р»", subjects: ["Р¤С–Р·РёС‡РЅРµ РІРёС…РѕРІР°РЅРЅСЏ"], notes: "" },
+            { lastname: "РЎРѕСЂРѕРєС–РЅР°", firstname: "Рў.Рњ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "103 Рє.7Р°", subjects: ["Р†РЅРѕР·РµРјРЅР° РјРѕРІР°"], notes: "" },
+            { lastname: "РљРѕР»С”СЃРЅС–Рє", firstname: "Р†.Р’.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёРєР°)", department: "360 Рє.11", subjects: ["Р’СЃС‚СѓРї РґРѕ С„Р°С…Сѓ"], notes: "" },
+            { lastname: "Р’Р°СЃРёР»РµРЅРєРѕ-РџР°С‰РµРЅРєРѕ", firstname: "Рћ.", middlename: "", phone: "", email: "", position: "Р›РµРєС‚РѕСЂ", department: "136 Рє.111", subjects: ["Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ"], notes: "" },
+            { lastname: "Р“СѓС‰Р°", firstname: "Р†.Рћ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡ (РїСЂР°РєС‚РёРєР°)", department: "317 Рє.11", subjects: ["Р•РєРѕРЅРѕРјС–С‡РЅР° С‚РµРѕСЂС–СЏ"], notes: "" },
+            { lastname: "Р“РѕР»РѕРІР°С‚Р°", firstname: "Рќ.Рђ.", middlename: "", phone: "", email: "", position: "Р’РёРєР»Р°РґР°С‡", department: "136 Рє.11 / 354 Рє.11", subjects: ["Р”С–Р»РѕРІР° РєРѕРјСѓРЅС–РєР°С†С–СЏ"], notes: "" }
+        ];
+
+        let scheduleData = defaultSchedule;
+        let servicesData = defaultServices;
+        let tasks = [];
+        let teachersData = defaultTeachers;
+        let modalSelectedTeacherSubjects = [];
+
+        function getAllSubjects() {
+            const set = new Set();
+            Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l && l.name && set.add(l.name)));
+            (tasks || []).forEach(t => t && t.subject && set.add(t.subject));
+            (teachersData || []).forEach(tc => Array.isArray(tc.subjects) && tc.subjects.forEach(s => s && set.add(s)));
+            return Array.from(set);
+        }
+
+        function updateSubjectSelects() {
+            const subjects = getAllSubjects();
+            const taskSubjectSelect = document.getElementById('task-subject');
+            const filterSelect = document.getElementById('task-subject-filter');
+            const prevFilter = filterSelect.value || 'ALL';
+            const prevTaskSubject = taskSubjectSelect.value;
+
+            taskSubjectSelect.innerHTML = subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            filterSelect.innerHTML = `<option value="ALL">РЈСЃС– РїСЂРµРґРјРµС‚Рё</option>` + subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+            if (Array.from(taskSubjectSelect.options).some(o => o.value === prevTaskSubject)) taskSubjectSelect.value = prevTaskSubject;
+            if (Array.from(filterSelect.options).some(o => o.value === prevFilter)) filterSelect.value = prevFilter;
+        }
+
+        // === Р РћР—Р”Р†Р› В«Р’РРљР›РђР”РђР§Р†В» ===
+        function formatTeacherFullName(t) {
+            return [t.lastname, t.firstname, t.middlename].filter(Boolean).join(' ').trim();
+        }
+
+        function renderTeachers() {
+            const container = document.getElementById('teachers-list');
+            if (!container) return;
+            const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
+            const canEdit = hasAdminRights();
+
+            const indexed = (teachersData || []).map((t, idx) => ({ t, idx }));
+            const filtered = query
+                ? indexed.filter(({ t }) => {
+                    const full = formatTeacherFullName(t).toLowerCase();
+                    const subs = (t.subjects || []).join(' ').toLowerCase();
+                    const dept = (t.department || '').toLowerCase();
+                    const pos = (t.position || '').toLowerCase();
+                    return full.includes(query) || subs.includes(query) || dept.includes(query) || pos.includes(query);
+                })
+                : indexed;
+
+            if (!filtered.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Р’РёРєР»Р°РґР°С‡С–РІ РЅРµ Р·РЅР°Р№РґРµРЅРѕ</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach(({ t, idx }) => {
+                const fullName = formatTeacherFullName(t);
+                const subjectsArr = Array.isArray(t.subjects) ? t.subjects : [];
+                const subjectsBadges = subjectsArr.length
+                    ? subjectsArr.map(s => `<span class="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-md break-words">${escapeHtml(s)}</span>`).join(' ')
+                    : `<span class="text-[10px] text-slate-400">РџСЂРµРґРјРµС‚Рё РЅРµ РІРєР°Р·Р°РЅРѕ</span>`;
+
+                const phoneHTML = t.phone
+                    ? `<div class="flex items-center gap-1.5 mt-1.5">
+                           <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">рџ“ћ ${escapeHtml(t.phone)}</a>
+                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'РўРµР»РµС„РѕРЅ СЃРєРѕРїС–Р№РѕРІР°РЅРѕ')" title="РљРѕРїС–СЋРІР°С‚Рё РЅРѕРјРµСЂ" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">рџ“‹</button>
+                       </div>`
+                    : '';
+
+                const adminControls = canEdit ? `
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="checkAdminAndDo(() => editTeacher(${idx}))" title="Р РµРґР°РіСѓРІР°С‚Рё" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">вњЏпёЏ</button>
+                        <button onclick="checkAdminAndDo(() => deleteTeacher(${idx}))" title="Р’РёРґР°Р»РёС‚Рё" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">Г—</button>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = "p-3.5 rounded-2xl border border-slate-200/80 bg-white/80 hover:border-indigo-300 hover:bg-indigo-50/20 transition-all space-y-2";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="min-w-0 flex-grow cursor-pointer" onclick="openTeacherViewModal(${idx})">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 hover:text-indigo-700 transition-colors break-words">${escapeHtml(fullName)}</h4>
+                            ${(t.position || t.department) ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml([t.position, t.department].filter(Boolean).join(' вЂў '))}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="openTeacherViewModal(${idx})" title="Р”РµС‚Р°Р»СЊРЅС–С€Рµ" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 cursor-pointer">в„№пёЏ Р†РЅС„Рѕ</button>
+                            ${adminControls}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1">${subjectsBadges}</div>
+                    ${phoneHTML}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openTeacherViewModal(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            document.getElementById('tv-fullname').innerText = formatTeacherFullName(t);
+            document.getElementById('tv-position').innerText = [t.position, t.department].filter(Boolean).join(' вЂў ') || 'Р’РёРєР»Р°РґР°С‡ РєР°С„РµРґСЂРё';
+
+            const subjectsHTML = (t.subjects && t.subjects.length)
+                ? t.subjects.map(s => `<span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">${escapeHtml(s)}</span>`).join(' ')
+                : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>';
+
+            document.getElementById('tv-details').innerHTML = `
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500">рџ“љ РџСЂРµРґРјРµС‚Рё:</div>
+                    <div class="flex flex-wrap gap-1.5">${subjectsHTML}</div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70 space-y-2">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="font-bold text-slate-600">рџ“ћ РўРµР»РµС„РѕРЅ:</span>
+                        ${t.phone
+                            ? `<div class="flex items-center gap-1.5">
+                                   <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="font-extrabold text-emerald-700 hover:underline">${escapeHtml(t.phone)}</a>
+                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'РўРµР»РµС„РѕРЅ СЃРєРѕРїС–Р№РѕРІР°РЅРѕ')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">РљРѕРїС–СЋРІР°С‚Рё</button>
+                               </div>`
+                            : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>'}
+                    </div>
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="font-bold text-slate-600">вњ‰пёЏ РџРѕС€С‚Р°:</span>
+                        ${t.email
+                            ? `<a href="mailto:${escapeHtml(t.email)}" class="font-bold text-blue-600 hover:underline break-all">${escapeHtml(t.email)}</a>`
+                            : '<span class="text-slate-400">РќРµ РІРєР°Р·Р°РЅРѕ</span>'}
+                    </div>
+                </div>
+                ${t.notes ? `
+                    <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-200/70">
+                        <div class="text-[11px] font-bold text-amber-800 mb-1">рџ“ќ РќРѕС‚Р°С‚РєРё / РљРѕРЅСЃСѓР»СЊС‚Р°С†С–С—:</div>
+                        <div class="text-slate-700 whitespace-pre-line break-words">${escapeHtml(t.notes)}</div>
+                    </div>
+                ` : ''}
+            `;
+            document.getElementById('teacher-view-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherViewModal() {
+            document.getElementById('teacher-view-modal').classList.add('hidden');
+        }
+
+        function openTeacherByShortName(shortTeacherName) {
+            const clean = String(shortTeacherName || '').trim().toLowerCase();
+            if (!clean) return;
+            const surnamePart = clean.split(/[\s-]+/)[0];
+            const foundIdx = (teachersData || []).findIndex(t => {
+                const full = formatTeacherFullName(t).toLowerCase();
+                return full.includes(surnamePart) || surnamePart.includes((t.lastname || '').toLowerCase());
+            });
+            if (foundIdx !== -1) {
+                openTeacherViewModal(foundIdx);
+            } else {
+                showInfoModal(`Р”РµС‚Р°Р»СЊРЅР° РєР°СЂС‚РєР° РґР»СЏ В«${shortTeacherName}В» С‰Рµ РЅРµ Р·Р°РїРѕРІРЅРµРЅР° РІ СЂРѕР·РґС–Р»С– Р’РёРєР»Р°РґР°С‡С–.`);
+            }
+        }
+
+        function renderTeacherSubjectPickerUI() {
+            const allSubjects = getAllSubjects();
+            const existingBox = document.getElementById('teacher-existing-subjects-box');
+            const selectedList = document.getElementById('teacher-selected-subjects-list');
+
+            existingBox.innerHTML = allSubjects.length
+                ? allSubjects.map(subj => {
+                    const isSelected = modalSelectedTeacherSubjects.includes(subj);
+                    return `
+                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')"
+                            class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-left ${isSelected
+                                ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
+                                : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'}">
+                            ${isSelected ? 'вњ“ ' : '+ '}${escapeHtml(subj)}
+                        </button>
+                    `;
+                }).join('')
+                : `<span class="text-[11px] text-slate-400">РЈ СЂРѕР·РєР»Р°РґС– С‰Рµ РЅРµРјР°С” РїСЂРµРґРјРµС‚С–РІ</span>`;
+
+            selectedList.innerHTML = modalSelectedTeacherSubjects.length
+                ? modalSelectedTeacherSubjects.map(subj => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                        ${escapeHtml(subj)}
+                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">Г—</button>
+                    </span>
+                `).join('')
+                : `<span class="text-[11px] text-slate-400">Р–РѕРґРЅРѕРіРѕ РїСЂРµРґРјРµС‚Р° РЅРµ РѕР±СЂР°РЅРѕ</span>`;
+        }
+
+        function toggleTeacherSubjectChoice(subjectName) {
+            const idx = modalSelectedTeacherSubjects.indexOf(subjectName);
+            if (idx === -1) modalSelectedTeacherSubjects.push(subjectName);
+            else modalSelectedTeacherSubjects.splice(idx, 1);
+            renderTeacherSubjectPickerUI();
+        }
+
+        function removeTeacherSubjectChoice(subjectName) {
+            modalSelectedTeacherSubjects = modalSelectedTeacherSubjects.filter(s => s !== subjectName);
+            renderTeacherSubjectPickerUI();
+        }
+
+        function addCustomSubjectToTeacher() {
+            const input = document.getElementById('teacher-custom-subject-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!modalSelectedTeacherSubjects.includes(val)) {
+                modalSelectedTeacherSubjects.push(val);
+            }
+            input.value = '';
+            renderTeacherSubjectPickerUI();
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-modal-title').innerText = "рџ‘ЁвЂЌрџЏ« Р”РѕРґР°С‚Рё РІРёРєР»Р°РґР°С‡Р°";
+            document.getElementById('teacher-edit-index').value = "";
+            document.getElementById('teacher-lastname').value = "";
+            document.getElementById('teacher-firstname').value = "";
+            document.getElementById('teacher-middlename').value = "";
+            document.getElementById('teacher-phone').value = "";
+            document.getElementById('teacher-email').value = "";
+            document.getElementById('teacher-position').value = "";
+            document.getElementById('teacher-department').value = "";
+            document.getElementById('teacher-notes').value = "";
+            document.getElementById('teacher-custom-subject-input').value = "";
+            modalSelectedTeacherSubjects = [];
+            renderTeacherSubjectPickerUI();
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function editTeacher(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            document.getElementById('teacher-modal-title').innerText = "вњЏпёЏ Р РµРґР°РіСѓРІР°С‚Рё РІРёРєР»Р°РґР°С‡Р°";
+            document.getElementById('teacher-edit-index').value = index;
+            document.getElementById('teacher-lastname').value = t.lastname || "";
+            document.getElementById('teacher-firstname').value = t.firstname || "";
+            document.getElementById('teacher-middlename').value = t.middlename || "";
+            document.getElementById('teacher-phone').value = t.phone || "";
+            document.getElementById('teacher-email').value = t.email || "";
+            document.getElementById('teacher-position').value = t.position || "";
+            document.getElementById('teacher-department').value = t.department || "";
+            document.getElementById('teacher-notes').value = t.notes || "";
+            document.getElementById('teacher-custom-subject-input').value = "";
+            modalSelectedTeacherSubjects = Array.isArray(t.subjects) ? [...t.subjects] : [];
+            renderTeacherSubjectPickerUI();
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        function deleteTeacher(index) {
+            const t = teachersData[index];
+            if (!t) return;
+            openConfirmModal(`Р’РёРґР°Р»РёС‚Рё РІРёРєР»Р°РґР°С‡Р° В«${formatTeacherFullName(t)}В» Р·С– СЃРїРёСЃРєСѓ?`, function() {
+                teachersData.splice(index, 1);
+                saveCloudData();
+                updateSubjectSelects();
+                renderTeachers();
+            });
+        }
+
+        document.getElementById('teacher-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!hasAdminRights()) return;
+
+            const pendingCustom = document.getElementById('teacher-custom-subject-input').value.trim();
+            if (pendingCustom && !modalSelectedTeacherSubjects.includes(pendingCustom)) {
+                modalSelectedTeacherSubjects.push(pendingCustom);
+            }
+
+            const editIndex = document.getElementById('teacher-edit-index').value;
+            const teacherObj = {
+                lastname: document.getElementById('teacher-lastname').value.trim(),
+                firstname: document.getElementById('teacher-firstname').value.trim(),
+                middlename: document.getElementById('teacher-middlename').value.trim(),
+                phone: document.getElementById('teacher-phone').value.trim(),
+                email: document.getElementById('teacher-email').value.trim(),
+                position: document.getElementById('teacher-position').value.trim(),
+                department: document.getElementById('teacher-department').value.trim(),
+                subjects: [...modalSelectedTeacherSubjects],
+                notes: document.getElementById('teacher-notes').value.trim()
+            };
+
+            if (!teacherObj.lastname || !teacherObj.firstname) return;
+
+            if (editIndex !== "") teachersData[Number(editIndex)] = teacherObj;
+            else teachersData.push(teacherObj);
+
+            saveCloudData();
+            closeTeacherModal();
+            updateSubjectSelects();
+            renderTeachers();
+        };
+
+        function getActiveLessonHomework(subjectName) {
+            const today = getTodayIsoDate();
+            return (tasks || []).filter(t => t.subject === subjectName && t.showUntilLessonDate && t.showUntilLessonDate >= today);
+        }
+
+        function openLessonHwModal(subjectName) {
+            if (!currentUser) {
+                showInfoModal("Р©РѕР± РґРѕРґР°С‚Рё РґРѕРјР°С€РЅС” Р·Р°РІРґР°РЅРЅСЏ, СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚!");
+                openAuthModal();
+                return;
+            }
+            document.getElementById('lesson-hw-subject').value = subjectName;
+            document.getElementById('lesson-hw-subject-label').innerText = `РџСЂРµРґРјРµС‚: ${subjectName}`;
+            document.getElementById('lesson-hw-text').value = '';
+            document.getElementById('lesson-hw-until').value = getTodayIsoDate();
+            document.getElementById('lesson-hw-modal').classList.remove('hidden');
+        }
+        function closeLessonHwModal() { document.getElementById('lesson-hw-modal').classList.add('hidden'); }
+
+        document.getElementById('lesson-hw-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!currentUser) { openAuthModal(); return; }
+            const subject = document.getElementById('lesson-hw-subject').value.trim();
+            const text = document.getElementById('lesson-hw-text').value.trim();
+            const untilDate = document.getElementById('lesson-hw-until').value;
+            if (!subject || !text || !untilDate) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                subject,
+                text,
+                date: untilDate,
+                showUntilLessonDate: untilDate,
+                completed: false,
+                author: `${currentUser.firstname} ${currentUser.lastname}`
+            });
+            saveCloudData();
+            closeLessonHwModal();
+            updateSubjectSelects();
+            renderSchedule();
+            renderTasks();
+        };
+
+        function toggleLessonHidden(day, index) {
+            if (!hasAdminRights()) return;
+            const lesson = (scheduleData[day] || [])[index];
+            if (!lesson) return;
+            lesson.hidden = !lesson.hidden;
+            saveCloudData();
+            renderSchedule();
+            renderAttendanceSection();
+            renderInlineJournal();
+        }
+
+        async function loadCloudData() {
+            const statusBadge = document.getElementById('sync-status');
+            const currentWeek = getCurrentWeekId();
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
+                const data = await res.json();
+                if (data) {
+                    if (data.schedule) scheduleData = data.schedule;
+                    if (data.services) servicesData = data.services;
+                    if (data.tasks) tasks = data.tasks;
+                    if (Array.isArray(data.teachers)) teachersData = data.teachers;
+                    if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
+                    else if (typeof data.winterMode === 'boolean') currentSeason = data.winterMode ? 'winter' : 'normal';
+
+                    if (data.attendanceWeekId === currentWeek) {
+                        attendanceData = data.attendance || {};
+                        storedWeekId = currentWeek;
+                    } else {
+                        attendanceData = {};
+                        storedWeekId = currentWeek;
+                        await saveCloudData();
+                    }
+                } else {
+                    storedWeekId = currentWeek;
+                    await saveCloudData();
+                }
+                statusBadge.innerText = "рџџў РЎРёРЅС…СЂРѕРЅС–Р·РѕРІР°РЅРѕ";
+                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
+            } catch (_) {
+                statusBadge.innerText = "рџ”ґ РџРѕРјРёР»РєР° РјРµСЂРµР¶С–";
+                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
+            }
+            renderAll();
+            await initTelegramAutoAuth();
+            syncCurrentUserRights();
+        }
+
+        async function saveCloudData() {
+            const statusBadge = document.getElementById('sync-status');
+            statusBadge.innerText = "вЏі Р—Р±РµСЂРµР¶РµРЅРЅСЏ...";
+            try {
+                await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        schedule: scheduleData,
+                        services: servicesData,
+                        tasks: tasks,
+                        teachers: teachersData,
+                        siteSeason: currentSeason,
+                        attendance: attendanceData,
+                        attendanceWeekId: storedWeekId
+                    })
+                });
+                statusBadge.innerText = "рџџў РћРЅРѕРІР»РµРЅРѕ РґР»СЏ РІСЃС–С…";
+                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
+            } catch (_) {
+                statusBadge.innerText = "рџ”ґ РџРѕРјРёР»РєР° Р·Р±РµСЂРµР¶РµРЅРЅСЏ";
+                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
+            }
+        }
+
+        function renderAll() {
+            updateUserUI();
+            updateSubjectSelects();
+            renderTabs();
+            renderSchedule();
+            renderAttendanceSection();
+            renderInlineJournal();
+            renderServices();
+            renderTasks();
+            renderTeachers();
+        }
+
+        const daysNames = { 1: "РџРѕРЅРµРґС–Р»РѕРє", 2: "Р’С–РІС‚РѕСЂРѕРє", 3: "РЎРµСЂРµРґР°", 4: "Р§РµС‚РІРµСЂ", 5: "Рџ'СЏС‚РЅРёС†СЏ" };
+        let currentDay = new Date().getDay();
+        if (currentDay === 0 || currentDay === 6) currentDay = 1;
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('live-datetime').innerText =
+                now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) +
+                ' вЂ” ' + now.toLocaleTimeString('uk-UA');
+        }
+        setInterval(updateDateTime, 1000);
+        setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
+        updateDateTime();
+
+        function updateWeekBadge() {
+            const d = new Date();
+            const startOfYear = new Date(d.getFullYear(), 0, 1);
+            const weekNumber = Math.ceil((((d - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+            const isNum = weekNumber % 2 === 0;
+            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
+            document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Р§РёСЃРµР»СЊРЅРёРє` : `${cfg.weekDenPrefix}Р—РЅР°РјРµРЅРЅРёРє`;
+        }
+        updateWeekBadge();
+
+        function renderTabs() {
+            const container = document.getElementById('days-tabs');
+            container.innerHTML = '';
+            for (let day = 1; day <= 5; day++) {
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${currentDay === day ? 'btn-primary-season' : 'text-slate-600 hover:bg-slate-200/60'}`;
+                btn.innerText = daysNames[day];
+                btn.onclick = () => { currentDay = day; renderTabs(); renderSchedule(); renderAttendanceSection(); };
+                container.appendChild(btn);
+            }
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            container.innerHTML = '';
+            const dayLessons = scheduleData[currentDay] || [];
+            const canEdit = hasAdminRights();
+
+            const visibleEntries = dayLessons
+                .map((lesson, index) => ({ lesson, index }))
+                .filter(({ lesson }) => canEdit || !lesson.hidden);
+
+            if (!visibleEntries.length) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">РЎСЊРѕРіРѕРґРЅС– РїР°СЂ РЅРµРјР°С” рџЋ‰</div>`;
+                return;
+            }
+
+            visibleEntries.forEach(({ lesson, index }) => {
+                const isHidden = Boolean(lesson.hidden);
+                const activeHw = getActiveLessonHomework(lesson.name);
+
+                const adminButtons = canEdit ? `
+                    <button onclick="checkAdminAndDo(() => toggleLessonHidden(${currentDay}, ${index}))" class="px-2.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${isHidden ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
+                        ${isHidden ? 'рџ‘ЃпёЏ РџРѕРєР°Р·Р°С‚Рё' : 'рџ™€ РЎС…РѕРІР°С‚Рё'}
+                    </button>
+                    <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">вњЏпёЏ</button>
+                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">Г—</button>
+                ` : '';
+
+                const hwBoxHTML = activeHw.length ? `
+                    <div class="w-full mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                        <div class="text-[11px] font-bold text-amber-700">рџ“Њ РђРєС‚СѓР°Р»СЊРЅРµ Р”Р— (РґРѕ ${escapeHtml(activeHw[0].showUntilLessonDate)}):</div>
+                        ${activeHw.map(hw => `<div class="text-xs text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3 py-2 whitespace-pre-line break-words">${escapeHtml(hw.text)}</div>`).join('')}
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = `flex flex-col p-4 rounded-2xl border transition-all ${isHidden ? 'border-amber-300 bg-amber-50/40 opacity-80' : 'border-slate-100 bg-white/60 hover:bg-blue-50/20 hover:border-blue-200/60'}`;
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 w-full">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="bg-blue-50 text-blue-700 font-extrabold px-3 py-2 rounded-xl text-xs shrink-0 border border-blue-100/60">${escapeHtml(lesson.time)}</div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="text-sm font-bold text-slate-900">${escapeHtml(lesson.name)}</h4>
+                                    ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">РџСЂРёС…РѕРІР°РЅРѕ</span>` : ''}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Р’РёРєР»Р°РґР°С‡: <button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button> вЂў РђСѓРґРёС‚РѕСЂС–СЏ: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
+                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
+                            <button onclick="openLessonHwModal('${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-bold rounded-xl cursor-pointer">рџ“ќ Р”Р—</button>
+                            <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">рџ“‹</button>
+                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">РџС–РґРєР»СЋС‡РёС‚РёСЃСЊ</a>
+                            ${adminButtons}
+                        </div>
+                    </div>
+                    ${hwBoxHTML}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderAttendanceSection() {
+            const container = document.getElementById('attendance-section');
+            container.innerHTML = '';
+            const dayLessons = scheduleData[currentDay] || [];
+            const canEdit = hasAdminRights();
+
+            const visibleEntries = dayLessons
+                .map((lesson, index) => ({ lesson, index }))
+                .filter(({ lesson }) => canEdit || !lesson.hidden);
+
+            if (!visibleEntries.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">РЈ С†РµР№ РґРµРЅСЊ РЅРµРјР°С” РїР°СЂ РґР»СЏ РІС–РґРјС–С‚РєРё</p>`;
+                return;
+            }
+
+            visibleEntries.forEach(({ lesson, index }) => {
+                const lessonKey = `${currentDay}_${index}_${lesson.name}`;
+                const count = attendanceData[lessonKey] ? attendanceData[lessonKey].length : 0;
+                const status = getLessonTimeStatus(currentDay, lesson.time);
+
+                let actionButtonHTML = '';
+                if (status === 'active') {
+                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">вњ… РЇ С” РЅР° РїР°СЂС–</button>`;
+                } else if (status === 'upcoming') {
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">вЏі Р©Рµ РЅРµ РїРѕС‡Р°Р»Р°СЃСЊ</button>`;
+                } else {
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200/70 rounded-xl text-xs font-bold cursor-not-allowed">рџ”’ Р”РѕСЃС‚СѓРї Р·Р°РєСЂРёС‚Рѕ</button>`;
+                }
+
+                const item = document.createElement('div');
+                item.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-3.5 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white transition-all gap-3";
+                item.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">${escapeHtml(lesson.time)}</span>
+                            <h4 class="text-sm font-bold text-slate-800">${escapeHtml(lesson.name)}</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">Р’С–РґРјС–С‚РёР»РѕСЃСЊ СЃС‚СѓРґРµРЅС‚С–РІ: <strong class="text-slate-700">${count}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        ${actionButtonHTML}
+                        <button onclick="openAttendanceList('${escapeHtml(lessonKey).replace(/'/g, "\\'")}', '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">рџ“‹ РЎРїРёСЃРѕРє (${count})</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function renderServices() {
+            const container = document.getElementById('services-container');
+            container.innerHTML = '';
+            const canEdit = hasAdminRights();
+
+            servicesData.forEach((service, index) => {
+                const adminButtons = canEdit ? `
+                    <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                        <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">вњЏпёЏ</button>
+                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm">Г—</button>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = "p-3.5 rounded-2xl border border-slate-200/80 bg-white/70 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all flex items-center justify-between group";
+                card.innerHTML = `
+                    <a href="${escapeHtml(service.link)}" target="_blank" class="flex items-center space-x-3 overflow-hidden flex-grow">
+                        <span class="text-2xl p-2 bg-indigo-50 rounded-xl shrink-0">${escapeHtml(service.icon)}</span>
+                        <div class="truncate">
+                            <h4 class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">${escapeHtml(service.name)}</h4>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(service.desc)}</p>
+                        </div>
+                    </a>
+                    ${adminButtons}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openAddModal() {
+            document.getElementById('modal-title').innerText = "Р”РѕРґР°С‚Рё РїР°СЂСѓ";
+            document.getElementById('edit-index').value = "";
+            document.getElementById('lesson-day').value = currentDay;
+            document.getElementById('lesson-time').value = "";
+            document.getElementById('lesson-type').value = "";
+            document.getElementById('lesson-name').value = "";
+            document.getElementById('lesson-teacher').value = "";
+            document.getElementById('lesson-room').value = "";
+            document.getElementById('lesson-link').value = "";
+            document.getElementById('lesson-modal').classList.remove('hidden');
+        }
+
+        function editLesson(day, index) {
+            const lesson = scheduleData[day][index];
+            document.getElementById('modal-title').innerText = "Р РµРґР°РіСѓРІР°С‚Рё РїР°СЂСѓ";
+            document.getElementById('edit-index').value = index;
+            document.getElementById('lesson-day').value = day;
+            document.getElementById('lesson-time').value = lesson.time;
+            document.getElementById('lesson-type').value = lesson.type;
+            document.getElementById('lesson-name').value = lesson.name;
+            document.getElementById('lesson-teacher').value = lesson.teacher;
+            document.getElementById('lesson-room').value = lesson.room;
+            document.getElementById('lesson-link').value = lesson.link;
+            document.getElementById('lesson-modal').classList.remove('hidden');
+        }
+        function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
+
+        function deleteLesson(day, index) {
+            openConfirmModal("Р’РёРґР°Р»РёС‚Рё С†СЋ РїР°СЂСѓ РґР»СЏ РІСЃС–С…?", function() {
+                scheduleData[day].splice(index, 1);
+                saveCloudData();
+                updateSubjectSelects();
+                renderSchedule();
+                renderAttendanceSection();
+                renderInlineJournal();
+            });
+        }
+
+        document.getElementById('lesson-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!hasAdminRights()) return;
+            const day = document.getElementById('lesson-day').value;
+            const editIndex = document.getElementById('edit-index').value;
+            const existingHidden = (editIndex !== "" && scheduleData[day] && scheduleData[day][editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
+
+            const newLesson = {
+                time: document.getElementById('lesson-time').value,
+                type: document.getElementById('lesson-type').value,
+                name: document.getElementById('lesson-name').value,
+                teacher: document.getElementById('lesson-teacher').value,
+                room: document.getElementById('lesson-room').value,
+                link: document.getElementById('lesson-link').value,
+                hidden: existingHidden
+            };
+            if (!scheduleData[day]) scheduleData[day] = [];
+            if (editIndex !== "") scheduleData[day][editIndex] = newLesson;
+            else scheduleData[day].push(newLesson);
+            saveCloudData();
+            closeAddModal();
+            currentDay = parseInt(day, 10);
+            updateSubjectSelects();
+            renderTabs();
+            renderSchedule();
+            renderAttendanceSection();
+            renderInlineJournal();
+        };
+
+        function openServiceModal() {
+            document.getElementById('service-modal-title').innerText = "Р”РѕРґР°С‚Рё СЃРµСЂРІС–СЃ";
+            document.getElementById('service-edit-index').value = "";
+            document.getElementById('service-name').value = "";
+            document.getElementById('service-desc').value = "";
+            document.getElementById('service-icon').value = "рџЋ“";
+            document.getElementById('service-link').value = "";
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+
+        function editService(index) {
+            const s = servicesData[index];
+            document.getElementById('service-modal-title').innerText = "Р РµРґР°РіСѓРІР°С‚Рё СЃРµСЂРІС–СЃ";
+            document.getElementById('service-edit-index').value = index;
+            document.getElementById('service-name').value = s.name;
+            document.getElementById('service-desc').value = s.desc;
+            document.getElementById('service-icon').value = s.icon;
+            document.getElementById('service-link').value = s.link;
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+        function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
+
+        function deleteService(index) {
+            openConfirmModal("Р’РёРґР°Р»РёС‚Рё С†РµР№ СЃРµСЂРІС–СЃ РґР»СЏ РІСЃС–С…?", function() {
+                servicesData.splice(index, 1);
+                saveCloudData();
+                renderServices();
+            });
+        }
+
+        document.getElementById('service-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!hasAdminRights()) return;
+            const editIndex = document.getElementById('service-edit-index').value;
+            const newService = {
+                name: document.getElementById('service-name').value,
+                desc: document.getElementById('service-desc').value,
+                icon: document.getElementById('service-icon').value,
+                link: document.getElementById('service-link').value
+            };
+            if (editIndex !== "") servicesData[editIndex] = newService;
+            else servicesData.push(newService);
+            saveCloudData();
+            closeServiceModal();
+            renderServices();
+        };
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-list');
+            const selectedFilter = document.getElementById('task-subject-filter').value || 'ALL';
+            container.innerHTML = '';
+
+            const filteredTasks = selectedFilter === 'ALL'
+                ? tasks
+                : tasks.filter(t => (t.subject || 'Р‘РµР· РїСЂРµРґРјРµС‚Р°') === selectedFilter);
+
+            if (!filteredTasks.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">РќРµРјР°С” Р°РєС‚РёРІРЅРёС… Р·Р°РІРґР°РЅСЊ</p>`;
+                return;
+            }
+            filteredTasks.forEach(task => {
+                const subjectBadge = task.subject
+                    ? `<span class="inline-block text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2 py-0.5 rounded-md mb-1 break-words">${escapeHtml(task.subject)}</span>`
+                    : '';
+                const authorBadge = task.author ? `<span class="text-[10px] text-slate-400 block mt-1">Р”РѕРґР°РІ: ${escapeHtml(task.author)}</span>` : '';
+                const controls = currentUser
+                    ? `<input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="rounded border-slate-300 text-blue-600 cursor-pointer w-4 h-4 shrink-0 mt-0.5">`
+                    : `<span class="text-xs shrink-0 mt-0.5">${task.completed ? 'вњ…' : 'рџ“Њ'}</span>`;
+                const deleteBtn = currentUser
+                    ? `<button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0">Г—</button>`
+                    : '';
+
+                const item = document.createElement('div');
+                item.className = `flex items-start justify-between gap-2 p-3 rounded-2xl border text-xs transition-all ${task.completed ? 'bg-slate-50 border-slate-200/60 text-slate-400' : 'bg-white border-slate-200/80 text-slate-700'}`;
+                item.innerHTML = `
+                    <div class="flex items-start gap-2.5 min-w-0 flex-grow">
+                        ${controls}
+                        <div class="min-w-0 flex-grow">
+                            ${subjectBadge}
+                            <span class="font-semibold block whitespace-pre-line break-words leading-relaxed ${task.completed ? 'line-through' : ''}">${escapeHtml(task.text)}</span>
+                            ${authorBadge}
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <span class="text-[10px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(task.date)}</span>
+                        ${deleteBtn}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function toggleTask(id) {
+            if (!currentUser) { openAuthModal(); return; }
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            saveCloudData();
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            if (!currentUser) { openAuthModal(); return; }
+            tasks = tasks.filter(t => t.id !== id);
+            saveCloudData();
+            updateSubjectSelects();
+            renderSchedule();
+            renderTasks();
+        }
+
+        document.getElementById('task-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showInfoModal("Р©РѕР± РґРѕРґР°С‚Рё РґРѕРјР°С€РЅС” Р·Р°РІРґР°РЅРЅСЏ, СѓРІС–Р№РґС–С‚СЊ Сѓ СЃРІС–Р№ Р°РєР°СѓРЅС‚!");
+                openAuthModal();
+                return;
+            }
+            const subjectInput = document.getElementById('task-subject');
+            const textInput = document.getElementById('task-text');
+            const dateInput = document.getElementById('task-date');
+            if (!textInput.value.trim() || !dateInput.value) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                subject: subjectInput.value || 'Р—Р°РіР°Р»СЊРЅРµ',
+                text: textInput.value.trim(),
+                date: dateInput.value,
+                completed: false,
+                author: `${currentUser.firstname} ${currentUser.lastname}`
+            });
+            textInput.value = '';
+            dateInput.value = '';
+            saveCloudData();
+            updateSubjectSelects();
+            renderTasks();
+        };
+
+        updateUserUI();
+        updateSubjectSelects();
+        loadCloudData();
+    </script>
+</body>
+</html>
