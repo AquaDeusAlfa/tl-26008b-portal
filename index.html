@@ -8,9 +8,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        @layer utilities {
-            .hidden { display: none !important; }
-        }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%);
@@ -170,199 +167,6 @@
             box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
         }
         body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
-
-        /* === ФУФЛИК (ДЕТАЛЬНИЙ МАСКОТ) === */
-        #fuflyk-widget {
-            position: fixed;
-            right: 14px;
-            bottom: 14px;
-            z-index: 45;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-            transform: translateX(150%);
-            opacity: 0;
-            pointer-events: none;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-        }
-
-        #fuflyk-widget.fuflyk-visible {
-            transform: translateX(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        #fuflyk-speech {
-            background: #ffffff;
-            color: #0f172a;
-            border: 2px solid #38bdf8;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
-            border-radius: 18px 18px 4px 18px;
-            padding: 8px 13px;
-            font-size: 12px;
-            font-weight: 800;
-            max-width: 225px;
-            line-height: 1.35;
-            transition: transform 0.2s ease, border-color 0.25s ease;
-        }
-
-        .fuflyk-body-wrap {
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            gap: 2px;
-        }
-
-        #fuflyk-character {
-            width: 112px;
-            height: 118px;
-            background: transparent;
-            border: none;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            position: relative;
-            filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.22));
-            animation: fuflykFloat 2.8s ease-in-out infinite;
-            transition: transform 0.2s ease;
-        }
-
-        #fuflyk-character:hover {
-            transform: scale(1.06) translateY(-2px);
-        }
-
-        #fuflyk-character.fuflyk-pop {
-            animation: fuflykPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        #fuflyk-svg {
-            width: 112px;
-            height: 118px;
-            overflow: visible;
-        }
-
-        .fuflyk-arm-left {
-            transform-origin: 36px 76px;
-            animation: fuflykWaveLeft 1.35s ease-in-out infinite;
-        }
-
-        .fuflyk-arm-right {
-            transform-origin: 84px 76px;
-            animation: fuflykWaveRight 2.2s ease-in-out infinite;
-        }
-
-        .fuflyk-ear-left {
-            transform-origin: 38px 34px;
-            animation: fuflykEarTwitch 3.4s ease-in-out infinite;
-        }
-
-        .fuflyk-ear-right {
-            transform-origin: 82px 34px;
-            animation: fuflykEarTwitch 3.4s ease-in-out infinite 0.5s;
-        }
-
-        .fuflyk-eyes-group {
-            transform-origin: 60px 55px;
-            animation: fuflykBlink 4.5s infinite;
-        }
-
-        .fuflyk-tuft {
-            transform-origin: 60px 26px;
-            animation: fuflykTuftSway 2.4s ease-in-out infinite;
-        }
-
-        #fuflyk-character.mood-happy .fuflyk-arm-left {
-            animation: fuflykWaveFast 0.45s ease-in-out infinite;
-        }
-        #fuflyk-character.mood-happy .fuflyk-arm-right {
-            animation: fuflykWaveFastRight 0.45s ease-in-out infinite;
-        }
-
-        #fuflyk-character.mood-love .fuflyk-arm-left,
-        #fuflyk-character.mood-love .fuflyk-arm-right {
-            animation: fuflykHugBounce 0.9s ease-in-out infinite;
-        }
-
-        @keyframes fuflykFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        @keyframes fuflykPop {
-            0% { transform: scale(1) rotate(0deg); }
-            35% { transform: scale(1.13) rotate(-5deg) translateY(-6px); }
-            70% { transform: scale(0.97) rotate(4deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        @keyframes fuflykWaveLeft {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-28deg); }
-            50% { transform: rotate(6deg); }
-            75% { transform: rotate(-24deg); }
-        }
-
-        @keyframes fuflykWaveRight {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(14deg); }
-        }
-
-        @keyframes fuflykWaveFast {
-            0%, 100% { transform: rotate(-10deg); }
-            50% { transform: rotate(-42deg); }
-        }
-
-        @keyframes fuflykWaveFastRight {
-            0%, 100% { transform: rotate(10deg); }
-            50% { transform: rotate(42deg); }
-        }
-
-        @keyframes fuflykHugBounce {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(-15deg) scale(1.06); }
-        }
-
-        @keyframes fuflykEarTwitch {
-            0%, 86%, 100% { transform: rotate(0deg); }
-            91% { transform: rotate(-8deg); }
-            96% { transform: rotate(5deg); }
-        }
-
-        @keyframes fuflykTuftSway {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(6deg); }
-        }
-
-        @keyframes fuflykBlink {
-            0%, 92%, 96%, 100% { transform: scaleY(1); }
-            94% { transform: scaleY(0.08); }
-        }
-
-        #fuflyk-close {
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
-            background: #ffffff;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-            font-size: 12px;
-            font-weight: 800;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.14);
-            margin-top: 6px;
-        }
-
-        #fuflyk-close:hover {
-            background: #fee2e2;
-            color: #dc2626;
-        }
     </style>
 </head>
 <body class="season-winter particles-active text-slate-800 min-h-screen flex flex-col antialiased">
@@ -499,7 +303,7 @@
                             <span id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600">🎄</span>
                             <span id="attendance-block-title">Відмічання на парі та журнал</span>
                         </h3>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Відмітка доступна під час пари (80 хв) • Авто-відмітка по «Підключитись» для авторизованих</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Відмітка відкривається за 20 хв до пари та діє до кінця пари (80 хв) • Зведена таблиця зберігається в базі</p>
                     </div>
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
                         <button id="tab-marks" onclick="switchAttendanceTab('marks')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">✅ Відмітки</button>
@@ -536,8 +340,39 @@
             </div>
         </div>
 
-        <!-- ПРАВА КОЛОНКА: ВИКЛАДАЧІ (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) -->
+        <!-- ПРАВА КОЛОНКА: ДОМАШНІ ЗАВДАННЯ + ВИКЛАДАЧІ (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) -->
         <div class="space-y-6">
+            <!-- ДОМАШНІ ЗАВДАННЯ -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span id="tasks-icon-badge" class="p-2 bg-amber-50 rounded-xl text-amber-600">🧦</span> Домашні завдання
+                    </h3>
+                    <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">Авто-вхід у TG</span>
+                </div>
+
+                <div class="mb-4">
+                    <label for="task-subject-filter" class="block text-[11px] font-bold text-slate-500 mb-1">Переглянути предмет:</label>
+                    <select id="task-subject-filter" onchange="renderTasks()" class="w-full text-xs font-bold px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <option value="ALL">Усі предмети</option>
+                    </select>
+                </div>
+
+                <form id="task-form" class="space-y-3 mb-5">
+                    <div>
+                        <label for="task-subject" class="block text-[11px] font-bold text-slate-500 mb-1">Предмет</label>
+                        <select id="task-subject" class="w-full text-xs font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></select>
+                    </div>
+                    <textarea id="task-text" rows="2" placeholder="Наприклад: Звіт з логістики..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                    <div class="flex gap-2.5">
+                        <input type="date" id="task-date" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer active:scale-95 shrink-0">Додати</button>
+                    </div>
+                </form>
+                <div id="tasks-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- ВИКЛАДАЧІ (ПОКАЗУЄТЬСЯ ЛИШЕ АВТОРИЗОВАНИМ) -->
             <div id="teachers-section-card" class="hidden bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center gap-2 mb-3">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
@@ -552,163 +387,10 @@
                     <input type="text" id="teacher-search-input" oninput="renderTeachers()" placeholder="🔍 Пошук за ПІБ або предметом..." class="w-full text-xs font-medium px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                 </div>
 
-                <div id="teachers-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+                <div id="teachers-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </main>
-
-    <!-- ФУФЛИК ЗБОКУ -->
-    <div id="fuflyk-widget" aria-live="polite">
-        <div id="fuflyk-speech">Привіт, я фуфлик! 👋</div>
-        <div class="fuflyk-body-wrap">
-            <button id="fuflyk-close" type="button" onclick="hideFuflyk()" title="Сховати">×</button>
-            <button id="fuflyk-character" class="mood-wave" type="button" onclick="pokeFuflyk()" aria-label="Фуфлик">
-                <svg id="fuflyk-svg" viewBox="0 0 120 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="fuflykFurGrad" cx="42%" cy="32%" r="65%">
-                            <stop offset="0%" stop-color="#7dd3fc"/>
-                            <stop offset="55%" stop-color="#38bdf8"/>
-                            <stop offset="100%" stop-color="#0284c7"/>
-                        </radialGradient>
-                        <radialGradient id="fuflykBellyGrad" cx="50%" cy="40%" r="60%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="100%" stop-color="#e0f2fe"/>
-                        </radialGradient>
-                        <linearGradient id="fuflykScarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f43f5e"/>
-                            <stop offset="50%" stop-color="#fb7185"/>
-                            <stop offset="100%" stop-color="#e11d48"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- М'яка тінь знизу -->
-                    <ellipse cx="60" cy="119" rx="26" ry="4.5" fill="rgba(15, 23, 42, 0.16)"/>
-
-                    <!-- Лапки-ніжки -->
-                    <g id="fuflyk-feet">
-                        <ellipse cx="46" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                        <circle cx="41" cy="112" r="1.4" fill="#bae6fd"/>
-                        <circle cx="46" cy="111.5" r="1.4" fill="#bae6fd"/>
-                        <circle cx="51" cy="112" r="1.4" fill="#bae6fd"/>
-
-                        <ellipse cx="74" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                        <circle cx="69" cy="112" r="1.4" fill="#bae6fd"/>
-                        <circle cx="74" cy="111.5" r="1.4" fill="#bae6fd"/>
-                        <circle cx="79" cy="112" r="1.4" fill="#bae6fd"/>
-                    </g>
-
-                    <!-- Ліва ручка (махає!) -->
-                    <g class="fuflyk-arm-left">
-                        <path d="M37 76 C22 68, 14 55, 19 46 C23 39, 32 43, 35 53 L41 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <!-- Долонька та пальчики -->
-                        <circle cx="22" cy="49" r="6.5" fill="#7dd3fc"/>
-                        <circle cx="17" cy="45" r="2.2" fill="#bae6fd"/>
-                        <circle cx="21" cy="42.5" r="2.2" fill="#bae6fd"/>
-                        <circle cx="25.5" cy="43.5" r="2.2" fill="#bae6fd"/>
-                        <!-- Подушечка лапки -->
-                        <ellipse cx="22.5" cy="50" rx="3" ry="2.3" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Права ручка -->
-                    <g class="fuflyk-arm-right">
-                        <path d="M83 76 C97 71, 104 61, 100 53 C96 47, 88 50, 85 59 L79 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <circle cx="97" cy="56" r="6" fill="#7dd3fc"/>
-                        <ellipse cx="96.5" cy="56.5" rx="2.7" ry="2" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Вушка -->
-                    <g class="fuflyk-ear-left">
-                        <path d="M37 36 C26 18, 33 8, 46 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M38 33 C31 21, 35 15, 43 25 Z" fill="#fda4af"/>
-                    </g>
-                    <g class="fuflyk-ear-right">
-                        <path d="M83 36 C94 18, 87 8, 74 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M82 33 C89 21, 85 15, 77 25 Z" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Чубчик на маківці -->
-                    <g class="fuflyk-tuft">
-                        <path d="M54 25 C53 15, 60 11, 61 21 C64 13, 70 15, 66 25 Z" fill="#fde047" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>
-                    </g>
-
-                    <!-- Пухнастий тулуб / голова -->
-                    <path d="M60 23 C82 23, 93 38, 93 64 C93 92, 81 110, 60 110 C39 110, 27 92, 27 64 C27 38, 38 23, 60 23 Z"
-                          fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.8"/>
-
-                    <!-- Пухнасті щічки по боках -->
-                    <path d="M27 56 L21 59 L27 63 L22 67 L28 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
-                    <path d="M93 56 L99 59 L93 63 L98 67 L92 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
-
-                    <!-- Світлий животик -->
-                    <ellipse cx="60" cy="89" rx="20" ry="16" fill="url(#fuflykBellyGrad)"/>
-
-                    <!-- Затишний шарфик -->
-                    <path d="M35 72 Q60 80 85 72 Q87 77 83 80 Q60 88 37 80 Q33 77 35 72 Z" fill="url(#fuflykScarfGrad)"/>
-                    <path d="M68 78 L75 93 L66 95 L62 80 Z" fill="#f43f5e"/>
-                    <line x1="69" y1="84" x2="73" y2="83" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
-                    <line x1="70" y1="89" x2="74" y2="88" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <!-- Бровки (змінюються від емоції) -->
-                    <g id="fuflyk-brows">
-                        <path id="fuflyk-brow-l" d="M40 43 Q46 39 52 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                        <path id="fuflyk-brow-r" d="M68 43 Q74 39 80 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <!-- Очі: Звичайні / Щасливі / Підморгування / Здивовані -->
-                    <g id="fuflyk-eyes-normal" class="fuflyk-eyes-group">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="46.8" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="48.5" cy="50.8" r="2" fill="#ffffff"/>
-                        <circle cx="44.8" cy="54.8" r="1" fill="#ffffff"/>
-
-                        <circle cx="74" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="73.2" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="75" cy="50.8" r="2" fill="#ffffff"/>
-                        <circle cx="71.2" cy="54.8" r="1" fill="#ffffff"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-happy" class="hidden">
-                        <path d="M39 54 Q46 46 53 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                        <path d="M67 54 Q74 46 81 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-wink" class="hidden">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="47" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="48.6" cy="50.8" r="2" fill="#ffffff"/>
-                        <path d="M67 53 Q74 48 81 53" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-love" class="hidden">
-                        <path d="M46 58 C46 58 38 53 38 48.5 C38 46 40.5 44.5 43 46.5 C44.5 47.7 46 49.5 46 49.5 C46 49.5 47.5 47.7 49 46.5 C51.5 44.5 54 46 54 48.5 C54 53 46 58 46 58 Z" fill="#f43f5e"/>
-                        <path d="M74 58 C74 58 66 53 66 48.5 C66 46 68.5 44.5 71 46.5 C72.5 47.7 74 49.5 74 49.5 C74 49.5 75.5 47.7 77 46.5 C79.5 44.5 82 46 82 48.5 C82 53 74 58 74 58 Z" fill="#f43f5e"/>
-                    </g>
-
-                    <!-- Рум'янець на щічках -->
-                    <ellipse cx="36" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
-                    <ellipse cx="84" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
-
-                    <!-- Носик -->
-                    <ellipse cx="60" cy="58" rx="3.2" ry="2.2" fill="#0f172a"/>
-                    <circle cx="59" cy="57.3" r="0.9" fill="#ffffff"/>
-
-                    <!-- Ротик (різні емоції) -->
-                    <g id="fuflyk-mouth-smile">
-                        <path d="M51 63 Q60 71 69 63" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                    </g>
-                    <g id="fuflyk-mouth-laugh" class="hidden">
-                        <path d="M50 62 Q60 75 70 62 Z" fill="#9f1239" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path d="M54 67 Q60 72 66 67 Q60 64 54 67 Z" fill="#fb7185"/>
-                    </g>
-                    <g id="fuflyk-mouth-wow" class="hidden">
-                        <ellipse cx="60" cy="66" rx="4.5" ry="5.5" fill="#9f1239" stroke="#0f172a" stroke-width="2.2"/>
-                    </g>
-                </svg>
-            </button>
-        </div>
-    </div>
 
     <!-- МОДАЛЬНЕ ВІКНО ДОДАВАННЯ / РЕДАГУВАННЯ ВИКЛАДАЧА -->
     <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
@@ -723,15 +405,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище *</label>
-                        <input type="text" id="teacher-lastname" placeholder="Братішко" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-lastname" placeholder="Прізвище" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я *</label>
-                        <input type="text" id="teacher-firstname" placeholder="В'ячеслав" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-firstname" placeholder="Ім'я" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">По-батькові</label>
-                        <input type="text" id="teacher-middlename" placeholder="В'ячеславович" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-middlename" placeholder="По-батькові" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
@@ -749,14 +431,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Посада / Ступінь</label>
-                        <input type="text" id="teacher-position" placeholder="Доцент, к.т.н. / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-position" placeholder="Доцент / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Кафедра / Кабінет</label>
-                        <input type="text" id="teacher-department" placeholder="Каф. транспортних технологій, 202 к.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-department" placeholder="Кафедра / Аудиторія" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
+                <!-- ВИБІР ПРЕДМЕТІВ: ІСНУЮЧІ + ВРУЧНУ -->
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
                     <label class="block text-xs font-extrabold text-slate-700">📚 Які предмети веде викладач:</label>
                     <p class="text-[11px] text-slate-500">Натисніть на існуючі предмети зі списку або впишіть власний нижче:</p>
@@ -787,6 +470,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНЕ ВІКНО ПЕРЕГЛЯДУ КАРТКИ ВИКЛАДАЧА -->
     <div id="teacher-view-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div class="flex justify-between items-start gap-2">
@@ -806,6 +490,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНЕ ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ -->
     <div id="tg-profile-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div>
@@ -835,6 +520,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУВАНЬ (⚙️) -->
     <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
@@ -899,6 +585,32 @@
         </div>
     </div>
 
+    <!-- ІНШІ МОДАЛЬНІ ВІКНА -->
+    <div id="lesson-hw-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">📌 Задати ДЗ до пари</h3>
+                <button onclick="closeLessonHwModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
+            </div>
+            <p id="lesson-hw-subject-label" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-2 rounded-xl mb-4"></p>
+            <form id="lesson-hw-form" class="space-y-3.5">
+                <input type="hidden" id="lesson-hw-subject">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Що задали?</label>
+                    <textarea id="lesson-hw-text" rows="3" placeholder="Впиши текст домашнього завдання..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Показувати біля пари до (строк):</label>
+                    <input type="date" id="lesson-hw-until" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLessonHwModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Зберегти ДЗ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center pb-4 border-b border-slate-100">
@@ -924,6 +636,14 @@
                         <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
                         <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
                     </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800">Очистити розклад повністю</h4>
+                        <p class="text-[11px] text-slate-500">Видалить усі пари з усіх днів тижня у базі даних</p>
+                    </div>
+                    <button onclick="adminClearSchedule()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold cursor-pointer">🗑️ Очистити розклад</button>
                 </div>
 
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
@@ -1085,16 +805,16 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва предмету</label>
-                    <input type="text" id="lesson-name" placeholder="Вища математика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="text" id="lesson-name" placeholder="Назва предмету" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5">Викладач</label>
-                        <input type="text" id="lesson-teacher" placeholder="Іванов І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <input type="text" id="lesson-teacher" placeholder="Прізвище І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5">Аудиторія</label>
-                        <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <input type="text" id="lesson-room" placeholder="Аудиторія" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                 </div>
                 <div>
@@ -1141,117 +861,20 @@
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
         const LESSON_DURATION_MINUTES = 80;
+        const ATTENDANCE_EARLY_MINUTES = 20;
         const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
 
-        const tgWebApp = window.Telegram?.WebApp || null;
-        const tgUser = tgWebApp?.initDataUnsafe?.user || null;
-        const isTelegramMiniApp = Boolean(tgUser?.id);
+        const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        const tgUser = tgWebApp && tgWebApp.initDataUnsafe ? tgWebApp.initDataUnsafe.user : null;
+        const isTelegramMiniApp = Boolean(tgUser && tgUser.id);
 
         if (tgWebApp) {
             try {
                 tgWebApp.ready();
                 tgWebApp.expand();
-                tgWebApp.setHeaderColor?.('#ffffff');
+                if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor('#ffffff');
             } catch (_) {}
-        }
-
-        // === ФУФЛИК (ЕМОЦІЇ ТА АНІМАЦІЯ) ===
-        const fuflykStates = [
-            {
-                text: "Привіт, я фуфлик! 👋",
-                eyes: "normal",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#38bdf8"
-            },
-            {
-                text: "Ура! Радий тебе бачити! 😄✨",
-                eyes: "happy",
-                mouth: "laugh",
-                moodClass: "mood-happy",
-                borderColor: "#fbbf24"
-            },
-            {
-                text: "Не забудь відмітитись на парі! 😉✅",
-                eyes: "wink",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#34d399"
-            },
-            {
-                text: "Ого, ти сьогодні суперпродуктивний! 😮🔥",
-                eyes: "normal",
-                mouth: "wow",
-                moodClass: "mood-happy",
-                borderColor: "#fb923c"
-            },
-            {
-                text: "ТЛ-26008Б — найкраща група! 💖🐾",
-                eyes: "love",
-                mouth: "laugh",
-                moodClass: "mood-love",
-                borderColor: "#f43f5e"
-            }
-        ];
-        let fuflykStateIdx = 0;
-
-        function setFuflykEmotion(state) {
-            const speech = document.getElementById('fuflyk-speech');
-            const charBtn = document.getElementById('fuflyk-character');
-            if (!speech || !charBtn) return;
-
-            speech.innerText = state.text;
-            speech.style.borderColor = state.borderColor || '#38bdf8';
-
-            ['normal', 'happy', 'wink', 'love'].forEach(type => {
-                document.getElementById(`fuflyk-eyes-${type}`)?.classList.toggle('hidden', type !== state.eyes);
-            });
-
-            ['smile', 'laugh', 'wow'].forEach(type => {
-                document.getElementById(`fuflyk-mouth-${type}`)?.classList.toggle('hidden', type !== state.mouth);
-            });
-
-            const browL = document.getElementById('fuflyk-brow-l');
-            const browR = document.getElementById('fuflyk-brow-r');
-            if (browL && browR) {
-                if (state.mouth === 'wow') {
-                    browL.setAttribute('d', 'M40 39 Q46 34 52 39');
-                    browR.setAttribute('d', 'M68 39 Q74 34 80 39');
-                } else if (state.eyes === 'wink') {
-                    browL.setAttribute('d', 'M40 42 Q46 38 52 42');
-                    browR.setAttribute('d', 'M68 45 Q74 43 80 45');
-                } else {
-                    browL.setAttribute('d', 'M40 43 Q46 39 52 43');
-                    browR.setAttribute('d', 'M68 43 Q74 39 80 43');
-                }
-            }
-
-            charBtn.classList.remove('mood-wave', 'mood-happy', 'mood-love');
-            charBtn.classList.add(state.moodClass);
-        }
-
-        function showFuflykOnEnter() {
-            const el = document.getElementById('fuflyk-widget');
-            if (!el) return;
-            fuflykStateIdx = 0;
-            setFuflykEmotion(fuflykStates[0]);
-            setTimeout(() => el.classList.add('fuflyk-visible'), 350);
-        }
-
-        function pokeFuflyk() {
-            const charBtn = document.getElementById('fuflyk-character');
-            fuflykStateIdx = (fuflykStateIdx + 1) % fuflykStates.length;
-            setFuflykEmotion(fuflykStates[fuflykStateIdx]);
-            if (charBtn) {
-                charBtn.classList.remove('fuflyk-pop');
-                void charBtn.offsetWidth;
-                charBtn.classList.add('fuflyk-pop');
-            }
-        }
-
-        function hideFuflyk() {
-            document.getElementById('fuflyk-widget')?.classList.remove('fuflyk-visible');
         }
 
         function sanitizeDbKey(str) {
@@ -1259,7 +882,8 @@
         }
 
         function isSuperAdminNick(nick) {
-            return SUPER_ADMIN_NICKS.includes(String(nick || '').replace(/^@/, '').trim());
+            const clean = String(nick || '').replace(/^@/, '').trim();
+            return SUPER_ADMIN_NICKS.includes(clean);
         }
 
         function formatUsernameDisplay(user) {
@@ -1286,7 +910,7 @@
         function populateFallingLayer(layerId, icons, count) {
             const layer = document.getElementById(layerId);
             if (!layer) return;
-            const frag = document.createDocumentFragment();
+            layer.innerHTML = '';
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'falling-item';
@@ -1295,9 +919,8 @@
                 el.style.fontSize = `${12 + (i % 4) * 4}px`;
                 el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
                 el.style.animationDelay = `${-(i % 9) * 1.4}s`;
-                frag.appendChild(el);
+                layer.appendChild(el);
             }
-            layer.replaceChildren(frag);
         }
 
         populateFallingLayer('snow-layer', ['❄️', '❅', '❆', '•'], 24);
@@ -1314,6 +937,7 @@
                 scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
                 attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                tasksIcon: '🧦', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
             },
@@ -1326,6 +950,7 @@
                 scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
                 servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                tasksIcon: '🌼', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 teachersIcon: '👩‍🏫', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
             },
@@ -1338,6 +963,7 @@
                 scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
                 servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                tasksIcon: '🏖️', tasksIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
                 teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
             },
@@ -1350,6 +976,7 @@
                 scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
                 attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
                 servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                tasksIcon: '☕', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
                 teachersIcon: '🎓', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
                 weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
             },
@@ -1362,6 +989,7 @@
                 scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
                 attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
+                tasksIcon: '📝', tasksIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
             }
@@ -1391,12 +1019,19 @@
         function openSettingsModal() {
             updateParticlesUI();
             const preview = document.getElementById('settings-profile-preview');
-            if (preview) preview.innerText = currentUser ? formatUserFullDisplay(currentUser) : 'Не вказано';
+            if (preview) {
+                preview.innerText = currentUser
+                    ? formatUserFullDisplay(currentUser)
+                    : 'Не вказано';
+            }
             document.getElementById('settings-sync-msg').classList.add('hidden');
             document.getElementById('settings-modal').classList.remove('hidden');
         }
-        function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
 
+        // === ВІКНО ІМ'Я, ПРІЗВИЩЕ ТА ЮЗЕРНЕЙМ ===
         let tgPendingUserKey = null;
         let tgPendingUsername = '';
         let tgPendingIsOwner = false;
@@ -1426,7 +1061,9 @@
             setTimeout(() => firstInput.focus(), 50);
         }
 
-        function closeTgProfileModal() { document.getElementById('tg-profile-modal').classList.add('hidden'); }
+        function closeTgProfileModal() {
+            document.getElementById('tg-profile-modal').classList.add('hidden');
+        }
 
         document.getElementById('tg-profile-form').onsubmit = async function(e) {
             e.preventDefault();
@@ -1475,6 +1112,7 @@
             renderAll();
         };
 
+        // === СИНХРОНІЗАЦІЯ АКАУНТА ДЛЯ ПК ЧЕРЕЗ КОД ===
         async function generateSyncCode() {
             if (!currentUser) {
                 showInfoModal("Спочатку увійдіть у свій акаунт, щоб згенерувати код синхронізації!");
@@ -1506,7 +1144,9 @@
         function copyGeneratedCode() {
             const code = document.getElementById('generated-sync-code').innerText.trim();
             if (!code || code === '------') return;
-            navigator.clipboard?.writeText(code).then(() => showInfoModal(`Код ${code} скопійовано!`));
+            navigator.clipboard.writeText(code).then(() => {
+                showInfoModal(`Код ${code} скопійовано!`);
+            });
         }
 
         async function redeemSyncCode(rawCode, fromAuthModal = false) {
@@ -1515,38 +1155,42 @@
                 ? document.getElementById('modal-sync-error')
                 : document.getElementById('settings-sync-msg');
 
-            const showErr = (text) => {
-                targetMsg.textContent = text;
+            if (!code) {
+                targetMsg.textContent = "Введіть код синхронізації.";
                 targetMsg.className = "text-[11px] font-bold text-rose-600";
                 targetMsg.classList.remove('hidden');
-            };
-
-            if (!code) return showErr("Введіть код синхронізації.");
+                return;
+            }
 
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`);
                 const data = await res.json();
-                if (!data?.user || (data.expiresAt && Date.now() > data.expiresAt)) {
-                    return showErr("Код недійсний або час його дії вийшов.");
+                if (!data || !data.user || (data.expiresAt && Date.now() > data.expiresAt)) {
+                    targetMsg.textContent = "Код недійсний або час його дії вийшов.";
+                    targetMsg.className = "text-[11px] font-bold text-rose-600";
+                    targetMsg.classList.remove('hidden');
+                    return;
                 }
 
-                currentUser = {
-                    ...data.user,
-                    isAdmin: isSuperAdminNick(data.user.nickname) ||
-                             isSuperAdminNick(data.user.username) ||
-                             (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) ||
-                             data.user.isAdmin === true
-                };
+                const syncedUser = Object.assign({}, data.user, {
+                    isAdmin: isSuperAdminNick(data.user.nickname) || isSuperAdminNick(data.user.username) || (data.user.tgId && SUPER_ADMIN_TG_IDS.includes(Number(data.user.tgId))) || data.user.isAdmin === true
+                });
+                currentUser = syncedUser;
                 localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
 
                 await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, { method: 'DELETE' });
 
                 renderAll();
-                if (fromAuthModal) closeAuthModal();
-                else closeSettingsModal();
+                if (fromAuthModal) {
+                    closeAuthModal();
+                } else {
+                    closeSettingsModal();
+                }
                 showInfoModal(`Акаунт ${formatUserFullDisplay(currentUser)} успішно синхронізовано! ✅`);
             } catch (_) {
-                showErr("Помилка перевірки коду.");
+                targetMsg.textContent = "Помилка перевірки коду.";
+                targetMsg.className = "text-[11px] font-bold text-rose-600";
+                targetMsg.classList.remove('hidden');
             }
         }
 
@@ -1583,6 +1227,9 @@
 
             document.getElementById('services-icon-badge').className = cfg.servicesIconBadgeClass;
             document.getElementById('services-icon-badge').innerText = cfg.servicesIcon;
+
+            document.getElementById('tasks-icon-badge').className = cfg.tasksIconBadgeClass;
+            document.getElementById('tasks-icon-badge').innerText = cfg.tasksIcon;
 
             const teachersIconBadge = document.getElementById('teachers-icon-badge');
             if (teachersIconBadge) {
@@ -1642,6 +1289,8 @@
             document.getElementById('ny-minutes').innerText = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
             document.getElementById('ny-seconds').innerText = String(totalSec % 60).padStart(2, '0');
         }
+        updateNewYearCountdown();
+        setInterval(updateNewYearCountdown, 1000);
 
         let currentUser = null;
         try {
@@ -1660,24 +1309,23 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function escapeJs(str) {
-            return escapeHtml(str).replace(/'/g, "\\'");
-        }
-
         function getTodayIsoDate() {
             const now = new Date();
             return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         }
 
+        function hasAdminRights() {
+            if (!currentUser) return false;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
+            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
+            return currentUser.isAdmin === true;
+        }
+
         function isSuperAdmin() {
             if (!currentUser) return false;
             if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
-            return Boolean(currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId)));
-        }
-
-        function hasAdminRights() {
-            if (!currentUser) return false;
-            return isSuperAdmin() || currentUser.isAdmin === true;
+            if (currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId))) return true;
+            return false;
         }
 
         function showInfoModal(msg) {
@@ -1692,6 +1340,7 @@
             return `${sunday.getFullYear()}-${sunday.getMonth() + 1}-${sunday.getDate()}`;
         }
 
+        // Відмітка доступна за 20 хв до початку пари і до кінця пари (startMin + LESSON_DURATION_MINUTES)
         function getLessonTimeStatus(dayIndex, timeStr) {
             const now = new Date();
             const todayDay = now.getDay();
@@ -1702,9 +1351,10 @@
             if (parts.length < 2) return 'active';
             const currentMin = now.getHours() * 60 + now.getMinutes();
             const startMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+            const openMin = startMin - ATTENDANCE_EARLY_MINUTES;
             const endMin = startMin + LESSON_DURATION_MINUTES;
-            if (currentMin < startMin) return 'upcoming';
-            if (currentMin <= endMin) return 'active';
+            if (currentMin < openMin) return 'upcoming';
+            if (currentMin >= openMin && currentMin <= endMin) return 'active';
             return 'finished';
         }
 
@@ -1713,12 +1363,12 @@
                 document.getElementById('tg-badge').classList.remove('hidden');
             }
 
-            const rawUsername = tgUser?.username ? String(tgUser.username).replace(/^@/, '').trim() : '';
+            const rawUsername = (tgUser && tgUser.username) ? String(tgUser.username).replace(/^@/, '').trim() : '';
             const tgKey = rawUsername
                 ? sanitizeDbKey(rawUsername)
-                : (currentUser?.nickname ? sanitizeDbKey(currentUser.nickname) : null);
+                : (currentUser && currentUser.nickname ? sanitizeDbKey(currentUser.nickname) : null);
 
-            const isOwner = Boolean(tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
+            const isOwner = (tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
 
             tgPendingUserKey = tgKey;
             tgPendingUsername = rawUsername;
@@ -1729,7 +1379,7 @@
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
                     const existing = await res.json();
 
-                    if (existing?.firstname && existing?.lastname && existing.profileCompleted !== false) {
+                    if (existing && existing.firstname && existing.lastname && existing.profileCompleted !== false) {
                         currentUser = {
                             lastname: existing.lastname,
                             firstname: existing.firstname,
@@ -1811,7 +1461,8 @@
 
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`);
-                if (await res.json()) {
+                const users = await res.json();
+                if (users) {
                     document.getElementById('reg-error').classList.remove('hidden');
                     return;
                 }
@@ -1858,7 +1509,7 @@
         };
 
         async function syncCurrentUserRights() {
-            if (!currentUser?.nickname) return;
+            if (!currentUser || !currentUser.nickname) return;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
                 const user = await res.json();
@@ -1909,13 +1560,16 @@
                 loginBtn.classList.remove('hidden');
             }
 
-            teachersSectionCard?.classList.toggle('hidden', !isAuthed);
+            if (teachersSectionCard) {
+                teachersSectionCard.classList.toggle('hidden', !isAuthed);
+            }
 
             const showAdmin = hasAdminRights();
             adminBtn.classList.toggle('hidden', !showAdmin);
             addLessonBtn.classList.toggle('hidden', !showAdmin);
             addServiceBtn.classList.toggle('hidden', !showAdmin);
-            addTeacherBtn?.classList.toggle('hidden', !showAdmin);
+            if (addTeacherBtn) addTeacherBtn.classList.toggle('hidden', !showAdmin);
+            applySeasonUI();
         }
 
         function openAdminPanel() {
@@ -1931,12 +1585,12 @@
             container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження списку...</p>`;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                const usersArr = Object.values((await res.json()) || {});
+                const usersArr = Object.values(await res.json() || {});
                 if (!usersArr.length) {
                     container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Користувачів ще немає</p>`;
                     return;
                 }
-                const frag = document.createDocumentFragment();
+                container.innerHTML = '';
                 usersArr.forEach(u => {
                     const isOwner = isSuperAdminNick(u.nickname) || isSuperAdminNick(u.username) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
                     const isUserAdmin = isOwner || u.isAdmin === true;
@@ -1947,10 +1601,10 @@
                     } else if (isSuperAdmin()) {
                         controlsHTML = `
                             <div class="flex items-center gap-1.5">
-                                <button onclick="toggleUserAdmin('${escapeJs(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
+                                <button onclick="toggleUserAdmin('${escapeHtml(u.nickname)}', ${!isUserAdmin})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${isUserAdmin ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">
                                     ${isUserAdmin ? 'Забрати адміна' : 'Видати адміна'}
                                 </button>
-                                <button onclick="deleteUserAccount('${escapeJs(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">🗑️</button>
+                                <button onclick="deleteUserAccount('${escapeHtml(u.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer">🗑️</button>
                             </div>
                         `;
                     } else {
@@ -1969,9 +1623,8 @@
                         </div>
                         <div>${controlsHTML}</div>
                     `;
-                    frag.appendChild(card);
+                    container.appendChild(card);
                 });
-                container.replaceChildren(frag);
             } catch (_) {
                 container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">Помилка завантаження користувачів</p>`;
             }
@@ -1995,6 +1648,19 @@
             });
         }
 
+        function adminClearSchedule() {
+            if (!hasAdminRights()) return;
+            openConfirmModal("Видалити всі пари з розкладу на всіх днях тижня?", async function() {
+                scheduleData = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+                await saveCloudData();
+                updateSubjectSelects();
+                renderSchedule();
+                renderAttendanceSection();
+                renderInlineJournal();
+                showInfoModal("Розклад повністю очищено! ✅");
+            });
+        }
+
         function adminClearAttendance() {
             if (!hasAdminRights()) return;
             openConfirmModal("Очистити всі списки відмічених на парах?", async function() {
@@ -2006,16 +1672,19 @@
             });
         }
 
-        // === ВІДВІДУВАНІСТЬ ТА ЖУРНАЛ ===
+        // === ВІДМІЧАННЯ, АВТО-ВІДМІТКА В ТГ ТА ВБУДОВАНИЙ ЖУРНАЛ ===
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
         async function handleConnectClick(dayIndex, lessonIndex, lessonName) {
+            if (!isTelegramMiniApp) return;
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
-            if (!lesson || getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
-            if (!currentUser?.firstname || !currentUser?.lastname) return;
+            if (!lesson) return;
+            if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') return;
+            if (!currentUser || !currentUser.firstname || !currentUser.lastname) return;
 
-            await addStudentToAttendance(`${dayIndex}_${lessonIndex}_${lessonName}`, currentUser.lastname, currentUser.firstname, true);
+            const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
+            await addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname, true);
         }
 
         function switchAttendanceTab(tab) {
@@ -2024,23 +1693,31 @@
             const secMarks = document.getElementById('attendance-section');
             const secJournal = document.getElementById('inline-journal-section');
 
-            const isJournal = tab === 'journal';
-            tabJournal.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${isJournal ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
-            tabMarks.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${!isJournal ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
-            secMarks.classList.toggle('hidden', isJournal);
-            secJournal.classList.toggle('hidden', !isJournal);
-
-            if (isJournal) renderInlineJournal();
-            else renderAttendanceSection();
+            if (tab === 'journal') {
+                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
+                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
+                secMarks.classList.add('hidden');
+                secJournal.classList.remove('hidden');
+                renderInlineJournal();
+            } else {
+                tabMarks.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer";
+                tabJournal.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer";
+                secJournal.classList.add('hidden');
+                secMarks.classList.remove('hidden');
+                renderAttendanceSection();
+            }
         }
 
-        function collectJournalRows() {
+        function renderInlineJournal() {
+            document.getElementById('journal-week-label').innerText = storedWeekId;
+            const wrap = document.getElementById('journal-table-wrap');
             const rows = [];
-            const canEdit = hasAdminRights();
+
             for (let d = 1; d <= 5; d++) {
                 (scheduleData[d] || []).forEach((lesson, idx) => {
-                    if (!canEdit && lesson.hidden) return;
-                    const list = attendanceData[`${d}_${idx}_${lesson.name}`] || [];
+                    if (!hasAdminRights() && lesson.hidden) return;
+                    const key = `${d}_${idx}_${lesson.name}`;
+                    const list = attendanceData[key] || [];
                     rows.push({
                         day: daysNames[d],
                         time: lesson.time,
@@ -2050,13 +1727,6 @@
                     });
                 });
             }
-            return rows;
-        }
-
-        function renderInlineJournal() {
-            document.getElementById('journal-week-label').innerText = storedWeekId;
-            const wrap = document.getElementById('journal-table-wrap');
-            const rows = collectJournalRows();
 
             if (!rows.length) {
                 wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Немає даних для журналу</p>`;
@@ -2091,9 +1761,14 @@
 
         function exportJournalCsv() {
             const lines = ['"День";"Час";"Предмет";"Кількість присутніх";"Присутні"'];
-            collectJournalRows().forEach(r => {
-                lines.push(`"${r.day}";"${r.time}";"${r.subject}";"${r.count}";"${r.students}"`);
-            });
+            for (let d = 1; d <= 5; d++) {
+                (scheduleData[d] || []).forEach((lesson, idx) => {
+                    const key = `${d}_${idx}_${lesson.name}`;
+                    const list = attendanceData[key] || [];
+                    const names = list.map(s => `${s.firstname} ${s.lastname}`).join(', ');
+                    lines.push(`"${daysNames[d]}";"${lesson.time}";"${lesson.name}";"${list.length}";"${names}"`);
+                });
+            }
             const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2107,12 +1782,12 @@
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
             if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') {
-                showInfoModal("Відмітитися можна лише під час самої пари!");
+                showInfoModal("Відмітитися можна за 20 хв до початку пари та під час пари!");
                 renderAttendanceSection();
                 return;
             }
             const lessonKey = `${dayIndex}_${lessonIndex}_${lessonName}`;
-            if (currentUser?.firstname && currentUser?.lastname) {
+            if (currentUser && currentUser.firstname && currentUser.lastname) {
                 addStudentToAttendance(lessonKey, currentUser.lastname, currentUser.firstname);
             } else {
                 document.getElementById('manual-lesson-id').value = lessonKey;
@@ -2135,7 +1810,7 @@
 
             if (!lesson || getLessonTimeStatus(dayIdx, lesson.time) !== 'active') {
                 closeManualModal();
-                showInfoModal("Час пари вже вийшов!");
+                showInfoModal("Час для відмітки вже закрито або ще не настав!");
                 renderAttendanceSection();
                 return;
             }
@@ -2195,7 +1870,7 @@
         };
 
         window.copyLink = function(btn, link) {
-            navigator.clipboard?.writeText(link).then(() => {
+            navigator.clipboard.writeText(link).then(() => {
                 const orig = btn.innerHTML;
                 btn.innerHTML = "✅";
                 setTimeout(() => btn.innerHTML = orig, 1500);
@@ -2203,36 +1878,17 @@
         };
 
         window.copyTextValue = function(text, label = "Скопійовано") {
-            navigator.clipboard?.writeText(text).then(() => showInfoModal(`${label}: ${text} ✅`));
+            navigator.clipboard.writeText(text).then(() => {
+                showInfoModal(`${label}: ${text} ✅`);
+            });
         };
 
         const defaultSchedule = {
-            1: [
-                { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
-                { time: "10:10", name: "Вища та прикладна математика", room: "136 к.11", type: "Теорія", teacher: "Ляшенко Я.Г.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
-                { time: "11:50", name: "Інформаційні технології у логістиці", room: "213 к.11", type: "Лекція", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "13:30", name: "Транспортні засоби", room: "213 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
-            ],
-            2: [
-                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А.С.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
-                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
-            ],
-            3: [
-                { time: "8:30", name: "Інформаційні технології у логістиці", room: "308 к.11", type: "Лабораторна", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "202 к.11", type: "Лекції", teacher: "Пузаренко Я.В.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
-            ],
-            4: [
-                { time: "8:30", name: "Іноземна мова", room: "103 к.7а", type: "Практика", teacher: "Сорокіна Т.М.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
-                { time: "10:10", name: "Вступ до фаху", room: "360 к.11", type: "Практика", teacher: "Колєснік І.В.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
-                { time: "11:50", name: "Економічна теорія", room: "136 к.111", type: "Теорія", teacher: "Василенко Пащенко О.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
-                { time: "13:30", name: "Ділова комунікація", room: "136 к.11", type: "Семінар", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ],
-            5: [
-                { time: "8:30", name: "Економічна теорія", room: "317 к.11", type: "Практика", teacher: "Гуща І.О.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
-                { time: "10:10", name: "Транспортні засоби", room: "205 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
-                { time: "11:50", name: "Ділова комунікація", room: "354 к.11", type: "Лекція", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ]
+            1: [],
+            2: [],
+            3: [],
+            4: [],
+            5: []
         };
 
         const defaultServices = [
@@ -2242,34 +1898,37 @@
             { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
         ];
 
-        const defaultTeachers = [
-            { lastname: "Братішко", firstname: "В'ячеслав", middlename: "В'ячеславович", phone: "", email: "", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"], notes: "" },
-            { lastname: "Ляшенко", firstname: "Я.Г.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Сокульський", firstname: "О.Є.", middlename: "", phone: "", email: "", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Савченко", firstname: "Л.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 308 к.11", subjects: ["Інформаційні технології у логістиці"], notes: "" },
-            { lastname: "Степанович", firstname: "О.В.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 205 к.11", subjects: ["Транспортні засоби"], notes: "" },
-            { lastname: "Бурмак", firstname: "А.С.", middlename: "", phone: "", email: "", position: "Викладач (практичні)", department: "205 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Пузаренко", firstname: "Я.В.", middlename: "", phone: "", email: "", position: "Лектор", department: "202 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Вербицький", firstname: "С.О.", middlename: "", phone: "", email: "", position: "Викладач", department: "Спортзал", subjects: ["Фізичне виховання"], notes: "" },
-            { lastname: "Сорокіна", firstname: "Т.М.", middlename: "", phone: "", email: "", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"], notes: "" },
-            { lastname: "Колєснік", firstname: "І.В.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "360 к.11", subjects: ["Вступ до фаху"], notes: "" },
-            { lastname: "Василенко-Пащенко", firstname: "О.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.111", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Гуща", firstname: "І.О.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "317 к.11", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
-        ];
+        const defaultTeachers = [];
 
-        let scheduleData = defaultSchedule;
+        let scheduleData = { 1: [], 2: [], 3: [], 4: [], 5: [] };
         let servicesData = defaultServices;
+        let tasks = [];
         let teachersData = defaultTeachers;
         let modalSelectedTeacherSubjects = [];
 
         function getAllSubjects() {
             const set = new Set();
-            Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l?.name && set.add(l.name)));
+            Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l && l.name && set.add(l.name)));
+            (tasks || []).forEach(t => t && t.subject && set.add(t.subject));
             (teachersData || []).forEach(tc => Array.isArray(tc.subjects) && tc.subjects.forEach(s => s && set.add(s)));
             return Array.from(set);
         }
 
+        function updateSubjectSelects() {
+            const subjects = getAllSubjects();
+            const taskSubjectSelect = document.getElementById('task-subject');
+            const filterSelect = document.getElementById('task-subject-filter');
+            const prevFilter = filterSelect.value || 'ALL';
+            const prevTaskSubject = taskSubjectSelect.value;
+
+            taskSubjectSelect.innerHTML = subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            filterSelect.innerHTML = `<option value="ALL">Усі предмети</option>` + subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+            if (Array.from(taskSubjectSelect.options).some(o => o.value === prevTaskSubject)) taskSubjectSelect.value = prevTaskSubject;
+            if (Array.from(filterSelect.options).some(o => o.value === prevFilter)) filterSelect.value = prevFilter;
+        }
+
+        // === РОЗДІЛ «ВИКЛАДАЧІ» (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) ===
         function formatTeacherFullName(t) {
             return [t.lastname, t.firstname, t.middlename].filter(Boolean).join(' ').trim();
         }
@@ -2284,25 +1943,23 @@
             const query = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
             const canEdit = hasAdminRights();
 
-            const filtered = (teachersData || [])
-                .map((t, idx) => ({ t, idx }))
-                .filter(({ t }) => {
-                    if (!query) return true;
-                    const haystack = [
-                        formatTeacherFullName(t),
-                        ...(t.subjects || []),
-                        t.department,
-                        t.position
-                    ].join(' ').toLowerCase();
-                    return haystack.includes(query);
-                });
+            const indexed = (teachersData || []).map((t, idx) => ({ t, idx }));
+            const filtered = query
+                ? indexed.filter(({ t }) => {
+                    const full = formatTeacherFullName(t).toLowerCase();
+                    const subs = (t.subjects || []).join(' ').toLowerCase();
+                    const dept = (t.department || '').toLowerCase();
+                    const pos = (t.position || '').toLowerCase();
+                    return full.includes(query) || subs.includes(query) || dept.includes(query) || pos.includes(query);
+                })
+                : indexed;
 
             if (!filtered.length) {
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Викладачів не знайдено</p>`;
                 return;
             }
 
-            const frag = document.createDocumentFragment();
+            container.innerHTML = '';
             filtered.forEach(({ t, idx }) => {
                 const fullName = formatTeacherFullName(t);
                 const subjectsArr = Array.isArray(t.subjects) ? t.subjects : [];
@@ -2313,7 +1970,7 @@
                 const phoneHTML = t.phone
                     ? `<div class="flex items-center gap-1.5 mt-1.5">
                            <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 px-2 py-0.5 rounded-lg">📞 ${escapeHtml(t.phone)}</a>
-                           <button type="button" onclick="copyTextValue('${escapeJs(t.phone)}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
+                           <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" title="Копіювати номер" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">📋</button>
                        </div>`
                     : '';
 
@@ -2340,9 +1997,8 @@
                     <div class="flex flex-wrap gap-1">${subjectsBadges}</div>
                     ${phoneHTML}
                 `;
-                frag.appendChild(card);
+                container.appendChild(card);
             });
-            container.replaceChildren(frag);
         }
 
         function openTeacherViewModal(index) {
@@ -2371,7 +2027,7 @@
                         ${t.phone
                             ? `<div class="flex items-center gap-1.5">
                                    <a href="tel:${escapeHtml(t.phone.replace(/[^\d+]/g, ''))}" class="font-extrabold text-emerald-700 hover:underline">${escapeHtml(t.phone)}</a>
-                                   <button type="button" onclick="copyTextValue('${escapeJs(t.phone)}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
+                                   <button type="button" onclick="copyTextValue('${escapeHtml(t.phone).replace(/'/g, "\\'")}', 'Телефон скопійовано')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold cursor-pointer">Копіювати</button>
                                </div>`
                             : '<span class="text-slate-400">Не вказано</span>'}
                     </div>
@@ -2392,7 +2048,9 @@
             document.getElementById('teacher-view-modal').classList.remove('hidden');
         }
 
-        function closeTeacherViewModal() { document.getElementById('teacher-view-modal').classList.add('hidden'); }
+        function closeTeacherViewModal() {
+            document.getElementById('teacher-view-modal').classList.add('hidden');
+        }
 
         function openTeacherByShortName(shortTeacherName) {
             if (!isAuthorizedUser()) {
@@ -2407,8 +2065,11 @@
                 const full = formatTeacherFullName(t).toLowerCase();
                 return full.includes(surnamePart) || surnamePart.includes((t.lastname || '').toLowerCase());
             });
-            if (foundIdx !== -1) openTeacherViewModal(foundIdx);
-            else showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
+            if (foundIdx !== -1) {
+                openTeacherViewModal(foundIdx);
+            } else {
+                showInfoModal(`Детальна картка для «${shortTeacherName}» ще не заповнена в розділі Викладачі.`);
+            }
         }
 
         function renderTeacherSubjectPickerUI() {
@@ -2420,7 +2081,7 @@
                 ? allSubjects.map(subj => {
                     const isSelected = modalSelectedTeacherSubjects.includes(subj);
                     return `
-                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeJs(subj)}')"
+                        <button type="button" onclick="toggleTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')"
                             class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-left ${isSelected
                                 ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
                                 : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'}">
@@ -2434,7 +2095,7 @@
                 ? modalSelectedTeacherSubjects.map(subj => `
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                         ${escapeHtml(subj)}
-                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeJs(subj)}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
+                        <button type="button" onclick="removeTeacherSubjectChoice('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-rose-600 font-extrabold cursor-pointer">×</button>
                     </span>
                 `).join('')
                 : `<span class="text-[11px] text-slate-400">Жодного предмета не обрано</span>`;
@@ -2456,7 +2117,9 @@
             const input = document.getElementById('teacher-custom-subject-input');
             const val = input.value.trim();
             if (!val) return;
-            if (!modalSelectedTeacherSubjects.includes(val)) modalSelectedTeacherSubjects.push(val);
+            if (!modalSelectedTeacherSubjects.includes(val)) {
+                modalSelectedTeacherSubjects.push(val);
+            }
             input.value = '';
             renderTeacherSubjectPickerUI();
         }
@@ -2464,8 +2127,15 @@
         function openTeacherModal() {
             document.getElementById('teacher-modal-title').innerText = "👨‍🏫 Додати викладача";
             document.getElementById('teacher-edit-index').value = "";
-            ['teacher-lastname', 'teacher-firstname', 'teacher-middlename', 'teacher-phone', 'teacher-email', 'teacher-position', 'teacher-department', 'teacher-notes', 'teacher-custom-subject-input']
-                .forEach(id => { document.getElementById(id).value = ""; });
+            document.getElementById('teacher-lastname').value = "";
+            document.getElementById('teacher-firstname').value = "";
+            document.getElementById('teacher-middlename').value = "";
+            document.getElementById('teacher-phone').value = "";
+            document.getElementById('teacher-email').value = "";
+            document.getElementById('teacher-position').value = "";
+            document.getElementById('teacher-department').value = "";
+            document.getElementById('teacher-notes').value = "";
+            document.getElementById('teacher-custom-subject-input').value = "";
             modalSelectedTeacherSubjects = [];
             renderTeacherSubjectPickerUI();
             document.getElementById('teacher-modal').classList.remove('hidden');
@@ -2490,7 +2160,9 @@
             document.getElementById('teacher-modal').classList.remove('hidden');
         }
 
-        function closeTeacherModal() { document.getElementById('teacher-modal').classList.add('hidden'); }
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
 
         function deleteTeacher(index) {
             const t = teachersData[index];
@@ -2498,6 +2170,7 @@
             openConfirmModal(`Видалити викладача «${formatTeacherFullName(t)}» зі списку?`, function() {
                 teachersData.splice(index, 1);
                 saveCloudData();
+                updateSubjectSelects();
                 renderTeachers();
             });
         }
@@ -2531,7 +2204,51 @@
 
             saveCloudData();
             closeTeacherModal();
+            updateSubjectSelects();
             renderTeachers();
+        };
+
+        function getActiveLessonHomework(subjectName) {
+            const today = getTodayIsoDate();
+            return (tasks || []).filter(t => t.subject === subjectName && t.showUntilLessonDate && t.showUntilLessonDate >= today);
+        }
+
+        function openLessonHwModal(subjectName) {
+            if (!currentUser) {
+                showInfoModal("Щоб додати домашнє завдання, увійдіть у свій акаунт!");
+                openAuthModal();
+                return;
+            }
+            document.getElementById('lesson-hw-subject').value = subjectName;
+            document.getElementById('lesson-hw-subject-label').innerText = `Предмет: ${subjectName}`;
+            document.getElementById('lesson-hw-text').value = '';
+            document.getElementById('lesson-hw-until').value = getTodayIsoDate();
+            document.getElementById('lesson-hw-modal').classList.remove('hidden');
+        }
+        function closeLessonHwModal() { document.getElementById('lesson-hw-modal').classList.add('hidden'); }
+
+        document.getElementById('lesson-hw-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!currentUser) { openAuthModal(); return; }
+            const subject = document.getElementById('lesson-hw-subject').value.trim();
+            const text = document.getElementById('lesson-hw-text').value.trim();
+            const untilDate = document.getElementById('lesson-hw-until').value;
+            if (!subject || !text || !untilDate) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                subject,
+                text,
+                date: untilDate,
+                showUntilLessonDate: untilDate,
+                completed: false,
+                author: `${currentUser.firstname} ${currentUser.lastname}`
+            });
+            saveCloudData();
+            closeLessonHwModal();
+            updateSubjectSelects();
+            renderSchedule();
+            renderTasks();
         };
 
         function toggleLessonHidden(day, index) {
@@ -2545,6 +2262,16 @@
             renderInlineJournal();
         }
 
+        function normalizeSchedule(rawSchedule) {
+            const clean = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+            if (!rawSchedule || typeof rawSchedule !== 'object') return clean;
+            for (let d = 1; d <= 5; d++) {
+                const list = rawSchedule[d] || rawSchedule[String(d)];
+                if (Array.isArray(list)) clean[d] = list.filter(Boolean);
+            }
+            return clean;
+        }
+
         async function loadCloudData() {
             const statusBadge = document.getElementById('sync-status');
             const currentWeek = getCurrentWeekId();
@@ -2552,8 +2279,9 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
                 const data = await res.json();
                 if (data) {
-                    if (data.schedule) scheduleData = data.schedule;
+                    scheduleData = normalizeSchedule(data.schedule);
                     if (data.services) servicesData = data.services;
+                    if (data.tasks) tasks = data.tasks;
                     if (Array.isArray(data.teachers)) teachersData = data.teachers;
                     if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
                     else if (typeof data.winterMode === 'boolean') currentSeason = data.winterMode ? 'winter' : 'normal';
@@ -2567,6 +2295,7 @@
                         await saveCloudData();
                     }
                 } else {
+                    scheduleData = normalizeSchedule(defaultSchedule);
                     storedWeekId = currentWeek;
                     await saveCloudData();
                 }
@@ -2589,8 +2318,9 @@
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        schedule: scheduleData,
+                        schedule: normalizeSchedule(scheduleData),
                         services: servicesData,
+                        tasks: tasks,
                         teachers: teachersData,
                         siteSeason: currentSeason,
                         attendance: attendanceData,
@@ -2607,12 +2337,13 @@
 
         function renderAll() {
             updateUserUI();
-            applySeasonUI();
+            updateSubjectSelects();
             renderTabs();
             renderSchedule();
             renderAttendanceSection();
             renderInlineJournal();
             renderServices();
+            renderTasks();
             renderTeachers();
         }
 
@@ -2626,6 +2357,9 @@
                 now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) +
                 ' — ' + now.toLocaleTimeString('uk-UA');
         }
+        setInterval(updateDateTime, 1000);
+        setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
+        updateDateTime();
 
         function updateWeekBadge() {
             const d = new Date();
@@ -2635,27 +2369,23 @@
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
             document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
         }
+        updateWeekBadge();
 
         function renderTabs() {
             const container = document.getElementById('days-tabs');
-            const frag = document.createDocumentFragment();
+            container.innerHTML = '';
             for (let day = 1; day <= 5; day++) {
                 const btn = document.createElement('button');
                 btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${currentDay === day ? 'btn-primary-season' : 'text-slate-600 hover:bg-slate-200/60'}`;
                 btn.innerText = daysNames[day];
-                btn.onclick = () => {
-                    currentDay = day;
-                    renderTabs();
-                    renderSchedule();
-                    renderAttendanceSection();
-                };
-                frag.appendChild(btn);
+                btn.onclick = () => { currentDay = day; renderTabs(); renderSchedule(); renderAttendanceSection(); };
+                container.appendChild(btn);
             }
-            container.replaceChildren(frag);
         }
 
         function renderSchedule() {
             const container = document.getElementById('schedule-container');
+            container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
             const isAuthed = isAuthorizedUser();
@@ -2669,12 +2399,12 @@
                 return;
             }
 
-            const frag = document.createDocumentFragment();
             visibleEntries.forEach(({ lesson, index }) => {
                 const isHidden = Boolean(lesson.hidden);
+                const activeHw = getActiveLessonHomework(lesson.name);
 
                 const teacherDisplayHTML = isAuthed
-                    ? `<button type="button" onclick="openTeacherByShortName('${escapeJs(lesson.teacher)}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
+                    ? `<button type="button" onclick="openTeacherByShortName('${escapeHtml(lesson.teacher).replace(/'/g, "\\'")}')" class="font-semibold text-indigo-700 hover:underline cursor-pointer">${escapeHtml(lesson.teacher)}</button>`
                     : `<span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span>`;
 
                 const adminButtons = canEdit ? `
@@ -2683,6 +2413,13 @@
                     </button>
                     <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
                     <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">×</button>
+                ` : '';
+
+                const hwBoxHTML = activeHw.length ? `
+                    <div class="w-full mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                        <div class="text-[11px] font-bold text-amber-700">📌 Актуальне ДЗ (до ${escapeHtml(activeHw[0].showUntilLessonDate)}):</div>
+                        ${activeHw.map(hw => `<div class="text-xs text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3 py-2 whitespace-pre-line break-words">${escapeHtml(hw.text)}</div>`).join('')}
+                    </div>
                 ` : '';
 
                 const card = document.createElement('div');
@@ -2703,19 +2440,21 @@
                         </div>
                         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
                             <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
-                            <button onclick="copyLink(this, '${escapeJs(lesson.link)}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeJs(lesson.name)}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
+                            <button onclick="openLessonHwModal('${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-bold rounded-xl cursor-pointer">📝 ДЗ</button>
+                            <button onclick="copyLink(this, '${escapeHtml(lesson.link).replace(/'/g, "\\'")}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
+                            <a href="${escapeHtml(lesson.link)}" target="_blank" onclick="handleConnectClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
                             ${adminButtons}
                         </div>
                     </div>
+                    ${hwBoxHTML}
                 `;
-                frag.appendChild(card);
+                container.appendChild(card);
             });
-            container.replaceChildren(frag);
         }
 
         function renderAttendanceSection() {
             const container = document.getElementById('attendance-section');
+            container.innerHTML = '';
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
 
@@ -2728,7 +2467,6 @@
                 return;
             }
 
-            const frag = document.createDocumentFragment();
             visibleEntries.forEach(({ lesson, index }) => {
                 const lessonKey = `${currentDay}_${index}_${lesson.name}`;
                 const count = attendanceData[lessonKey] ? attendanceData[lessonKey].length : 0;
@@ -2736,9 +2474,9 @@
 
                 let actionButtonHTML = '';
                 if (status === 'active') {
-                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeJs(lesson.name)}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
+                    actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
                 } else if (status === 'upcoming') {
-                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Ще не почалась</button>`;
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Відкриється за 20 хв</button>`;
                 } else {
                     actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200/70 rounded-xl text-xs font-bold cursor-not-allowed">🔒 Доступ закрито</button>`;
                 }
@@ -2755,18 +2493,17 @@
                     </div>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                         ${actionButtonHTML}
-                        <button onclick="openAttendanceList('${escapeJs(lessonKey)}', '${escapeJs(lesson.name)}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">📋 Список (${count})</button>
+                        <button onclick="openAttendanceList('${escapeHtml(lessonKey).replace(/'/g, "\\'")}', '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">📋 Список (${count})</button>
                     </div>
                 `;
-                frag.appendChild(item);
+                container.appendChild(item);
             });
-            container.replaceChildren(frag);
         }
 
         function renderServices() {
             const container = document.getElementById('services-container');
+            container.innerHTML = '';
             const canEdit = hasAdminRights();
-            const frag = document.createDocumentFragment();
 
             servicesData.forEach((service, index) => {
                 const adminButtons = canEdit ? `
@@ -2788,17 +2525,20 @@
                     </a>
                     ${adminButtons}
                 `;
-                frag.appendChild(card);
+                container.appendChild(card);
             });
-            container.replaceChildren(frag);
         }
 
         function openAddModal() {
             document.getElementById('modal-title').innerText = "Додати пару";
             document.getElementById('edit-index').value = "";
             document.getElementById('lesson-day').value = currentDay;
-            ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link']
-                .forEach(id => { document.getElementById(id).value = ""; });
+            document.getElementById('lesson-time').value = "";
+            document.getElementById('lesson-type').value = "";
+            document.getElementById('lesson-name').value = "";
+            document.getElementById('lesson-teacher').value = "";
+            document.getElementById('lesson-room').value = "";
+            document.getElementById('lesson-link').value = "";
             document.getElementById('lesson-modal').classList.remove('hidden');
         }
 
@@ -2821,6 +2561,7 @@
             openConfirmModal("Видалити цю пару для всіх?", function() {
                 scheduleData[day].splice(index, 1);
                 saveCloudData();
+                updateSubjectSelects();
                 renderSchedule();
                 renderAttendanceSection();
                 renderInlineJournal();
@@ -2832,7 +2573,7 @@
             if (!hasAdminRights()) return;
             const day = document.getElementById('lesson-day').value;
             const editIndex = document.getElementById('edit-index').value;
-            const existingHidden = (editIndex !== "" && scheduleData[day]?.[editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
+            const existingHidden = (editIndex !== "" && scheduleData[day] && scheduleData[day][editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
 
             const newLesson = {
                 time: document.getElementById('lesson-time').value,
@@ -2846,10 +2587,10 @@
             if (!scheduleData[day]) scheduleData[day] = [];
             if (editIndex !== "") scheduleData[day][editIndex] = newLesson;
             else scheduleData[day].push(newLesson);
-
             saveCloudData();
             closeAddModal();
             currentDay = parseInt(day, 10);
+            updateSubjectSelects();
             renderTabs();
             renderSchedule();
             renderAttendanceSection();
@@ -2903,15 +2644,97 @@
             renderServices();
         };
 
-        updateDateTime();
-        updateNewYearCountdown();
-        renderAll();
-        showFuflykOnEnter();
-        loadCloudData();
+        function renderTasks() {
+            const container = document.getElementById('tasks-list');
+            const selectedFilter = document.getElementById('task-subject-filter').value || 'ALL';
+            container.innerHTML = '';
 
-        setInterval(updateDateTime, 1000);
-        setInterval(updateNewYearCountdown, 1000);
-        setInterval(() => { renderAttendanceSection(); renderSchedule(); }, 30000);
+            const filteredTasks = selectedFilter === 'ALL'
+                ? tasks
+                : tasks.filter(t => (t.subject || 'Без предмета') === selectedFilter);
+
+            if (!filteredTasks.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Немає активних завдань</p>`;
+                return;
+            }
+            filteredTasks.forEach(task => {
+                const subjectBadge = task.subject
+                    ? `<span class="inline-block text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200/60 px-2 py-0.5 rounded-md mb-1 break-words">${escapeHtml(task.subject)}</span>`
+                    : '';
+                const authorBadge = task.author ? `<span class="text-[10px] text-slate-400 block mt-1">Додав: ${escapeHtml(task.author)}</span>` : '';
+                const controls = currentUser
+                    ? `<input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="rounded border-slate-300 text-blue-600 cursor-pointer w-4 h-4 shrink-0 mt-0.5">`
+                    : `<span class="text-xs shrink-0 mt-0.5">${task.completed ? '✅' : '📌'}</span>`;
+                const deleteBtn = currentUser
+                    ? `<button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded-md hover:bg-rose-50 cursor-pointer shrink-0">×</button>`
+                    : '';
+
+                const item = document.createElement('div');
+                item.className = `flex items-start justify-between gap-2 p-3 rounded-2xl border text-xs transition-all ${task.completed ? 'bg-slate-50 border-slate-200/60 text-slate-400' : 'bg-white border-slate-200/80 text-slate-700'}`;
+                item.innerHTML = `
+                    <div class="flex items-start gap-2.5 min-w-0 flex-grow">
+                        ${controls}
+                        <div class="min-w-0 flex-grow">
+                            ${subjectBadge}
+                            <span class="font-semibold block whitespace-pre-line break-words leading-relaxed ${task.completed ? 'line-through' : ''}">${escapeHtml(task.text)}</span>
+                            ${authorBadge}
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <span class="text-[10px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(task.date)}</span>
+                        ${deleteBtn}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function toggleTask(id) {
+            if (!currentUser) { openAuthModal(); return; }
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            saveCloudData();
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            if (!currentUser) { openAuthModal(); return; }
+            tasks = tasks.filter(t => t.id !== id);
+            saveCloudData();
+            updateSubjectSelects();
+            renderSchedule();
+            renderTasks();
+        }
+
+        document.getElementById('task-form').onsubmit = function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showInfoModal("Щоб додати домашнє завдання, увійдіть у свій акаунт!");
+                openAuthModal();
+                return;
+            }
+            const subjectInput = document.getElementById('task-subject');
+            const textInput = document.getElementById('task-text');
+            const dateInput = document.getElementById('task-date');
+            if (!textInput.value.trim() || !dateInput.value) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                subject: subjectInput.value || 'Загальне',
+                text: textInput.value.trim(),
+                date: dateInput.value,
+                completed: false,
+                author: `${currentUser.firstname} ${currentUser.lastname}`
+            });
+            textInput.value = '';
+            dateInput.value = '';
+            saveCloudData();
+            updateSubjectSelects();
+            renderTasks();
+        };
+
+        updateUserUI();
+        updateSubjectSelects();
+        loadCloudData();
     </script>
 </body>
 </html>
