@@ -1786,34 +1786,7 @@
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
-        const defaultSchedule = {
-            1: [
-                { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
-                { time: "10:10", name: "Вища та прикладна математика", room: "136 к.11", type: "Теорія", teacher: "Ляшенко Я.Г.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
-                { time: "11:50", name: "Інформаційні технології у логістиці", room: "213 к.11", type: "Лекція", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "13:30", name: "Транспортні засоби", room: "213 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
-            ],
-            2: [
-                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А.С.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
-                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
-            ],
-            3: [
-                { time: "8:30", name: "Інформаційні технології у логістиці", room: "308 к.11", type: "Лабораторна", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "202 к.11", type: "Лекції", teacher: "Пузаренко Я.В.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
-            ],
-            4: [
-                { time: "8:30", name: "Іноземна мова", room: "103 к.7а", type: "Практика", teacher: "Сорокіна Т.М.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
-                { time: "10:10", name: "Вступ до фаху", room: "360 к.11", type: "Практика", teacher: "Колєснік І.В.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
-                { time: "11:50", name: "Економічна теорія", room: "136 к.111", type: "Теорія", teacher: "Василенко Пащенко О.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
-                { time: "13:30", name: "Ділова комунікація", room: "136 к.11", type: "Семінар", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ],
-            5: [
-                { time: "8:30", name: "Економічна теорія", room: "317 к.11", type: "Практика", teacher: "Гуща І.О.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
-                { time: "10:10", name: "Транспортні засоби", room: "205 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
-                { time: "11:50", name: "Ділова комунікація", room: "354 к.11", type: "Лекція", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ]
-        };
+        // Статичний розклад прибрано: актуальні пари завантажуються тільки з Firebase.
 
         const defaultServices = [
             { name: "Google Classroom", desc: "Завдання та матеріали", icon: "🎓", link: "https://classroom.google.com" },
@@ -1838,7 +1811,9 @@
             { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
         ];
 
-        let scheduleData = defaultSchedule;
+        let scheduleData = {};
+        let cloudDataLoaded = false;
+        let cloudDataLoadError = false;
         let servicesData = defaultServices;
         let teachersData = defaultTeachers;
         let modalSelectedTeacherSubjects = [];
@@ -1856,10 +1831,12 @@
             const statusBadge = document.getElementById('sync-status');
             const currentWeek = getCurrentWeekId();
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
+                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`Firebase повернув помилку ${res.status}`);
                 const data = await res.json();
-                if (data) {
-                    if (data.schedule) scheduleData = data.schedule;
+                if (data && typeof data === 'object') {
+                    // Не підставляємо старий розклад із HTML: Firebase є єдиним джерелом пар.
+                    scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
                     if (data.services) servicesData = data.services;
                     if (Array.isArray(data.teachers)) teachersData = data.teachers;
                     if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
@@ -1868,14 +1845,18 @@
                     attendanceData = data.attendance || {};
                     storedWeekId = data.attendanceWeekId || currentWeek;
                 } else {
+                    scheduleData = {};
                     storedWeekId = currentWeek;
                 }
+                cloudDataLoadError = false;
                 statusBadge.innerText = "🟢 Синхронізовано";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (_) {
+                cloudDataLoadError = true;
                 statusBadge.innerText = "🔴 Помилка мережі";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
             }
+            cloudDataLoaded = true;
             renderAll();
         }
 
@@ -1955,6 +1936,14 @@
 
         function renderSchedule() {
             const container = document.getElementById('schedule-container');
+            if (!cloudDataLoaded) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Завантаження розкладу...</div>`;
+                return;
+            }
+            if (cloudDataLoadError) {
+                container.innerHTML = `<div class="text-center py-10 text-rose-500 font-medium text-sm">Не вдалося завантажити розклад. Перевірте з’єднання.</div>`;
+                return;
+            }
             const dayLessons = scheduleData[currentDay] || [];
             const canEdit = hasAdminRights();
 
