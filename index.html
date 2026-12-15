@@ -1275,6 +1275,81 @@
             return isSuperAdmin() || currentUser.isAdmin === true;
         }
 
+        // У Telegram Web перевіряємо, чи є в базі відповідний адміністраторський акаунт.
+        // Звичайні користувачі залишаються на публічному перегляді без вікон входу.
+        async function initTelegramAdminAuth() {
+            if (!isTelegramMiniApp || !tgUser?.id) return false;
+
+            document.getElementById('tg-badge')?.classList.remove('hidden');
+            const rawUsername = String(tgUser.username || '').replace(/^@/, '').trim();
+            const telegramId = Number(tgUser.id);
+            let matchedUser = null;
+            let matchedKey = '';
+
+            try {
+                // Основний шлях — старий спосіб порталу: Telegram username є логіном у /users.
+                if (rawUsername) {
+                    const key = sanitizeDbKey(rawUsername);
+                    const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
+                    if (response.ok) {
+                        const candidate = await response.json();
+                        if (candidate) {
+                            const linkedId = candidate.tgId ? Number(candidate.tgId) : null;
+                            const sameTelegramAccount = !linkedId || linkedId === telegramId;
+                            const isAdminAccount = candidate.isAdmin === true ||
+                                isSuperAdminNick(candidate.nickname) ||
+                                isSuperAdminNick(candidate.username) ||
+                                isSuperAdminNick(key) ||
+                                SUPER_ADMIN_TG_IDS.includes(telegramId);
+                            if (sameTelegramAccount && isAdminAccount) {
+                                matchedUser = candidate;
+                                matchedKey = key;
+                            }
+                        }
+                    }
+                }
+
+                // Резервний шлях — знайти раніше прив'язаний Telegram ID, навіть якщо username змінився.
+                if (!matchedUser) {
+                    const response = await fetch(`${FIREBASE_DB_URL}/users.json`);
+                    if (response.ok) {
+                        const users = (await response.json()) || {};
+                        const entry = Object.entries(users).find(([key, user]) => {
+                            if (!user) return false;
+                            const sameTelegramId = user.tgId && Number(user.tgId) === telegramId;
+                            const sameUsername = rawUsername && [key, user.nickname, user.username]
+                                .some(value => String(value || '').replace(/^@/, '').trim().toLowerCase() === rawUsername.toLowerCase());
+                            const isAdminAccount = user.isAdmin === true || isSuperAdminNick(user.nickname) ||
+                                isSuperAdminNick(user.username) || isSuperAdminNick(key) ||
+                                SUPER_ADMIN_TG_IDS.includes(telegramId);
+                            return Boolean((sameTelegramId || sameUsername) && isAdminAccount);
+                        });
+                        if (entry) {
+                            matchedKey = entry[0];
+                            matchedUser = entry[1];
+                        }
+                    }
+                }
+            } catch (error) {
+                console.warn('Telegram admin auto sign-in was not completed:', error);
+                return false;
+            }
+
+            // Не створюємо профіль і не авторизуємо звичайних відвідувачів автоматично.
+            if (!matchedUser) return false;
+
+            currentUser = {
+                firstname: matchedUser.firstname || 'Адміністратор',
+                lastname: matchedUser.lastname || '',
+                nickname: matchedUser.nickname || matchedKey,
+                username: matchedUser.username || rawUsername || matchedKey,
+                tgId: telegramId,
+                isAdmin: true
+            };
+            renderAll();
+            return true;
+        }
+
         function showInfoModal(msg) {
             document.getElementById('info-modal-text').innerText = msg;
             document.getElementById('info-modal').classList.remove('hidden');
@@ -1438,7 +1513,8 @@
                 statusDiv.classList.remove('flex');
             }
             if (adminEntryBtn) adminEntryBtn.classList.toggle('hidden', isAdmin);
-            if (settingsBtn) settingsBtn.classList.toggle('hidden', !isAdmin);
+            // Налаштування доступні кожному відвідувачу; перемикач частинок працює локально.
+            if (settingsBtn) settingsBtn.classList.remove('hidden');
             adminBtn.classList.toggle('hidden', !isAdmin);
             addLessonBtn.classList.toggle('hidden', !isAdmin);
             addServiceBtn.classList.toggle('hidden', !isAdmin);
@@ -1667,7 +1743,7 @@
             const statusBadge = document.getElementById('sync-status');
             statusBadge.innerText = "⏳ Збереження...";
             try {
-                await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+                const response = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1679,6 +1755,7 @@
                         attendanceWeekId: storedWeekId
                     })
                 });
+                if (!response.ok) throw new Error(`Firebase повернув помилку ${response.status}. Перевірте правила доступу бази.`);
                 statusBadge.innerText = "🟢 Оновлено для всіх";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
             } catch (_) {
@@ -1757,7 +1834,7 @@
                         ${isHidden ? '👁️ Показати' : '🙈 Сховати'}
                     </button>
                     <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
-                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">×</button>
+                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold" title="Видалити пару">🗑️</button>
                 ` : '';
 
                 const card = document.createElement('div');
@@ -1798,7 +1875,7 @@
                 const adminButtons = canEdit ? `
                     <div class="flex items-center gap-1.5 shrink-0 ml-2">
                         <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">✏️</button>
-                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm">×</button>
+                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm" title="Видалити сервіс">🗑️</button>
                     </div>
                 ` : '';
 
@@ -1829,7 +1906,9 @@
         }
 
         function editLesson(day, index) {
-            const lesson = scheduleData[day][index];
+            if (!hasAdminRights()) { openAuthModal(); return; }
+            const lesson = scheduleData[day]?.[index];
+            if (!lesson) return;
             document.getElementById('modal-title').innerText = "Редагувати пару";
             document.getElementById('edit-index').value = index;
             document.getElementById('lesson-day').value = day;
@@ -1844,7 +1923,9 @@
         function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
 
         function deleteLesson(day, index) {
+            if (!hasAdminRights()) { openAuthModal(); return; }
             openConfirmModal("Видалити цю пару для всіх?", function() {
+                if (!hasAdminRights()) return;
                 scheduleData[day].splice(index, 1);
                 saveCloudData();
                 renderSchedule();
@@ -1889,7 +1970,9 @@
         }
 
         function editService(index) {
+            if (!hasAdminRights()) { openAuthModal(); return; }
             const s = servicesData[index];
+            if (!s) return;
             document.getElementById('service-modal-title').innerText = "Редагувати сервіс";
             document.getElementById('service-edit-index').value = index;
             document.getElementById('service-name').value = s.name;
@@ -1901,7 +1984,9 @@
         function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
 
         function deleteService(index) {
+            if (!hasAdminRights()) { openAuthModal(); return; }
             openConfirmModal("Видалити цей сервіс для всіх?", function() {
+                if (!hasAdminRights()) return;
                 servicesData.splice(index, 1);
                 saveCloudData();
                 renderServices();
@@ -1930,6 +2015,7 @@
         renderAll();
         showFuflykOnEnter();
         loadCloudData();
+        initTelegramAdminAuth();
 
         setInterval(updateDateTime, 1000);
         setInterval(updateNewYearCountdown, 1000);
