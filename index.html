@@ -814,7 +814,7 @@
             <p id="confirm-text" class="text-xs text-slate-600 mb-5">Ви дійсно хочете видалити цей елемент?</p>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Видалити</button>
+                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Так, видалити</button>
             </div>
         </div>
     </div>
@@ -897,6 +897,8 @@
 
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
+        const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
+        const ADMIN_SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
         const LESSON_DURATION_MINUTES = 80;
         const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
@@ -1266,7 +1268,7 @@
 
         function isSuperAdmin() {
             if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username)) return true;
+            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username) || isSuperAdminNick(currentUser.dbKey)) return true;
             return Boolean(currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId)));
         }
 
@@ -1275,58 +1277,138 @@
             return isSuperAdmin() || currentUser.isAdmin === true;
         }
 
-        // У Telegram Web перевіряємо, чи є в базі відповідний адміністраторський акаунт.
-        // Звичайні користувачі залишаються на публічному перегляді без вікон входу.
+        function isAdminAccountRecord(user, dbKey = '') {
+            return Boolean(user && (
+                user.isAdmin === true ||
+                isSuperAdminNick(user.nickname) ||
+                isSuperAdminNick(user.username) ||
+                isSuperAdminNick(dbKey)
+            ));
+        }
+
+        function saveAdminSession(user) {
+            if (!user || !user.nickname) return;
+            try {
+                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+                    nickname: String(user.nickname),
+                    dbKey: String(user.dbKey || user.nickname),
+                    tgId: user.tgId ? Number(user.tgId) : null,
+                    savedAt: Date.now()
+                }));
+            } catch (error) {
+                console.warn('Не вдалося зберегти сесію адміністратора:', error);
+            }
+        }
+
+        function clearAdminSession() {
+            try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+        }
+
+        function setAdminSession(user, dbKey, telegramId = null) {
+            currentUser = {
+                firstname: user.firstname || 'Адміністратор',
+                lastname: user.lastname || '',
+                nickname: user.nickname || dbKey,
+                username: user.username || dbKey,
+                dbKey: dbKey,
+                tgId: user.tgId || telegramId || null,
+                isAdmin: true
+            };
+            saveAdminSession(currentUser);
+            renderAll();
+        }
+
+        async function fetchAdminRecord(dbKey) {
+            const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`Firebase не дозволив прочитати акаунт (HTTP ${response.status}).`);
+            return await response.json();
+        }
+
+        // Відновлюємо вхід після оновлення сторінки, але щоразу повторно перевіряємо права в Firebase.
+        async function restoreAdminSession() {
+            let saved;
+            try {
+                saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+            } catch (_) {
+                clearAdminSession();
+                return false;
+            }
+            if (!saved?.nickname || !saved?.savedAt || Date.now() - Number(saved.savedAt) > ADMIN_SESSION_MAX_AGE) {
+                clearAdminSession();
+                return false;
+            }
+            try {
+                const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
+                const user = await fetchAdminRecord(dbKey);
+                if (!isAdminAccountRecord(user, dbKey)) {
+                    clearAdminSession();
+                    return false;
+                }
+                const currentTelegramId = tgUser?.id ? Number(tgUser.id) : null;
+                const savedTelegramId = saved.tgId ? Number(saved.tgId) : null;
+                const linkedTelegramId = user.tgId ? Number(user.tgId) : null;
+                if ((currentTelegramId && savedTelegramId && currentTelegramId !== savedTelegramId) ||
+                    (currentTelegramId && linkedTelegramId && currentTelegramId !== linkedTelegramId)) {
+                    clearAdminSession();
+                    return false;
+                }
+                setAdminSession(user, dbKey, linkedTelegramId || savedTelegramId || currentTelegramId);
+                return true;
+            } catch (error) {
+                console.warn('Не вдалося відновити сесію адміністратора:', error);
+                return false;
+            }
+        }
+
+        // Telegram Mini App: авторизуємо лише наявний адміністраторський запис.
+        // Пошук працює за Telegram ID або за точним username/nickname акаунта.
         async function initTelegramAdminAuth() {
             if (!isTelegramMiniApp || !tgUser?.id) return false;
 
             document.getElementById('tg-badge')?.classList.remove('hidden');
             const rawUsername = String(tgUser.username || '').replace(/^@/, '').trim();
+            const normalizedUsername = rawUsername.toLowerCase();
             const telegramId = Number(tgUser.id);
             let matchedUser = null;
             let matchedKey = '';
 
             try {
-                // Основний шлях — старий спосіб порталу: Telegram username є логіном у /users.
-                if (rawUsername) {
-                    const key = sanitizeDbKey(rawUsername);
-                    const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
-                    if (response.ok) {
-                        const candidate = await response.json();
-                        if (candidate) {
-                            const linkedId = candidate.tgId ? Number(candidate.tgId) : null;
-                            const sameTelegramAccount = !linkedId || linkedId === telegramId;
-                            const isAdminAccount = candidate.isAdmin === true ||
-                                isSuperAdminNick(candidate.nickname) ||
-                                isSuperAdminNick(candidate.username) ||
-                                isSuperAdminNick(key) ||
-                                SUPER_ADMIN_TG_IDS.includes(telegramId);
-                            if (sameTelegramAccount && isAdminAccount) {
-                                matchedUser = candidate;
-                                matchedKey = key;
-                            }
-                        }
-                    }
+                const response = await fetch(`${FIREBASE_DB_URL}/users.json`, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`Firebase не дозволив перевірити Telegram-акаунт (HTTP ${response.status}).`);
+                const users = (await response.json()) || {};
+
+                const entries = Object.entries(users);
+                // Спершу довіряємо вже прив'язаному Telegram ID.
+                let match = entries.find(([key, user]) =>
+                    isAdminAccountRecord(user, key) && user.tgId && Number(user.tgId) === telegramId
+                );
+
+                // Для першого входу звіряємо Telegram username з логіном/нікнеймом адміністратора.
+                if (!match && normalizedUsername) {
+                    match = entries.find(([key, user]) => {
+                        if (!isAdminAccountRecord(user, key)) return false;
+                        const linkedId = user.tgId ? Number(user.tgId) : null;
+                        if (linkedId && linkedId !== telegramId) return false;
+                        const names = [key, user.nickname, user.username]
+                            .map(value => String(value || '').replace(/^@/, '').trim().toLowerCase());
+                        return names.includes(normalizedUsername);
+                    });
                 }
 
-                // Резервний шлях — знайти раніше прив'язаний Telegram ID, навіть якщо username змінився.
-                if (!matchedUser) {
-                    const response = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                    if (response.ok) {
-                        const users = (await response.json()) || {};
-                        const entry = Object.entries(users).find(([key, user]) => {
-                            if (!user) return false;
-                            const sameTelegramId = user.tgId && Number(user.tgId) === telegramId;
-                            const sameUsername = rawUsername && [key, user.nickname, user.username]
-                                .some(value => String(value || '').replace(/^@/, '').trim().toLowerCase() === rawUsername.toLowerCase());
-                            const isAdminAccount = user.isAdmin === true || isSuperAdminNick(user.nickname) ||
-                                isSuperAdminNick(user.username) || isSuperAdminNick(key) ||
-                                SUPER_ADMIN_TG_IDS.includes(telegramId);
-                            return Boolean((sameTelegramId || sameUsername) && isAdminAccount);
-                        });
-                        if (entry) {
-                            matchedKey = entry[0];
-                            matchedUser = entry[1];
+                if (match) {
+                    matchedKey = match[0];
+                    matchedUser = match[1];
+                    // Запам'ятовуємо прив'язку Telegram ID, щоб надалі не залежати від username.
+                    if (!matchedUser.tgId) {
+                        try {
+                            const linkResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(matchedKey)}.json`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ tgId: telegramId, telegramUsername: rawUsername || null })
+                            });
+                            if (linkResponse.ok) matchedUser.tgId = telegramId;
+                        } catch (linkError) {
+                            console.warn('Не вдалося зберегти прив’язку Telegram ID:', linkError);
                         }
                     }
                 }
@@ -1335,20 +1417,64 @@
                 return false;
             }
 
-            // Не створюємо профіль і не авторизуємо звичайних відвідувачів автоматично.
+            // Не створюємо профілі для відвідувачів і не даємо права адміністратора звичайному акаунту.
             if (!matchedUser) return false;
-
-            currentUser = {
-                firstname: matchedUser.firstname || 'Адміністратор',
-                lastname: matchedUser.lastname || '',
-                nickname: matchedUser.nickname || matchedKey,
-                username: matchedUser.username || rawUsername || matchedKey,
-                tgId: telegramId,
-                isAdmin: true
-            };
-            renderAll();
+            setAdminSession(matchedUser, matchedKey, telegramId);
             return true;
         }
+
+        async function initializeAdminAuth() {
+            const restored = await restoreAdminSession();
+            if (!restored) await initTelegramAdminAuth();
+            renderAll();
+        }
+
+        function openConfirmModal(message, callback) {
+            const modal = document.getElementById('confirm-modal');
+            const text = document.getElementById('confirm-text');
+            const yesButton = document.getElementById('confirm-yes-btn');
+            if (!modal || !text || !yesButton || typeof callback !== 'function') {
+                showInfoModal('Не вдалося відкрити підтвердження дії.');
+                return;
+            }
+            confirmCallback = callback;
+            text.textContent = message || 'Ви дійсно хочете видалити цей елемент?';
+            yesButton.disabled = false;
+            yesButton.textContent = 'Так, видалити';
+            yesButton.classList.remove('opacity-60', 'cursor-not-allowed');
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            const yesButton = document.getElementById('confirm-yes-btn');
+            modal?.classList.add('hidden');
+            confirmCallback = null;
+            if (yesButton) {
+                yesButton.disabled = false;
+                yesButton.textContent = 'Так, видалити';
+                yesButton.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', async function() {
+            if (typeof confirmCallback !== 'function') return;
+            const callback = confirmCallback;
+            confirmCallback = null;
+            this.disabled = true;
+            this.textContent = 'Видалення...';
+            this.classList.add('opacity-60', 'cursor-not-allowed');
+            document.getElementById('confirm-modal').classList.add('hidden');
+            try {
+                await callback();
+            } catch (error) {
+                showInfoModal(error?.message || 'Не вдалося виконати видалення. Перевірте з’єднання та правила Firebase.');
+            } finally {
+                this.disabled = false;
+                this.textContent = 'Так, видалити';
+                this.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        });
 
         function showInfoModal(msg) {
             document.getElementById('info-modal-text').innerText = msg;
@@ -1454,22 +1580,25 @@
                 const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`);
                 if (!response.ok) throw new Error('Помилка з’єднання з базою.');
                 const user = await response.json();
-                const allowedAdmin = user && (
-                    isSuperAdminNick(user.nickname || nickname) ||
-                    isSuperAdminNick(user.username) ||
-                    user.isAdmin === true
-                );
+                const allowedAdmin = isAdminAccountRecord(user, nickname);
                 if (!allowedAdmin || !(await verifyAdminPassword(user, password, nickname))) {
                     errorEl.classList.remove('hidden');
                     return;
                 }
-                currentUser = {
-                    firstname: user.firstname || 'Адміністратор',
-                    lastname: user.lastname || '',
-                    nickname: user.nickname || nickname,
-                    username: user.username || rawNick,
-                    isAdmin: true
-                };
+                const telegramId = user.tgId ? Number(user.tgId) : (isTelegramMiniApp && tgUser?.id ? Number(tgUser.id) : null);
+                if (isTelegramMiniApp && tgUser?.id && !user.tgId) {
+                    try {
+                        const linkResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ tgId: telegramId, telegramUsername: tgUser.username || null })
+                        });
+                        if (linkResponse.ok) user.tgId = telegramId;
+                    } catch (linkError) {
+                        console.warn('Не вдалося зберегти прив’язку Telegram ID:', linkError);
+                    }
+                }
+                setAdminSession({ ...user, nickname: user.nickname || nickname, username: user.username || rawNick }, nickname, telegramId);
                 renderAll();
                 closeAuthModal();
                 document.getElementById('login-password').value = '';
@@ -1486,6 +1615,7 @@
 
         function logoutUser() {
             currentUser = null;
+            clearAdminSession();
             pendingAction = null;
             closeAdminPanel();
             closeAuthModal();
@@ -1613,32 +1743,43 @@
 
         async function cleanupNonAdminAccounts() {
             if (!isSuperAdmin()) return;
-            openConfirmModal('Видалити всі акаунти без прав адміністратора? Облікові записи Ivan та Ivan4ik100 і всі інші акаунти з isAdmin=true будуть збережені. Цю дію не можна скасувати.', async function() {
-                try {
-                    const response = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                    if (!response.ok) throw new Error('Не вдалося прочитати базу акаунтів.');
-                    const usersObject = (await response.json()) || {};
-                    const removableKeys = Object.entries(usersObject)
-                        .filter(([key, user]) => user && !(user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key)))
-                        .map(([key]) => key);
-                    for (const key of removableKeys) {
-                        const deleteResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, { method: 'DELETE' });
-                        if (!deleteResponse.ok) throw new Error(`Не вдалося видалити акаунт ${key}.`);
-                    }
-                    await loadUsersForAdmin();
-                    showInfoModal(`Очищення завершено. Видалено звичайних акаунтів: ${removableKeys.length}.`);
-                } catch (error) {
-                    showInfoModal(error?.message || 'Не вдалося очистити список акаунтів.');
+            openConfirmModal('Ви справді хочете видалити всі звичайні акаунти? Акаунти Ivan та Ivan4ik100 і всі інші записи з isAdmin=true залишаться. Дію не можна скасувати.', async function() {
+                const response = await fetch(`${FIREBASE_DB_URL}/users.json`, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`Не вдалося прочитати акаунти з Firebase (HTTP ${response.status}).`);
+                const usersObject = (await response.json()) || {};
+                const removableKeys = Object.entries(usersObject)
+                    .filter(([key, user]) => user && !isAdminAccountRecord(user, key))
+                    .map(([key]) => key);
+
+                if (!removableKeys.length) {
+                    showInfoModal('Звичайних акаунтів не знайдено. Адміністратори залишилися без змін.');
+                    return;
                 }
+
+                let deletedCount = 0;
+                for (const key of removableKeys) {
+                    const deleteResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+                        method: 'DELETE'
+                    });
+                    if (!deleteResponse.ok) {
+                        throw new Error(`Firebase не дозволив видалити акаунт «${key}» (HTTP ${deleteResponse.status}). Видалено до помилки: ${deletedCount}. Перевірте правила доступу Realtime Database.`);
+                    }
+                    deletedCount += 1;
+                }
+                await loadUsersForAdmin();
+                showInfoModal(`Готово! Видалено звичайних акаунтів: ${deletedCount}. Усі адміністратори залишилися в системі.`);
             });
         }
 
         function deleteUserAccount(nickname) {
             if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
-            openConfirmModal(`Видалити адміністратора ${nickname}?`, async function() {
-                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, { method: 'DELETE' });
-                if (!response.ok) { showInfoModal('Не вдалося видалити адміністратора.'); return; }
-                loadUsersForAdmin();
+            openConfirmModal(`Ви справді хочете видалити адміністратора «${nickname}»?`, async function() {
+                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
+                    method: 'DELETE'
+                });
+                if (!response.ok) throw new Error(`Не вдалося видалити адміністратора (HTTP ${response.status}). Перевірте правила Firebase.`);
+                await loadUsersForAdmin();
+                showInfoModal(`Акаунт «${nickname}» видалено.`);
             });
         }
 
@@ -1739,7 +1880,7 @@
         }
 
         async function saveCloudData() {
-            if (!hasAdminRights()) return;
+            if (!hasAdminRights()) return false;
             const statusBadge = document.getElementById('sync-status');
             statusBadge.innerText = "⏳ Збереження...";
             try {
@@ -1758,9 +1899,12 @@
                 if (!response.ok) throw new Error(`Firebase повернув помилку ${response.status}. Перевірте правила доступу бази.`);
                 statusBadge.innerText = "🟢 Оновлено для всіх";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
-            } catch (_) {
+                return true;
+            } catch (error) {
+                console.error('Не вдалося зберегти портал:', error);
                 statusBadge.innerText = "🔴 Помилка збереження";
                 statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
+                return false;
             }
         }
 
@@ -1924,11 +2068,20 @@
 
         function deleteLesson(day, index) {
             if (!hasAdminRights()) { openAuthModal(); return; }
-            openConfirmModal("Видалити цю пару для всіх?", function() {
-                if (!hasAdminRights()) return;
+            const lesson = scheduleData[day]?.[index];
+            if (!lesson) return;
+            openConfirmModal(`Ви справді хочете видалити пару «${lesson.name}» для всіх?`, async function() {
+                if (!hasAdminRights()) throw new Error('Потрібно увійти як адміністратор.');
+                const previous = [...(scheduleData[day] || [])];
                 scheduleData[day].splice(index, 1);
-                saveCloudData();
                 renderSchedule();
+                const saved = await saveCloudData();
+                if (!saved) {
+                    scheduleData[day] = previous;
+                    renderSchedule();
+                    throw new Error('Пару не видалено: Firebase не зберіг зміни. Перевірте правила доступу бази.');
+                }
+                showInfoModal('Пару успішно видалено для всіх відвідувачів.');
             });
         }
 
@@ -1985,11 +2138,20 @@
 
         function deleteService(index) {
             if (!hasAdminRights()) { openAuthModal(); return; }
-            openConfirmModal("Видалити цей сервіс для всіх?", function() {
-                if (!hasAdminRights()) return;
+            const service = servicesData[index];
+            if (!service) return;
+            openConfirmModal(`Ви справді хочете видалити сервіс «${service.name}» для всіх?`, async function() {
+                if (!hasAdminRights()) throw new Error('Потрібно увійти як адміністратор.');
+                const previous = [...servicesData];
                 servicesData.splice(index, 1);
-                saveCloudData();
                 renderServices();
+                const saved = await saveCloudData();
+                if (!saved) {
+                    servicesData = previous;
+                    renderServices();
+                    throw new Error('Сервіс не видалено: Firebase не зберіг зміни. Перевірте правила доступу бази.');
+                }
+                showInfoModal('Швидкий сервіс успішно видалено для всіх відвідувачів.');
             });
         }
 
@@ -2015,7 +2177,7 @@
         renderAll();
         showFuflykOnEnter();
         loadCloudData();
-        initTelegramAdminAuth();
+        initializeAdminAuth();
 
         setInterval(updateDateTime, 1000);
         setInterval(updateNewYearCountdown, 1000);
