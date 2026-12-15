@@ -2628,6 +2628,10 @@
         }
 
         async function loadCloudData(silent = false) {
+            if (isSavingCloud || hasPendingSave) {
+                await saveQueuePromise;
+                return;
+            }
             if (!silent) updateSyncBadge("Синхронізація...", 'syncing');
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/portalData.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -2675,31 +2679,50 @@
             }
         }
 
+        let saveQueuePromise = Promise.resolve();
+        let hasPendingSave = false;
+
+        async function writePortalDataToCloud() {
+            const payload = {
+                schedule: scheduleData,
+                archivedSchedule: archivedSchedule,
+                services: servicesData,
+                attendance: attendanceData,
+                weekId: storedWeekId,
+                season: currentSeason,
+                updatedAt: Date.now()
+            };
+            const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Save failed');
+        }
+
         async function saveCloudData() {
-            if (isSavingCloud) return;
+            hasPendingSave = true;
             isSavingCloud = true;
             updateSyncBadge("Збереження...", 'syncing');
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        schedule: scheduleData,
-                        archivedSchedule: archivedSchedule,
-                        services: servicesData,
-                        attendance: attendanceData,
-                        weekId: storedWeekId,
-                        season: currentSeason,
-                        updatedAt: Date.now()
-                    })
-                });
-                if (!res.ok) throw new Error('Save failed');
-                updateSyncBadge("Синхронізовано", 'ok');
-            } catch (_) {
-                updateSyncBadge("Помилка синхронізації", 'error');
-            } finally {
-                isSavingCloud = false;
-            }
+
+            saveQueuePromise = saveQueuePromise.then(async () => {
+                if (!hasPendingSave) return;
+                hasPendingSave = false;
+                try {
+                    await writePortalDataToCloud();
+                    if (!hasPendingSave) {
+                        updateSyncBadge("Синхронізовано", 'ok');
+                    }
+                } catch (_) {
+                    updateSyncBadge("Помилка синхронізації", 'error');
+                } finally {
+                    if (!hasPendingSave) {
+                        isSavingCloud = false;
+                    }
+                }
+            });
+
+            return saveQueuePromise;
         }
 
         const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
@@ -2864,11 +2887,15 @@
         function deleteLesson(day, index) {
             checkAdminAndDo(() => {
                 openConfirmModal("Ви дійсно хочете видалити цю пару з розкладу?", async function() {
+                    if (!Array.isArray(scheduleData[day]) || !scheduleData[day][index]) return;
+                    const removed = scheduleData[day][index];
+                    const removedAttendanceKey = `${day}_${index}_${removed.name}`;
                     scheduleData[day].splice(index, 1);
-                    await saveCloudData();
+                    delete attendanceData[removedAttendanceKey];
                     renderSchedule();
                     renderAttendanceSection();
                     renderInlineJournal();
+                    await saveCloudData();
                 });
             });
         }
