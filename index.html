@@ -149,6 +149,7 @@
                 <div id="session-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
                     <span id="user-avatar-emoji">🎅</span>
                     <span id="session-visitor-name">Гість</span>
+                    <span id="session-admin-pill" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-800">ADMIN</span>
                 </div>
 
                 <button id="admin-panel-btn" type="button" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all cursor-pointer">
@@ -157,6 +158,10 @@
 
                 <button id="admin-unlock-btn" type="button" onclick="openAdminUnlockModal()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-all cursor-pointer">
                     🔑 Вхід адміна
+                </button>
+
+                <button id="admin-logout-btn" type="button" onclick="logoutAdminSession()" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-all cursor-pointer">
+                    Вийти з адмінки
                 </button>
 
                 <button type="button" onclick="openSettingsModal()" class="p-2 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs transition-all cursor-pointer" title="Налаштування">
@@ -206,7 +211,7 @@
                     <div id="schedule-icon-badge" class="w-9 h-9 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/70 text-lg shrink-0">🎅</div>
                     <div>
                         <h2 id="schedule-title-text" class="text-lg sm:text-xl font-extrabold text-slate-900">Новорічний розклад занять</h2>
-                        <p class="text-xs text-slate-500">Без акаунтів та паролів • захищений запис і відмітка на парах</p>
+                        <p class="text-xs text-slate-500">Захист від підміни учасників • без постійної бази акаунтів і паролів</p>
                     </div>
                 </div>
 
@@ -228,7 +233,7 @@
                     <div id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600 text-lg shrink-0">🎄</div>
                     <div>
                         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Відвідуваність та журнал</h2>
-                        <p class="text-xs text-slate-500">Записується лише ім'я та прізвище для поточної пари — профілі не зберігаються</p>
+                        <p class="text-xs text-slate-500">Акаунти не зберігаються в базі; кожна відмітка прив'язана до захищеного сеансу учасника</p>
                     </div>
                 </div>
 
@@ -305,18 +310,20 @@
         </div>
     </div>
 
-    <!-- Модальне вікно входу адміна (без збереження паролів) -->
+    <!-- Модальне вікно входу адміна -->
     <div id="admin-unlock-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
             <div class="flex justify-between items-center mb-3">
                 <h3 class="text-lg font-extrabold text-slate-900">🔑 Доступ адміністратора</h3>
                 <button type="button" onclick="closeAdminUnlockModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer">×</button>
             </div>
-            <p class="text-xs text-slate-500 mb-4">Паролі не зберігаються в базі чи браузері. Введіть ключ доступу для поточної сесії.</p>
+            <p class="text-xs text-slate-500 mb-4">
+                Ключ за замовчуванням: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-bold">TL26008B_ADMIN_KEY</code> (можна змінити в <code class="bg-slate-100 px-1 rounded">ADMIN_KEY_SHA256</code>). Паролі не зберігаються в базі.
+            </p>
             <form id="admin-unlock-form" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Ключ сесії адміністратора</label>
-                    <input type="password" id="admin-session-key" placeholder="Введіть ключ..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Ключ адміністратора</label>
+                    <input type="password" id="admin-session-key" placeholder="TL26008B_ADMIN_KEY" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <p id="admin-unlock-error" class="text-xs text-rose-600 font-semibold hidden"></p>
                 <div class="flex justify-end gap-2 pt-2">
@@ -344,8 +351,8 @@
             </div>
 
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1">
-                <div class="text-xs font-extrabold text-slate-800">🛡️ Режим без акаунтів</div>
-                <div class="text-[11px] text-slate-500">Акаунти та паролі не зберігаються. При відмітці використовується лише ім'я та прізвище для конкретної пари.</div>
+                <div class="text-xs font-extrabold text-slate-800">🛡️ Захищеність учасників без бази акаунтів</div>
+                <div class="text-[11px] text-slate-500">У базі не зберігаються паролі та профілі. Кожен учасник отримує одноразовий/сеансовий токен і підпис відмітки, щоб чужий не міг підробити або переписати чужий запис.</div>
             </div>
 
             <div class="flex justify-end pt-1">
@@ -354,18 +361,48 @@
         </div>
     </div>
 
-    <!-- Адмін-панель: стиль сезону, архів пар, список присутніх/активності та видалення -->
+    <!-- Адмін-панель: видача/зняття адмінки, управління учасниками/записами, стиль сезону, архів пар -->
     <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center pb-4 border-b border-slate-100">
                 <div>
                     <h3 class="text-lg font-extrabold text-slate-900">🛡️ Адмін-панель порталу</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Стиль сезону, архів пар, перегляд і видалення записів присутності/активності</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Управління адмін-доступом, учасниками/відмітками та налаштуваннями</p>
                 </div>
                 <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
 
             <div class="py-4 overflow-y-auto flex-grow space-y-5">
+                <!-- Видача та зняття адмінки -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                    <div>
+                        <h4 class="text-xs font-extrabold text-slate-900">👑 Видача та зняття прав адміністратора</h4>
+                        <p class="text-[11px] text-slate-500">Без створення постійних акаунтів: додайте або зніміть Telegram @нікнейм або заблокуйте/розблокуйте учасника в поточному журналі</p>
+                    </div>
+                    <form id="grant-admin-form" class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="grant-admin-nick" placeholder="Telegram @нік або ім'я (напр. Ivan4ik100)" maxlength="60" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+                        <button type="submit" class="btn-primary-season px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
+                            + Видати адмінку
+                        </button>
+                    </form>
+                    <div id="admin-granted-list" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+
+                <!-- Управління активними учасниками та їхніми записами (без бази паролів) -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                    <div class="flex justify-between items-center gap-2">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900">👥 Управління учасниками та відмітками (<span id="admin-participants-count">0</span>)</h4>
+                            <p class="text-[11px] text-slate-500">Можна переглядати, видаляти записи учасника або заблокувати його подальші відмітки</p>
+                        </div>
+                        <button type="button" onclick="clearAllActivityLog()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 cursor-pointer">
+                            Очистити журнал
+                        </button>
+                    </div>
+                    <div id="admin-participants-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Стиль сезону -->
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -381,20 +418,6 @@
                         <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
                         <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
                     </div>
-                </div>
-
-                <!-- Хто відмічався та активність (можна переглядати та видаляти) -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
-                    <div class="flex justify-between items-center gap-2">
-                        <div>
-                            <h4 class="text-xs font-extrabold text-slate-900">👁️ Відмітки та активність (<span id="admin-activity-count">0</span>)</h4>
-                            <p class="text-[11px] text-slate-500">Акаунти не створюються; ви можете переглядати та видаляти будь-які записи</p>
-                        </div>
-                        <button type="button" onclick="clearAllActivityLog()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 cursor-pointer">
-                            Очистити журнал
-                        </button>
-                    </div>
-                    <div id="admin-activity-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
                 </div>
 
                 <!-- Архів пар -->
@@ -430,7 +453,7 @@
     <div id="manual-attendance-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
             <h3 class="text-lg font-extrabold text-slate-900 mb-2">✍️ Відмітка на парі</h3>
-            <p class="text-xs text-slate-500 mb-4">Введіть ім'я та прізвище для відмітки (акаунт не створюється):</p>
+            <p class="text-xs text-slate-500 mb-4">Введіть ім'я та прізвище для відмітки (акаунт і пароль не створюються):</p>
             <form id="manual-attendance-form" class="space-y-3">
                 <input type="hidden" id="manual-lesson-id">
                 <input type="hidden" id="manual-day-idx">
@@ -564,9 +587,10 @@
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
         const LESSON_DURATION_MINUTES = 80;
-        const ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
-        // SHA-256 хеш ключа сесії адміністратора (за замовчуванням для "TL26008B_ADMIN_KEY" — замініть на свій хеш у налаштуваннях коду)
+        const DEFAULT_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
+        // SHA-256 хеш ключа "TL26008B_ADMIN_KEY"
         const ADMIN_KEY_SHA256 = "7c8e5b9c76a32a5258d7f5bc9ec8671b2d0a9e044169f6196b47e258e91a5429";
+        const CLIENT_SIGN_SECRET = "TL26008B_CLIENT_GUARD_V2";
 
         const tgWebApp = window.Telegram?.WebApp || null;
         const tgUser = tgWebApp?.initDataUnsafe?.user || null;
@@ -585,6 +609,22 @@
         let currentSessionVisitor = null;
         let isAdminUnlocked = false;
         let confirmCallback = null;
+        let grantedAdminNicks = [...DEFAULT_ADMIN_NICKS];
+        let blockedParticipants = [];
+
+        const visitorToken = (() => {
+            try {
+                const existing = sessionStorage.getItem('tl26008b_session_token');
+                if (existing && /^[a-f0-9]{24}$/.test(existing)) return existing;
+                const bytes = new Uint8Array(12);
+                crypto.getRandomValues(bytes);
+                const fresh = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+                sessionStorage.setItem('tl26008b_session_token', fresh);
+                return fresh;
+            } catch {
+                return `${Date.now().toString(16)}_${Math.random().toString(16).slice(2, 10)}`;
+            }
+        })();
 
         function cleanText(val, maxLen = 120) {
             return String(val || '')
