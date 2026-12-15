@@ -171,7 +171,6 @@
         }
         body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
 
-        /* === ФУФЛИК (ДЕТАЛЬНИЙ МАСКОТ) === */
         #fuflyk-widget {
             position: fixed;
             right: 14px;
@@ -474,7 +473,6 @@
 
     <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-6">
-            <!-- РОЗКЛАД -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -491,7 +489,6 @@
                 <div id="schedule-container" class="space-y-3.5"></div>
             </div>
 
-            <!-- ВІДМІЧАННЯ + ВБУДОВАНИЙ ЖУРНАЛ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <div>
@@ -522,7 +519,6 @@
                 </div>
             </div>
 
-            <!-- ШВИДКІ СЕРВІСИ -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
@@ -536,7 +532,6 @@
             </div>
         </div>
 
-        <!-- ПРАВА КОЛОНКА: ВИКЛАДАЧІ (ТІЛЬКИ ДЛЯ АВТОРИЗОВАНИХ) -->
         <div class="space-y-6">
             <div id="teachers-section-card" class="hidden bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                 <div class="flex justify-between items-center gap-2 mb-3">
@@ -581,10 +576,8 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- М'яка тінь знизу -->
                     <ellipse cx="60" cy="119" rx="26" ry="4.5" fill="rgba(15, 23, 42, 0.16)"/>
 
-                    <!-- Лапки-ніжки -->
                     <g id="fuflyk-feet">
                         <ellipse cx="46" cy="113" rx="11" ry="6" fill="#0369a1"/>
                         <ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
@@ -599,26 +592,21 @@
                         <circle cx="79" cy="112" r="1.4" fill="#bae6fd"/>
                     </g>
 
-                    <!-- Ліва ручка (махає!) -->
                     <g class="fuflyk-arm-left">
                         <path d="M37 76 C22 68, 14 55, 19 46 C23 39, 32 43, 35 53 L41 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <!-- Долонька та пальчики -->
                         <circle cx="22" cy="49" r="6.5" fill="#7dd3fc"/>
                         <circle cx="17" cy="45" r="2.2" fill="#bae6fd"/>
                         <circle cx="21" cy="42.5" r="2.2" fill="#bae6fd"/>
                         <circle cx="25.5" cy="43.5" r="2.2" fill="#bae6fd"/>
-                        <!-- Подушечка лапки -->
                         <ellipse cx="22.5" cy="50" rx="3" ry="2.3" fill="#fda4af"/>
                     </g>
 
-                    <!-- Права ручка -->
                     <g class="fuflyk-arm-right">
                         <path d="M83 76 C97 71, 104 61, 100 53 C96 47, 88 50, 85 59 L79 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
                         <circle cx="97" cy="56" r="6" fill="#7dd3fc"/>
                         <ellipse cx="96.5" cy="56.5" rx="2.7" ry="2" fill="#fda4af"/>
                     </g>
 
-                    <!-- Вушка -->
                     <g class="fuflyk-ear-left">
                         <path d="M37 36 C26 18, 33 8, 46 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
                         <path d="M38 33 C31 21, 35 15, 43 25 Z" fill="#fda4af"/>
@@ -628,35 +616,28 @@
                         <path d="M82 33 C89 21, 85 15, 77 25 Z" fill="#fda4af"/>
                     </g>
 
-                    <!-- Чубчик на маківці -->
                     <g class="fuflyk-tuft">
                         <path d="M54 25 C53 15, 60 11, 61 21 C64 13, 70 15, 66 25 Z" fill="#fde047" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>
                     </g>
 
-                    <!-- Пухнастий тулуб / голова -->
                     <path d="M60 23 C82 23, 93 38, 93 64 C93 92, 81 110, 60 110 C39 110, 27 92, 27 64 C27 38, 38 23, 60 23 Z"
                           fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.8"/>
 
-                    <!-- Пухнасті щічки по боках -->
                     <path d="M27 56 L21 59 L27 63 L22 67 L28 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
                     <path d="M93 56 L99 59 L93 63 L98 67 L92 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
 
-                    <!-- Світлий животик -->
                     <ellipse cx="60" cy="89" rx="20" ry="16" fill="url(#fuflykBellyGrad)"/>
 
-                    <!-- Затишний шарфик -->
                     <path d="M35 72 Q60 80 85 72 Q87 77 83 80 Q60 88 37 80 Q33 77 35 72 Z" fill="url(#fuflykScarfGrad)"/>
                     <path d="M68 78 L75 93 L66 95 L62 80 Z" fill="#f43f5e"/>
                     <line x1="69" y1="84" x2="73" y2="83" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
                     <line x1="70" y1="89" x2="74" y2="88" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
 
-                    <!-- Бровки (змінюються від емоції) -->
                     <g id="fuflyk-brows">
                         <path id="fuflyk-brow-l" d="M40 43 Q46 39 52 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
                         <path id="fuflyk-brow-r" d="M68 43 Q74 39 80 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
                     </g>
 
-                    <!-- Очі: Звичайні / Щасливі / Підморгування / Здивовані -->
                     <g id="fuflyk-eyes-normal" class="fuflyk-eyes-group">
                         <circle cx="46" cy="53" r="7.5" fill="#ffffff"/>
                         <circle cx="46.8" cy="53" r="5" fill="#0f172a"/>
@@ -686,15 +667,12 @@
                         <path d="M74 58 C74 58 66 53 66 48.5 C66 46 68.5 44.5 71 46.5 C72.5 47.7 74 49.5 74 49.5 C74 49.5 75.5 47.7 77 46.5 C79.5 44.5 82 46 82 48.5 C82 53 74 58 74 58 Z" fill="#f43f5e"/>
                     </g>
 
-                    <!-- Рум'янець на щічках -->
                     <ellipse cx="36" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
                     <ellipse cx="84" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
 
-                    <!-- Носик -->
                     <ellipse cx="60" cy="58" rx="3.2" ry="2.2" fill="#0f172a"/>
                     <circle cx="59" cy="57.3" r="0.9" fill="#ffffff"/>
 
-                    <!-- Ротик (різні емоції) -->
                     <g id="fuflyk-mouth-smile">
                         <path d="M51 63 Q60 71 69 63" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
                     </g>
@@ -710,7 +688,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО ДОДАВАННЯ / РЕДАГУВАННЯ ВИКЛАДАЧА -->
     <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
@@ -836,7 +813,7 @@
     </div>
 
     <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">⚙️ Налаштування</h3>
                 <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
@@ -859,6 +836,17 @@
                 </div>
                 <button type="button" onclick="closeSettingsModal(); openTgProfileModal(true);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shrink-0">
                     Змінити
+                </button>
+            </div>
+
+            <!-- ОЧИСТИТИ ПАРИ В АРХІВ -->
+            <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200/80 flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold text-rose-900">🧹 Очистити пари</div>
+                    <div class="text-[11px] text-rose-700/80">Переносить усі пари в архів (повернути може лише адмін)</div>
+                </div>
+                <button type="button" onclick="settingsClearScheduleToArchive()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shrink-0">
+                    Очистити пари
                 </button>
             </div>
 
@@ -904,7 +892,7 @@
             <div class="flex justify-between items-center pb-4 border-b border-slate-100">
                 <div>
                     <h3 class="text-lg font-extrabold text-slate-900">🛡️ Адмін-панель порталу</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Стиль сезону, права користувачів та відвідуваність</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Стиль сезону, архів пар, права користувачів та відвідуваність</p>
                 </div>
                 <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
             </div>
@@ -924,6 +912,20 @@
                         <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
                         <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
                     </div>
+                </div>
+
+                <!-- АРХІВ ПАР (ТІЛЬКИ У АДМІНА) -->
+                <div id="admin-archive-section" class="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-amber-950">📦 Архів пар (тільки для адміна)</h4>
+                            <p class="text-[11px] text-amber-800/80">Можна повернути окрему пару або всі пари назад у розклад</p>
+                        </div>
+                        <button type="button" onclick="restoreAllArchivedLessons()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">
+                            ↩️ Повернути всі
+                        </button>
+                    </div>
+                    <div id="admin-archive-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
                 </div>
 
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
@@ -1156,43 +1158,12 @@
             } catch (_) {}
         }
 
-        // === ФУФЛИК (ЕМОЦІЇ ТА АНІМАЦІЯ) ===
         const fuflykStates = [
-            {
-                text: "Привіт, я фуфлик! 👋",
-                eyes: "normal",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#38bdf8"
-            },
-            {
-                text: "Ура! Радий тебе бачити! 😄✨",
-                eyes: "happy",
-                mouth: "laugh",
-                moodClass: "mood-happy",
-                borderColor: "#fbbf24"
-            },
-            {
-                text: "Не забудь відмітитись на парі! 😉✅",
-                eyes: "wink",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#34d399"
-            },
-            {
-                text: "Ого, ти сьогодні суперпродуктивний! 😮🔥",
-                eyes: "normal",
-                mouth: "wow",
-                moodClass: "mood-happy",
-                borderColor: "#fb923c"
-            },
-            {
-                text: "ТЛ-26008Б — найкраща група! 💖🐾",
-                eyes: "love",
-                mouth: "laugh",
-                moodClass: "mood-love",
-                borderColor: "#f43f5e"
-            }
+            { text: "Привіт, я фуфлик! 👋", eyes: "normal", mouth: "smile", moodClass: "mood-wave", borderColor: "#38bdf8" },
+            { text: "Ура! Радий тебе бачити! 😄✨", eyes: "happy", mouth: "laugh", moodClass: "mood-happy", borderColor: "#fbbf24" },
+            { text: "Не забудь відмітитись на парі! 😉✅", eyes: "wink", mouth: "smile", moodClass: "mood-wave", borderColor: "#34d399" },
+            { text: "Ого, ти сьогодні суперпродуктивний! 😮🔥", eyes: "normal", mouth: "wow", moodClass: "mood-happy", borderColor: "#fb923c" },
+            { text: "ТЛ-26008Б — найкраща група! 💖🐾", eyes: "love", mouth: "laugh", moodClass: "mood-love", borderColor: "#f43f5e" }
         ];
         let fuflykStateIdx = 0;
 
@@ -1259,7 +1230,9 @@
         }
 
         function isSuperAdminNick(nick) {
-            return SUPER_ADMIN_NICKS.includes(String(nick || '').replace(/^@/, '').trim());
+            const normalized = String(nick || '').replace(/^@/, '').trim().toLowerCase();
+            if (!normalized) return false;
+            return SUPER_ADMIN_NICKS.some(n => n.toLowerCase() === normalized);
         }
 
         function formatUsernameDisplay(user) {
@@ -1416,8 +1389,8 @@
                 cancelBtn.classList.remove('hidden');
             } else {
                 titleEl.innerText = "Вкажіть Ім'я та Прізвище";
-                firstInput.value = '';
-                lastInput.value = '';
+                firstInput.value = tgUser?.first_name || '';
+                lastInput.value = tgUser?.last_name || '';
                 unameInput.value = tgPendingUsername ? `@${tgPendingUsername}` : '';
                 cancelBtn.classList.add('hidden');
             }
@@ -1437,7 +1410,7 @@
 
             const userKey = cleanUsername
                 ? sanitizeDbKey(cleanUsername)
-                : (currentUser ? sanitizeDbKey(currentUser.nickname) : (tgPendingUserKey || `user_${Date.now()}`));
+                : (currentUser ? sanitizeDbKey(currentUser.nickname) : (tgPendingUserKey || (tgUser?.id ? `tg_${tgUser.id}` : `user_${Date.now()}`)));
 
             const isAdminFlag = currentUser
                 ? (hasAdminRights() || isSuperAdminNick(cleanUsername) || isSuperAdminNick(userKey))
@@ -1448,7 +1421,7 @@
                 lastname,
                 nickname: userKey,
                 username: cleanUsername,
-                tgId: tgUser ? tgUser.id : (currentUser ? currentUser.tgId : null),
+                tgId: tgUser ? Number(tgUser.id) : (currentUser ? currentUser.tgId : null),
                 isAdmin: isAdminFlag,
                 authProvider: isTelegramMiniApp ? 'telegram' : 'web',
                 profileCompleted: true
@@ -1714,42 +1687,118 @@
             }
 
             const rawUsername = tgUser?.username ? String(tgUser.username).replace(/^@/, '').trim() : '';
-            const tgKey = rawUsername
-                ? sanitizeDbKey(rawUsername)
-                : (currentUser?.nickname ? sanitizeDbKey(currentUser.nickname) : null);
+            const tgIdNum = tgUser?.id ? Number(tgUser.id) : null;
+            const candidateKeys = [];
+            if (rawUsername) candidateKeys.push(sanitizeDbKey(rawUsername));
+            if (tgIdNum) candidateKeys.push(`tg_${tgIdNum}`);
+            if (currentUser?.nickname) candidateKeys.push(sanitizeDbKey(currentUser.nickname));
 
-            const isOwner = Boolean(tgUser && SUPER_ADMIN_TG_IDS.includes(Number(tgUser.id))) || isSuperAdminNick(rawUsername);
+            const isOwner = Boolean(tgIdNum && SUPER_ADMIN_TG_IDS.includes(tgIdNum)) || isSuperAdminNick(rawUsername);
 
-            tgPendingUserKey = tgKey;
+            tgPendingUserKey = candidateKeys[0] || null;
             tgPendingUsername = rawUsername;
             tgPendingIsOwner = isOwner;
 
-            if (tgKey) {
-                try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/users/${tgKey}.json`);
-                    const existing = await res.json();
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+                const rawUsers = (await res.json()) || {};
 
-                    if (existing?.firstname && existing?.lastname && existing.profileCompleted !== false) {
-                        currentUser = {
-                            lastname: existing.lastname,
-                            firstname: existing.firstname,
-                            nickname: existing.nickname || tgKey,
-                            username: existing.username || rawUsername,
-                            tgId: tgUser ? tgUser.id : (existing.tgId || null),
-                            isAdmin: isOwner || isSuperAdminNick(existing.nickname) || isSuperAdminNick(existing.username) || existing.isAdmin === true
+                let matchedUser = null;
+                let matchedKey = null;
+
+                for (const key of candidateKeys) {
+                    if (key && rawUsers[key]) {
+                        matchedUser = rawUsers[key];
+                        matchedKey = key;
+                        break;
+                    }
+                }
+
+                if (!matchedUser && (tgIdNum || rawUsername)) {
+                    for (const [key, u] of Object.entries(rawUsers)) {
+                        if (!u || typeof u !== 'object') continue;
+                        const sameTgId = tgIdNum && u.tgId && Number(u.tgId) === tgIdNum;
+                        const sameUname = rawUsername && (
+                            String(u.username || '').replace(/^@/, '').trim().toLowerCase() === rawUsername.toLowerCase() ||
+                            String(u.nickname || '').replace(/^@/, '').trim().toLowerCase() === rawUsername.toLowerCase()
+                        );
+                        if (sameTgId || sameUname) {
+                            matchedUser = u;
+                            matchedKey = u.nickname || key;
+                            break;
+                        }
+                    }
+                }
+
+                if (matchedUser) {
+                    const userKey = sanitizeDbKey(matchedUser.nickname || matchedKey || tgPendingUserKey);
+                    const adminFlag = isOwner || isSuperAdminNick(matchedUser.nickname) || isSuperAdminNick(matchedUser.username) || matchedUser.isAdmin === true;
+
+                    currentUser = {
+                        lastname: matchedUser.lastname || tgUser?.last_name || '',
+                        firstname: matchedUser.firstname || tgUser?.first_name || rawUsername || 'Користувач',
+                        nickname: userKey,
+                        username: matchedUser.username || rawUsername,
+                        tgId: tgIdNum || matchedUser.tgId || null,
+                        isAdmin: adminFlag
+                    };
+
+                    if (!matchedUser.tgId && tgIdNum) {
+                        await fetch(`${FIREBASE_DB_URL}/users/${userKey}/tgId.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(tgIdNum)
+                        });
+                    }
+
+                    localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                    renderAll();
+                    return;
+                }
+
+                if (isTelegramMiniApp && tgUser) {
+                    const autoFirst = (tgUser.first_name || '').trim();
+                    const autoLast = (tgUser.last_name || '').trim();
+                    const userKey = sanitizeDbKey(rawUsername || `tg_${tgIdNum}`);
+
+                    if (autoFirst || autoLast) {
+                        const newTgUser = {
+                            firstname: autoFirst || rawUsername || `TG ${tgIdNum}`,
+                            lastname: autoLast || '',
+                            nickname: userKey,
+                            username: rawUsername,
+                            tgId: tgIdNum,
+                            isAdmin: isOwner,
+                            authProvider: 'telegram',
+                            profileCompleted: true
                         };
+                        await fetch(`${FIREBASE_DB_URL}/users/${userKey}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(newTgUser)
+                        });
+                        currentUser = newTgUser;
                         localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                         renderAll();
                         return;
                     }
-                } catch (_) {}
-            }
 
-            if (isTelegramMiniApp) {
-                currentUser = null;
-                localStorage.removeItem('tl_current_user');
-                renderAll();
-                openTgProfileModal(false);
+                    openTgProfileModal(false);
+                }
+            } catch (_) {
+                if (isTelegramMiniApp && tgUser) {
+                    const userKey = sanitizeDbKey(rawUsername || `tg_${tgIdNum}`);
+                    currentUser = {
+                        firstname: tgUser.first_name || rawUsername || `TG ${tgIdNum}`,
+                        lastname: tgUser.last_name || '',
+                        nickname: userKey,
+                        username: rawUsername,
+                        tgId: tgIdNum,
+                        isAdmin: isOwner
+                    };
+                    localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
+                    renderAll();
+                }
             }
         }
 
@@ -1840,11 +1889,11 @@
                 const user = await res.json();
                 if (user && user.password === password) {
                     currentUser = {
-                        firstname: user.firstname,
-                        lastname: user.lastname,
-                        nickname: user.nickname,
+                        firstname: user.firstname || '',
+                        lastname: user.lastname || '',
+                        nickname: user.nickname || nickname,
                         username: user.username || rawNick,
-                        isAdmin: isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || user.isAdmin === true
+                        isAdmin: isSuperAdminNick(user.nickname || nickname) || isSuperAdminNick(user.username || rawNick) || user.isAdmin === true
                     };
                     localStorage.setItem('tl_current_user', JSON.stringify(currentUser));
                     renderAll();
@@ -1860,7 +1909,7 @@
         async function syncCurrentUserRights() {
             if (!currentUser?.nickname) return;
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/users/${currentUser.nickname}.json`);
+                const res = await fetch(`${FIREBASE_DB_URL}/users/${sanitizeDbKey(currentUser.nickname)}.json`);
                 const user = await res.json();
                 if (!user) return;
                 currentUser.isAdmin = isSuperAdmin() || (user.isAdmin === true);
@@ -1921,6 +1970,7 @@
         function openAdminPanel() {
             if (!hasAdminRights()) return;
             updateAdminSeasonButtonsUI();
+            renderAdminArchive();
             document.getElementById('admin-modal').classList.remove('hidden');
             loadUsersForAdmin();
         }
@@ -1928,16 +1978,25 @@
 
         async function loadUsersForAdmin() {
             const container = document.getElementById('admin-users-list');
+            if (!container) return;
             container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження списку...</p>`;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                const usersArr = Object.values((await res.json()) || {});
-                if (!usersArr.length) {
+                const rawObj = (await res.json()) || {};
+                const entries = Object.entries(rawObj)
+                    .filter(([, val]) => val && typeof val === 'object')
+                    .map(([key, val]) => ({
+                        ...val,
+                        nickname: sanitizeDbKey(val.nickname || key)
+                    }));
+
+                if (!entries.length) {
                     container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Користувачів ще немає</p>`;
                     return;
                 }
+
                 const frag = document.createDocumentFragment();
-                usersArr.forEach(u => {
+                entries.forEach(u => {
                     const isOwner = isSuperAdminNick(u.nickname) || isSuperAdminNick(u.username) || (u.tgId && SUPER_ADMIN_TG_IDS.includes(Number(u.tgId)));
                     const isUserAdmin = isOwner || u.isAdmin === true;
                     let controlsHTML = '';
@@ -1960,12 +2019,13 @@
                     }
 
                     const unameText = formatUsernameDisplay(u);
+                    const displayTitle = `${u.firstname || ''} ${u.lastname || ''}`.trim() || u.nickname;
                     const card = document.createElement('div');
                     card.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2";
                     card.innerHTML = `
                         <div>
-                            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.firstname)} ${escapeHtml(u.lastname)} ${unameText ? `<span class="text-blue-600">${escapeHtml(unameText)}</span>` : ''}</div>
-                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Веб-акаунт'}</div>
+                            <div class="text-xs font-bold text-slate-900">${escapeHtml(displayTitle)} ${unameText ? `<span class="text-blue-600">${escapeHtml(unameText)}</span>` : ''}</div>
+                            <div class="text-[11px] text-slate-400">${u.tgId ? 'Telegram' : 'Веб-акаунт'} • @${escapeHtml(u.nickname)}</div>
                         </div>
                         <div>${controlsHTML}</div>
                     `;
@@ -1979,7 +2039,7 @@
 
         async function toggleUserAdmin(nickname, makeAdmin) {
             if (!isSuperAdmin()) return;
-            await fetch(`${FIREBASE_DB_URL}/users/${nickname}/isAdmin.json`, {
+            await fetch(`${FIREBASE_DB_URL}/users/${sanitizeDbKey(nickname)}/isAdmin.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(makeAdmin)
@@ -1990,7 +2050,7 @@
         function deleteUserAccount(nickname) {
             if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
             openConfirmModal(`Видалити акаунт ${nickname}?`, async function() {
-                await fetch(`${FIREBASE_DB_URL}/users/${nickname}.json`, { method: 'DELETE' });
+                await fetch(`${FIREBASE_DB_URL}/users/${sanitizeDbKey(nickname)}.json`, { method: 'DELETE' });
                 loadUsersForAdmin();
             });
         }
@@ -2006,7 +2066,156 @@
             });
         }
 
-        // === ВІДВІДУВАНІСТЬ ТА ЖУРНАЛ ===
+        // === ОЧИЩЕННЯ ПАР В АРХІВ ТА ВІДНОВЛЕННЯ (ТІЛЬКИ ДЛЯ АДМІНА) ===
+        function settingsClearScheduleToArchive() {
+            if (!currentUser) {
+                openAuthModal();
+                return;
+            }
+            if (!hasAdminRights()) {
+                showInfoModal("⛔ Очистити пари в архів може тільки адміністратор!");
+                return;
+            }
+
+            let totalLessons = 0;
+            for (let d = 1; d <= 5; d++) {
+                totalLessons += (scheduleData[d] || []).length;
+            }
+
+            if (totalLessons === 0) {
+                showInfoModal("У розкладі зараз немає пар для очищення.");
+                return;
+            }
+
+            closeSettingsModal();
+            openConfirmModal(`Перенести всі пари (${totalLessons}) в архів? Повернути їх зможе лише адміністратор.`, async function() {
+                const movedAt = new Date().toISOString();
+                for (let d = 1; d <= 5; d++) {
+                    (scheduleData[d] || []).forEach((lesson, idx) => {
+                        archivedSchedule.push({
+                            ...lesson,
+                            day: d,
+                            archivedAt: movedAt,
+                            archiveId: `${Date.now()}_${d}_${idx}_${Math.random().toString(36).slice(2, 7)}`
+                        });
+                    });
+                    scheduleData[d] = [];
+                }
+
+                await saveCloudData();
+                renderSchedule();
+                renderAttendanceSection();
+                renderInlineJournal();
+                if (hasAdminRights()) renderAdminArchive();
+                showInfoModal(`Усі пари (${totalLessons}) перенесено в архів! 📦`);
+            });
+        }
+
+        function renderAdminArchive() {
+            const listEl = document.getElementById('admin-archive-list');
+            if (!listEl) return;
+            if (!hasAdminRights()) {
+                listEl.innerHTML = '';
+                return;
+            }
+
+            if (!Array.isArray(archivedSchedule) || !archivedSchedule.length) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Архів пар порожній</p>`;
+                return;
+            }
+
+            const frag = document.createDocumentFragment();
+            archivedSchedule.forEach((item, idx) => {
+                const dayLabel = daysNames[item.day] || `День ${item.day}`;
+                const card = document.createElement('div');
+                card.className = "flex flex-col sm:flex-row justify-between items-start sm:items-center p-2.5 rounded-xl bg-white border border-amber-200/80 gap-2";
+                card.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-slate-900">${escapeHtml(item.time)} • ${escapeHtml(item.name)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(dayLabel)} • ${escapeHtml(item.teacher || '')} • ${escapeHtml(item.room || '')}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="restoreArchivedLesson(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                            ↩️ Повернути
+                        </button>
+                        <button type="button" onclick="deleteArchivedLessonPermanently(${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer">
+                            ×
+                        </button>
+                    </div>
+                `;
+                frag.appendChild(card);
+            });
+            listEl.replaceChildren(frag);
+        }
+
+        async function restoreArchivedLesson(index) {
+            if (!hasAdminRights()) return;
+            const item = archivedSchedule[index];
+            if (!item) return;
+
+            const targetDay = (Number(item.day) >= 1 && Number(item.day) <= 5) ? Number(item.day) : 1;
+            if (!Array.isArray(scheduleData[targetDay])) scheduleData[targetDay] = [];
+
+            const restored = {
+                time: item.time || "8:30",
+                name: item.name || "Предмет",
+                room: item.room || "",
+                type: item.type || "Лекція",
+                teacher: item.teacher || "",
+                link: item.link || "",
+                hidden: Boolean(item.hidden)
+            };
+
+            scheduleData[targetDay].push(restored);
+            archivedSchedule.splice(index, 1);
+
+            await saveCloudData();
+            currentDay = targetDay;
+            renderTabs();
+            renderSchedule();
+            renderAttendanceSection();
+            renderInlineJournal();
+            renderAdminArchive();
+        }
+
+        async function restoreAllArchivedLessons() {
+            if (!hasAdminRights()) return;
+            if (!Array.isArray(archivedSchedule) || !archivedSchedule.length) return;
+
+            archivedSchedule.forEach(item => {
+                const targetDay = (Number(item.day) >= 1 && Number(item.day) <= 5) ? Number(item.day) : 1;
+                if (!Array.isArray(scheduleData[targetDay])) scheduleData[targetDay] = [];
+                scheduleData[targetDay].push({
+                    time: item.time || "8:30",
+                    name: item.name || "Предмет",
+                    room: item.room || "",
+                    type: item.type || "Лекція",
+                    teacher: item.teacher || "",
+                    link: item.link || "",
+                    hidden: Boolean(item.hidden)
+                });
+            });
+
+            archivedSchedule = [];
+            await saveCloudData();
+            renderSchedule();
+            renderAttendanceSection();
+            renderInlineJournal();
+            renderAdminArchive();
+            showInfoModal("Усі пари повернуто з архіву в розклад! ✅");
+        }
+
+        function deleteArchivedLessonPermanently(index) {
+            if (!hasAdminRights()) return;
+            const item = archivedSchedule[index];
+            if (!item) return;
+            openConfirmModal(`Видалити пару «${item.name}» з архіву назавжди?`, async function() {
+                archivedSchedule.splice(index, 1);
+                await saveCloudData();
+                renderAdminArchive();
+            });
+        }
+
         let attendanceData = {};
         let storedWeekId = getCurrentWeekId();
 
@@ -2207,32 +2416,11 @@
         };
 
         const defaultSchedule = {
-            1: [
-                { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
-                { time: "10:10", name: "Вища та прикладна математика", room: "136 к.11", type: "Теорія", teacher: "Ляшенко Я.Г.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
-                { time: "11:50", name: "Інформаційні технології у логістиці", room: "213 к.11", type: "Лекція", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "13:30", name: "Транспортні засоби", room: "213 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
-            ],
-            2: [
-                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А.С.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
-                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
-            ],
-            3: [
-                { time: "8:30", name: "Інформаційні технології у логістиці", room: "308 к.11", type: "Лабораторна", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "202 к.11", type: "Лекції", teacher: "Пузаренко Я.В.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
-            ],
-            4: [
-                { time: "8:30", name: "Іноземна мова", room: "103 к.7а", type: "Практика", teacher: "Сорокіна Т.М.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
-                { time: "10:10", name: "Вступ до фаху", room: "360 к.11", type: "Практика", teacher: "Колєснік І.В.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
-                { time: "11:50", name: "Економічна теорія", room: "136 к.111", type: "Теорія", teacher: "Василенко Пащенко О.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
-                { time: "13:30", name: "Ділова комунікація", room: "136 к.11", type: "Семінар", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ],
-            5: [
-                { time: "8:30", name: "Економічна теорія", room: "317 к.11", type: "Практика", teacher: "Гуща І.О.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
-                { time: "10:10", name: "Транспортні засоби", room: "205 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
-                { time: "11:50", name: "Ділова комунікація", room: "354 к.11", type: "Лекція", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ]
+            1: [],
+            2: [],
+            3: [],
+            4: [],
+            5: []
         };
 
         const defaultServices = [
@@ -2258,14 +2446,25 @@
             { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
         ];
 
-        let scheduleData = defaultSchedule;
+        let scheduleData = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+        let archivedSchedule = [];
         let servicesData = defaultServices;
         let teachersData = defaultTeachers;
         let modalSelectedTeacherSubjects = [];
 
+        function normalizeScheduleObject(rawSched) {
+            const base = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+            if (!rawSched || typeof rawSched !== 'object') return base;
+            for (let d = 1; d <= 5; d++) {
+                base[d] = Array.isArray(rawSched[d]) ? rawSched[d] : [];
+            }
+            return base;
+        }
+
         function getAllSubjects() {
             const set = new Set();
             Object.values(scheduleData || {}).forEach(dayLessons => (dayLessons || []).forEach(l => l?.name && set.add(l.name)));
+            (archivedSchedule || []).forEach(l => l?.name && set.add(l.name));
             (teachersData || []).forEach(tc => Array.isArray(tc.subjects) && tc.subjects.forEach(s => s && set.add(s)));
             return Array.from(set);
         }
@@ -2552,7 +2751,8 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
                 const data = await res.json();
                 if (data) {
-                    if (data.schedule) scheduleData = data.schedule;
+                    scheduleData = normalizeScheduleObject(data.schedule);
+                    archivedSchedule = Array.isArray(data.archive) ? data.archive : [];
                     if (data.services) servicesData = data.services;
                     if (Array.isArray(data.teachers)) teachersData = data.teachers;
                     if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
@@ -2567,6 +2767,8 @@
                         await saveCloudData();
                     }
                 } else {
+                    scheduleData = normalizeScheduleObject(defaultSchedule);
+                    archivedSchedule = [];
                     storedWeekId = currentWeek;
                     await saveCloudData();
                 }
@@ -2589,7 +2791,8 @@
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        schedule: scheduleData,
+                        schedule: normalizeScheduleObject(scheduleData),
+                        archive: Array.isArray(archivedSchedule) ? archivedSchedule : [],
                         services: servicesData,
                         teachers: teachersData,
                         siteSeason: currentSeason,
@@ -2614,6 +2817,7 @@
             renderInlineJournal();
             renderServices();
             renderTeachers();
+            if (hasAdminRights()) renderAdminArchive();
         }
 
         const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
