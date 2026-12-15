@@ -303,7 +303,7 @@
                             <span id="attendance-icon-badge" class="p-2 bg-emerald-50 rounded-xl text-emerald-600">🎄</span>
                             <span id="attendance-block-title">Відмічання на парі та журнал</span>
                         </h3>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Відмітка доступна під час пари (80 хв) • Зведена таблиця зберігається в базі</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Відмітка відкривається за 20 хв до пари та діє до кінця пари (80 хв) • Зведена таблиця зберігається в базі</p>
                     </div>
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
                         <button id="tab-marks" onclick="switchAttendanceTab('marks')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">✅ Відмітки</button>
@@ -405,15 +405,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Прізвище *</label>
-                        <input type="text" id="teacher-lastname" placeholder="Братішко" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-lastname" placeholder="Прізвище" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Ім'я *</label>
-                        <input type="text" id="teacher-firstname" placeholder="В'ячеслав" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-firstname" placeholder="Ім'я" required class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">По-батькові</label>
-                        <input type="text" id="teacher-middlename" placeholder="В'ячеславович" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-middlename" placeholder="По-батькові" class="w-full text-sm px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
@@ -431,11 +431,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Посада / Ступінь</label>
-                        <input type="text" id="teacher-position" placeholder="Доцент, к.т.н. / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-position" placeholder="Доцент / Старший викладач" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Кафедра / Кабінет</label>
-                        <input type="text" id="teacher-department" placeholder="Каф. транспортних технологій, 202 к.11" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
+                        <input type="text" id="teacher-department" placeholder="Кафедра / Аудиторія" class="w-full text-sm px-3.5 py-2 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
 
@@ -640,6 +640,14 @@
 
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
                     <div>
+                        <h4 class="text-xs font-bold text-slate-800">Очистити розклад повністю</h4>
+                        <p class="text-[11px] text-slate-500">Видалить усі пари з усіх днів тижня у базі даних</p>
+                    </div>
+                    <button onclick="adminClearSchedule()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold cursor-pointer">🗑️ Очистити розклад</button>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
+                    <div>
                         <h4 class="text-xs font-bold text-slate-800">Очистити всі списки відвідуваності</h4>
                         <p class="text-[11px] text-slate-500">Видалить усі відмітки на парах за поточний тиждень</p>
                     </div>
@@ -797,16 +805,16 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва предмету</label>
-                    <input type="text" id="lesson-name" placeholder="Вища математика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                    <input type="text" id="lesson-name" placeholder="Назва предмету" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5">Викладач</label>
-                        <input type="text" id="lesson-teacher" placeholder="Іванов І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <input type="text" id="lesson-teacher" placeholder="Прізвище І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5">Аудиторія</label>
-                        <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <input type="text" id="lesson-room" placeholder="Аудиторія" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
                     </div>
                 </div>
                 <div>
@@ -853,6 +861,7 @@
     <script>
         const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
         const LESSON_DURATION_MINUTES = 80;
+        const ATTENDANCE_EARLY_MINUTES = 20;
         const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
         const SUPER_ADMIN_TG_IDS = [];
 
@@ -1331,6 +1340,7 @@
             return `${sunday.getFullYear()}-${sunday.getMonth() + 1}-${sunday.getDate()}`;
         }
 
+        // Відмітка доступна за 20 хв до початку пари і до кінця пари (startMin + LESSON_DURATION_MINUTES)
         function getLessonTimeStatus(dayIndex, timeStr) {
             const now = new Date();
             const todayDay = now.getDay();
@@ -1341,9 +1351,10 @@
             if (parts.length < 2) return 'active';
             const currentMin = now.getHours() * 60 + now.getMinutes();
             const startMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+            const openMin = startMin - ATTENDANCE_EARLY_MINUTES;
             const endMin = startMin + LESSON_DURATION_MINUTES;
-            if (currentMin < startMin) return 'upcoming';
-            if (currentMin >= startMin && currentMin <= endMin) return 'active';
+            if (currentMin < openMin) return 'upcoming';
+            if (currentMin >= openMin && currentMin <= endMin) return 'active';
             return 'finished';
         }
 
@@ -1637,6 +1648,19 @@
             });
         }
 
+        function adminClearSchedule() {
+            if (!hasAdminRights()) return;
+            openConfirmModal("Видалити всі пари з розкладу на всіх днях тижня?", async function() {
+                scheduleData = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+                await saveCloudData();
+                updateSubjectSelects();
+                renderSchedule();
+                renderAttendanceSection();
+                renderInlineJournal();
+                showInfoModal("Розклад повністю очищено! ✅");
+            });
+        }
+
         function adminClearAttendance() {
             if (!hasAdminRights()) return;
             openConfirmModal("Очистити всі списки відмічених на парах?", async function() {
@@ -1758,7 +1782,7 @@
             const lesson = (scheduleData[dayIndex] || [])[lessonIndex];
             if (!lesson) return;
             if (getLessonTimeStatus(dayIndex, lesson.time) !== 'active') {
-                showInfoModal("Відмітитися можна лише під час самої пари!");
+                showInfoModal("Відмітитися можна за 20 хв до початку пари та під час пари!");
                 renderAttendanceSection();
                 return;
             }
@@ -1786,7 +1810,7 @@
 
             if (!lesson || getLessonTimeStatus(dayIdx, lesson.time) !== 'active') {
                 closeManualModal();
-                showInfoModal("Час пари вже вийшов!");
+                showInfoModal("Час для відмітки вже закрито або ще не настав!");
                 renderAttendanceSection();
                 return;
             }
@@ -1860,32 +1884,11 @@
         };
 
         const defaultSchedule = {
-            1: [
-                { time: "8:30", name: "Вступ до фаху та академічна доброчесність", room: "202 к.11", type: "Теорія", teacher: "Братішко В.В.", link: "https://nubip-edu-ua.zoom.us/j/84612481219?pwd=5HaqncbCnSEzrzgfsbpYJcrAa3bx4Z.1", hidden: false },
-                { time: "10:10", name: "Вища та прикладна математика", room: "136 к.11", type: "Теорія", teacher: "Ляшенко Я.Г.", link: "https://meet.google.com/wur-dbik-bfp?authuser=0", hidden: false },
-                { time: "11:50", name: "Інформаційні технології у логістиці", room: "213 к.11", type: "Лекція", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "13:30", name: "Транспортні засоби", room: "213 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false }
-            ],
-            2: [
-                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://us02web.zoom.us/j/7184875624?pwd=VlM1eGhaWC8zREQrK0pTQklOSFVMQT09", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А.С.", link: "https://us05web.zoom.us/j/88382807163?pwd=46nIJFZK8N3nf0gQSu6zYPhjv5lElc.1", hidden: false },
-                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://us05web.zoom.us/j/88546081172?pwd=qCAxORGgdeNWxZuq4PBz5D9aLGqOb5.1", hidden: false }
-            ],
-            3: [
-                { time: "8:30", name: "Інформаційні технології у логістиці", room: "308 к.11", type: "Лабораторна", teacher: "Савченко Л.А.", link: "https://us05web.zoom.us/j/3574132092?pwd=5YdDKVIlNCSVHhxo1W7l4i9vjo4EG4", hidden: false },
-                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "202 к.11", type: "Лекції", teacher: "Пузаренко Я.В.", link: "https://nubip-edu-ua.zoom.us/j/88087020172?pwd=0LPbN6pREGeiIR8nMLslLiPNnF6NPR.1", hidden: false }
-            ],
-            4: [
-                { time: "8:30", name: "Іноземна мова", room: "103 к.7а", type: "Практика", teacher: "Сорокіна Т.М.", link: "https://us04web.zoom.us/j/2911358429?pwd=S253Sk9ZZE9kZnBHRWlsM0Ewck9Sdz09&omn=75803018282", hidden: false },
-                { time: "10:10", name: "Вступ до фаху", room: "360 к.11", type: "Практика", teacher: "Колєснік І.В.", link: "https://meet.google.com/gca-qkmf-mqe", hidden: false },
-                { time: "11:50", name: "Економічна теорія", room: "136 к.111", type: "Теорія", teacher: "Василенко Пащенко О.", link: "https://us04web.zoom.us/j/77858706047?pwd=j6zAVetekp3xo9RadjyjE0anXoaRJC.1", hidden: false },
-                { time: "13:30", name: "Ділова комунікація", room: "136 к.11", type: "Семінар", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ],
-            5: [
-                { time: "8:30", name: "Економічна теорія", room: "317 к.11", type: "Практика", teacher: "Гуща І.О.", link: "https://us04web.zoom.us/j/2714476168?pwd=ZE05UDRVN3ZySmpxcXFYMnlIWXRJUT09", hidden: false },
-                { time: "10:10", name: "Транспортні засоби", room: "205 к.11", type: "Лекція", teacher: "Степанович О.В.", link: "https://meet.google.com/yha-bwgx-pcz?authuser=0", hidden: false },
-                { time: "11:50", name: "Ділова комунікація", room: "354 к.11", type: "Лекція", teacher: "Головата Н.А.", link: "https://meet.google.com/zou-xgnh-qbq", hidden: false }
-            ]
+            1: [],
+            2: [],
+            3: [],
+            4: [],
+            5: []
         };
 
         const defaultServices = [
@@ -1895,23 +1898,9 @@
             { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
         ];
 
-        const defaultTeachers = [
-            { lastname: "Братішко", firstname: "В'ячеслав", middlename: "В'ячеславович", phone: "", email: "", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"], notes: "" },
-            { lastname: "Ляшенко", firstname: "Я.Г.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Сокульський", firstname: "О.Є.", middlename: "", phone: "", email: "", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Савченко", firstname: "Л.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 308 к.11", subjects: ["Інформаційні технології у логістиці"], notes: "" },
-            { lastname: "Степанович", firstname: "О.В.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 205 к.11", subjects: ["Транспортні засоби"], notes: "" },
-            { lastname: "Бурмак", firstname: "А.С.", middlename: "", phone: "", email: "", position: "Викладач (практичні)", department: "205 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Пузаренко", firstname: "Я.В.", middlename: "", phone: "", email: "", position: "Лектор", department: "202 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Вербицький", firstname: "С.О.", middlename: "", phone: "", email: "", position: "Викладач", department: "Спортзал", subjects: ["Фізичне виховання"], notes: "" },
-            { lastname: "Сорокіна", firstname: "Т.М.", middlename: "", phone: "", email: "", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"], notes: "" },
-            { lastname: "Колєснік", firstname: "І.В.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "360 к.11", subjects: ["Вступ до фаху"], notes: "" },
-            { lastname: "Василенко-Пащенко", firstname: "О.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.111", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Гуща", firstname: "І.О.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "317 к.11", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
-        ];
+        const defaultTeachers = [];
 
-        let scheduleData = defaultSchedule;
+        let scheduleData = { 1: [], 2: [], 3: [], 4: [], 5: [] };
         let servicesData = defaultServices;
         let tasks = [];
         let teachersData = defaultTeachers;
@@ -2273,6 +2262,16 @@
             renderInlineJournal();
         }
 
+        function normalizeSchedule(rawSchedule) {
+            const clean = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+            if (!rawSchedule || typeof rawSchedule !== 'object') return clean;
+            for (let d = 1; d <= 5; d++) {
+                const list = rawSchedule[d] || rawSchedule[String(d)];
+                if (Array.isArray(list)) clean[d] = list.filter(Boolean);
+            }
+            return clean;
+        }
+
         async function loadCloudData() {
             const statusBadge = document.getElementById('sync-status');
             const currentWeek = getCurrentWeekId();
@@ -2280,7 +2279,7 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
                 const data = await res.json();
                 if (data) {
-                    if (data.schedule) scheduleData = data.schedule;
+                    scheduleData = normalizeSchedule(data.schedule);
                     if (data.services) servicesData = data.services;
                     if (data.tasks) tasks = data.tasks;
                     if (Array.isArray(data.teachers)) teachersData = data.teachers;
@@ -2296,6 +2295,7 @@
                         await saveCloudData();
                     }
                 } else {
+                    scheduleData = normalizeSchedule(defaultSchedule);
                     storedWeekId = currentWeek;
                     await saveCloudData();
                 }
@@ -2318,7 +2318,7 @@
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        schedule: scheduleData,
+                        schedule: normalizeSchedule(scheduleData),
                         services: servicesData,
                         tasks: tasks,
                         teachers: teachersData,
@@ -2476,7 +2476,7 @@
                 if (status === 'active') {
                     actionButtonHTML = `<button onclick="handleAttendanceClick(${currentDay}, ${index}, '${escapeHtml(lesson.name).replace(/'/g, "\\'")}')" class="btn-primary-season px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">✅ Я є на парі</button>`;
                 } else if (status === 'upcoming') {
-                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Ще не почалась</button>`;
+                    actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl text-xs font-bold cursor-not-allowed opacity-80">⏳ Відкриється за 20 хв</button>`;
                 } else {
                     actionButtonHTML = `<button disabled class="px-3.5 py-2 bg-slate-100 text-slate-400 border border-slate-200/70 rounded-xl text-xs font-bold cursor-not-allowed">🔒 Доступ закрито</button>`;
                 }
