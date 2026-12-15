@@ -424,8 +424,12 @@
                     🔑 Увійти / Реєстрація
                 </button>
 
-                <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">⏳ Синхронізація...</span>
-                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Визначення тижня...</span>
+                <button id="sync-status" type="button" onclick="forceSyncNow()" title="Натисніть для примусової синхронізації" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100/70 transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span id="sync-status-text">Синхронізовано</span>
+                </button>
+
+                <span id="week-badge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs">🎄 Знаменник</span>
             </div>
         </div>
     </header>
@@ -474,9 +478,9 @@
     <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full space-y-6">
         <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎅</span>
-                    <span id="schedule-title-text">Новорічний розклад занять</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2.5 leading-snug">
+                    <span id="schedule-icon-badge" class="w-9 h-9 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/70 text-lg shrink-0">🎅</span>
+                    <span id="schedule-title-text" class="max-w-[200px]">Новорічний розклад занять</span>
                 </h2>
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
                     <div id="days-tabs" class="flex flex-wrap gap-1 bg-slate-100/90 p-1 rounded-2xl"></div>
@@ -824,7 +828,7 @@
                     <div class="flex justify-between items-center">
                         <div>
                             <h4 class="text-sm font-extrabold text-slate-900">👥 Користувачі порталу (<span id="admin-users-count">0</span>)</h4>
-                            <p class="text-[11px] text-slate-500">Керування правами адміністратора та перенесення в архів</p>
+                            <p class="text-[11px] text-slate-500">Усі зареєстровані акаунти • керування правами та перенесення в архів</p>
                         </div>
                         <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-bold cursor-pointer">🔄 Оновити</button>
                     </div>
@@ -1183,7 +1187,7 @@
                 iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
                 brandIcon: '🎄', groupAccentClass: 'text-red-600', avatarEmoji: '🎅',
                 scheduleTitle: 'Новорічний розклад занять', scheduleIcon: '🎅',
-                scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
+                scheduleIconBadgeClass: 'w-9 h-9 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/70 text-lg shrink-0',
                 attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
                 weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
@@ -1194,7 +1198,7 @@
                 iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
                 brandIcon: '🌸', groupAccentClass: 'text-emerald-600', avatarEmoji: '🌷',
                 scheduleTitle: 'Весняний розклад занять', scheduleIcon: '🌷',
-                scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
+                scheduleIconBadgeClass: 'w-9 h-9 flex items-center justify-center bg-emerald-50 rounded-2xl border border-emerald-200/70 text-lg shrink-0',
                 attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
                 servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
@@ -1205,7 +1209,7 @@
                 iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
                 brandIcon: '☀️', groupAccentClass: 'text-amber-600', avatarEmoji: '😎',
                 scheduleTitle: 'Літній розклад занять', scheduleIcon: '☀️',
-                scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
+                scheduleIconBadgeClass: 'w-9 h-9 flex items-center justify-center bg-amber-50 rounded-2xl border border-amber-200/70 text-lg shrink-0',
                 attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
                 servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
                 weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
@@ -1216,7 +1220,7 @@
                 iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
                 brandIcon: '🍂', groupAccentClass: 'text-orange-600', avatarEmoji: '🍁',
                 scheduleTitle: 'Осінній розклад занять', scheduleIcon: '🍂',
-                scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
+                scheduleIconBadgeClass: 'w-9 h-9 flex items-center justify-center bg-orange-50 rounded-2xl border border-orange-200/70 text-lg shrink-0',
                 attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
                 servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
                 weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
@@ -1227,7 +1231,7 @@
                 iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
                 brandIcon: '📚', groupAccentClass: 'text-blue-600', avatarEmoji: '👤',
                 scheduleTitle: 'Розклад занять', scheduleIcon: '📅',
-                scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
+                scheduleIconBadgeClass: 'w-9 h-9 flex items-center justify-center bg-blue-50 rounded-2xl border border-blue-200/70 text-lg shrink-0',
                 attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
                 servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
                 weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
@@ -1417,6 +1421,7 @@
 
                 await fetch(`${FIREBASE_DB_URL}/syncCodes/${code}.json`, { method: 'DELETE' });
 
+                await loadCloudData();
                 renderAll();
                 if (fromAuthModal) closeAuthModal();
                 else closeSettingsModal();
@@ -1532,6 +1537,11 @@
 
         function escapeJs(str) {
             return escapeHtml(str).replace(/'/g, "\\'");
+        }
+
+        function copyLessonLink(url) {
+            if (!url) return;
+            navigator.clipboard?.writeText(url).then(() => showInfoModal("Посилання на пару скопійовано! 📋"));
         }
 
         function getTodayIsoDate() {
@@ -1810,7 +1820,6 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${cleanKey}.json`);
                 const user = await res.json();
                 if (!user) {
-                    // Якщо акаунта ще немає в /users (наприклад, старий локальний вхід), реєструємо його
                     const seedUser = {
                         firstname: currentUser.firstname || '',
                         lastname: currentUser.lastname || '',
@@ -1914,7 +1923,6 @@
                     });
                 }
 
-                // Автоматично синхронізуємо поточний акаунт у /users, якщо його там ще не було
                 if (currentUser && isAuthorizedUser()) {
                     const curKey = sanitizeDbKey(currentUser.nickname || currentUser.username || (currentUser.tgId ? `tg_${currentUser.tgId}` : ''));
                     const exists = entries.some(u =>
@@ -2093,7 +2101,7 @@
                             <button type="button" onclick="restoreArchivedUser('${escapeJs(u.archiveKey)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
                                 ↩️ Відновити
                             </button>
-                            <button type="button" onclick="deleteArchivedUserPermanently('${escapeJs(u.archiveKey)}')" title="Видалити назавжди" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer">
+                            <button type="button" onclick="deleteArchivedUserPermanently('${escapeJs(u.archiveKey)}')" title="Видалити назавжди" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer">
                                 ×
                             </button>
                         </div>
@@ -2225,7 +2233,7 @@
                         <button type="button" onclick="restoreArchivedLesson(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
                             ↩️ Повернути
                         </button>
-                        <button type="button" onclick="deleteArchivedLessonPermanently(${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer">
+                        <button type="button" onclick="deleteArchivedLessonPermanently(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer">
                             ×
                         </button>
                     </div>
@@ -2545,10 +2553,10 @@
 
         function updateLiveClock() {
             const now = new Date();
-            const days = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота'];
+            const days = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота'];
             const months = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
             const timeStr = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            document.getElementById('live-datetime').innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} • ${timeStr}`;
+            document.getElementById('live-datetime').innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} р. — ${timeStr}`;
             updateNewYearCountdown();
         }
         setInterval(updateLiveClock, 1000);
@@ -2561,7 +2569,7 @@
             const diffDays = Math.floor((now - start) / 86400000);
             const isNumerator = (Math.floor(diffDays / 7) + 1) % 2 !== 0;
             const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.getElementById('week-badge').innerText = isNumerator ? `${cfg.weekNumPrefix}ЧИСЕЛЬНИК (1 тиждень)` : `${cfg.weekDenPrefix}ЗНАМЕННИК (2 тиждень)`;
+            document.getElementById('week-badge').innerText = isNumerator ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
         }
 
         const defaultSchedule = {
@@ -2571,9 +2579,9 @@
                 { time: "12:15", name: "Іноземна мова", room: "312 к.11", type: "Практика", teacher: "Ковальчук О.І.", link: "https://meet.google.com/new", hidden: false }
             ],
             2: [
-                { time: "8:30", name: "Інженерна та комп'ютерна графіка", room: "212 к.11", type: "Лекція", teacher: "Братішко В.В.", link: "https://meet.google.com/new", hidden: false },
-                { time: "10:15", name: "Історія української державності", room: "223 к.11", type: "Лекція", teacher: "Кравченко Н.Б.", link: "https://zoom.us/j/123456789", hidden: false },
-                { time: "12:15", name: "Фізика", room: "405 к.11", type: "Практика", teacher: "Поліщук А.П.", link: "https://meet.google.com/new", hidden: false }
+                { time: "8:30", name: "Вища та прикладна математика", room: "340 к.11", type: "Практика", teacher: "Сокульський О.Є.", link: "https://meet.google.com/new", hidden: false },
+                { time: "10:10", name: "Українська мова за професійним спрямуванням", room: "205 к.11", type: "Практичні", teacher: "Бурмак А. С.", link: "https://zoom.us/j/123456789", hidden: false },
+                { time: "11:50", name: "Фізичне виховання", room: "Спортзал", type: "Практика", teacher: "Вербицький С.О.", link: "https://meet.google.com/new", hidden: false }
             ],
             3: [
                 { time: "10:15", name: "Вступ до фаху", room: "208 к.11", type: "Лекція", teacher: "Ружило З.В.", link: "https://meet.google.com/new", hidden: false },
@@ -2599,16 +2607,31 @@
         let scheduleData = structuredClone(defaultSchedule);
         let archivedSchedule = [];
         let servicesData = structuredClone(defaultServices);
+        let isSavingCloud = false;
 
-        function updateSyncBadge(text, colorClass) {
+        function updateSyncBadge(text, mode = 'ok') {
             const badge = document.getElementById('sync-status');
-            badge.innerText = text;
-            badge.className = `px-2.5 py-1 rounded-xl text-[11px] font-bold border ${colorClass}`;
+            const textEl = document.getElementById('sync-status-text');
+            if (!badge || !textEl) return;
+            textEl.innerText = text;
+
+            if (mode === 'syncing') {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/80 hover:bg-blue-100/70 transition-all cursor-pointer";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span><span id="sync-status-text">${escapeHtml(text)}</span>`;
+            } else if (mode === 'error') {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100/70 transition-all cursor-pointer";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span id="sync-status-text">${escapeHtml(text)}</span>`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100/70 transition-all cursor-pointer";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span id="sync-status-text">${escapeHtml(text)}</span>`;
+            }
         }
 
-        async function loadCloudData() {
+        async function loadCloudData(silent = false) {
+            if (!silent) updateSyncBadge("Синхронізація...", 'syncing');
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`);
+                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Network response not ok');
                 const data = await res.json();
                 const currentWeek = getCurrentWeekId();
 
@@ -2634,18 +2657,30 @@
                 } else {
                     await saveCloudData();
                 }
-                updateSyncBadge("☁️ Синхронізовано", "bg-emerald-50 text-emerald-700 border-emerald-200/70");
+                updateSyncBadge("Синхронізовано", 'ok');
             } catch (_) {
-                updateSyncBadge("⚠️ Офлайн", "bg-amber-50 text-amber-700 border-amber-200/70");
+                updateSyncBadge("Помилка синхронізації", 'error');
             }
             applySeasonUI();
             renderAll();
         }
 
+        async function forceSyncNow() {
+            await syncCurrentUserRights();
+            await loadCloudData(false);
+            if (!document.getElementById('admin-modal').classList.contains('hidden') && hasAdminRights()) {
+                loadUsersForAdmin();
+                loadArchivedUsersForAdmin();
+                renderAdminArchive();
+            }
+        }
+
         async function saveCloudData() {
-            updateSyncBadge("⏳ Збереження...", "bg-blue-50 text-blue-700 border-blue-200/70");
+            if (isSavingCloud) return;
+            isSavingCloud = true;
+            updateSyncBadge("Збереження...", 'syncing');
             try {
-                await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -2654,16 +2689,20 @@
                         services: servicesData,
                         attendance: attendanceData,
                         weekId: storedWeekId,
-                        season: currentSeason
+                        season: currentSeason,
+                        updatedAt: Date.now()
                     })
                 });
-                updateSyncBadge("☁️ Синхронізовано", "bg-emerald-50 text-emerald-700 border-emerald-200/70");
+                if (!res.ok) throw new Error('Save failed');
+                updateSyncBadge("Синхронізовано", 'ok');
             } catch (_) {
-                updateSyncBadge("❌ Помилка збереження", "bg-rose-50 text-rose-700 border-rose-200/70");
+                updateSyncBadge("Помилка синхронізації", 'error');
+            } finally {
+                isSavingCloud = false;
             }
         }
 
-        const daysNames = { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт" };
+        const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
         let currentDay = new Date().getDay();
         if (currentDay < 1 || currentDay > 5) currentDay = 1;
 
@@ -2674,7 +2713,7 @@
                 const btn = document.createElement('button');
                 btn.innerText = daysNames[i];
                 btn.className = i === currentDay
-                    ? "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-xs transition-all cursor-pointer"
+                    ? "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-xs transition-all cursor-pointer"
                     : "px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
                 btn.onclick = () => {
                     currentDay = i;
@@ -2706,7 +2745,7 @@
                 const card = document.createElement('div');
                 card.className = isHidden
                     ? "group flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 transition-all gap-4 opacity-85"
-                    : "group flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-300 hover:shadow-md transition-all gap-4";
+                    : "group flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-300 hover:shadow-sm transition-all gap-4";
 
                 const adminControls = canEdit ? `
                     <button onclick="toggleLessonVisibility(${currentDay}, ${idx})" class="p-2 text-slate-500 hover:text-amber-700 hover:bg-amber-50 rounded-xl transition-all cursor-pointer" title="${isHidden ? 'Показати пару студентам' : 'Приховати пару від студентів'}">
@@ -2721,21 +2760,21 @@
                     : '';
 
                 card.innerHTML = `
-                    <div class="flex items-start gap-4">
-                        <div class="bg-blue-50 text-blue-700 font-extrabold text-xs px-3.5 py-2.5 rounded-xl border border-blue-100/80 min-w-[68px] text-center shadow-2xs">${escapeHtml(item.time)}</div>
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-bold text-slate-900 text-sm">${escapeHtml(item.name)}</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600">${escapeHtml(item.type)}</span>
-                                ${hiddenBadge}
-                            </div>
-                            <div class="text-xs text-slate-500 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-medium">
-                                <span>👨‍🏫 ${escapeHtml(item.teacher)}</span><span>📍 Ауд. ${escapeHtml(item.room)}</span>
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="bg-sky-50/90 text-sky-600 font-bold text-xs px-3 py-2 rounded-xl border border-sky-100 min-w-[58px] text-center shrink-0">${escapeHtml(item.time)}</div>
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-slate-900 text-sm leading-snug">${escapeHtml(item.name)} ${hiddenBadge}</div>
+                            <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                <span>Викладач: <strong class="font-bold text-slate-700">${escapeHtml(item.teacher)}</strong></span>
+                                <span class="text-slate-300">•</span>
+                                <span>Аудиторія: <strong class="font-bold text-slate-700">${escapeHtml(item.room)}</strong></span>
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-none border-slate-100">
-                        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" onclick="handleConnectClick(${currentDay}, ${idx}, '${escapeJs(item.name)}')" class="btn-primary-season flex-grow sm:flex-grow-0 text-center px-4 py-2 text-xs font-bold rounded-xl">🔗 Підключитись</a>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-none border-slate-100 shrink-0">
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 border border-slate-200/60">${escapeHtml(item.type)}</span>
+                        <button type="button" onclick="copyLessonLink('${escapeJs(item.link)}')" title="Копіювати посилання" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition-all cursor-pointer text-sm">📋</button>
+                        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" onclick="handleConnectClick(${currentDay}, ${idx}, '${escapeJs(item.name)}')" class="btn-primary-season px-4 py-2 text-xs font-bold rounded-xl">Підключитись</a>
                         ${adminControls}
                     </div>
                 `;
@@ -2937,6 +2976,10 @@
         setInterval(() => {
             renderAttendanceSection();
         }, 30000);
+
+        setInterval(() => {
+            loadCloudData(true);
+        }, 25000);
 
         applySeasonUI();
         renderAll();
