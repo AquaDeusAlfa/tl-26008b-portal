@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Навчальний портал ТЛ-26008Б</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -11,7 +11,6 @@
         @layer utilities {
             .hidden { display: none !important; }
         }
-        /* Публічний режим: кнопка входу адміністратора розташована в шапці. */
         #admin-entry-fab {
             position: static;
             display: inline-flex;
@@ -50,31 +49,26 @@
             background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%);
             transition: background 0.35s ease;
         }
-
         body.season-winter {
             background: radial-gradient(circle at top right, rgba(220, 38, 38, 0.08), transparent 45%),
                         radial-gradient(circle at top left, rgba(16, 185, 129, 0.11), transparent 45%),
                         linear-gradient(135deg, #f0f9ff 0%, #f8fafc 45%, #fef2f2 100%);
         }
-
         body.season-spring {
             background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.11), transparent 45%),
                         radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 45%),
                         linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fdf2f8 100%);
         }
-
         body.season-summer {
             background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
                         radial-gradient(circle at top left, rgba(6, 182, 212, 0.14), transparent 45%),
                         linear-gradient(135deg, #fefce8 0%, #ecfeff 50%, #fffbeb 100%);
         }
-
         body.season-autumn {
             background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.13), transparent 45%),
                         radial-gradient(circle at top left, rgba(180, 83, 9, 0.13), transparent 45%),
                         linear-gradient(135deg, #fff7ed 0%, #fefce8 50%, #ffedd5 100%);
         }
-
         .falling-layer {
             display: none;
             position: fixed;
@@ -83,37 +77,27 @@
             z-index: 4;
             overflow: hidden;
         }
-
         body.particles-active.season-winter .falling-layer.winter-snow,
         body.particles-active.season-spring .falling-layer.spring-leaves,
         body.particles-active.season-autumn .falling-layer.autumn-leaves {
             display: block;
         }
-
         .falling-item {
             position: absolute;
             top: -28px;
             user-select: none;
             animation: seasonalFall linear infinite;
         }
-
         .winter-snow .falling-item {
             color: #93c5fd;
             opacity: 0.78;
             text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
         }
-
-        .spring-leaves .falling-item,
-        .autumn-leaves .falling-item {
-            opacity: 0.8;
-        }
-
         @keyframes seasonalFall {
             0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
             50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
             100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
         }
-
         .side-decor {
             display: none;
             position: fixed;
@@ -121,91 +105,33 @@
             z-index: 3;
             user-select: none;
         }
-
-        .side-left {
-            left: 10px;
-            top: 22%;
-            flex-direction: column;
-            gap: 14px;
-            align-items: center;
-        }
-
-        .side-right {
-            right: 10px;
-            bottom: 10%;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-        }
-
+        .side-left { left: 10px; top: 22%; flex-direction: column; gap: 14px; align-items: center; }
+        .side-right { right: 10px; bottom: 10%; flex-direction: column; gap: 12px; align-items: center; }
         body.season-spring .side-decor.spring-decor.side-left,
         body.season-spring .side-decor.spring-decor.side-right,
         body.season-summer .side-decor.summer-decor.side-left,
         body.season-summer .side-decor.summer-decor.side-right,
         body.season-autumn .side-decor.autumn-decor.side-left,
-        body.season-autumn .side-decor.autumn-decor.side-right {
-            display: flex;
-        }
-
-        @media (max-width: 1180px) {
-            .side-decor { display: none !important; }
-        }
+        body.season-autumn .side-decor.autumn-decor.side-right { display: flex; }
+        @media (max-width: 1180px) { .side-decor { display: none !important; } }
 
         .garland-bar {
             display: none;
             height: 4px;
-            background: repeating-linear-gradient(
-                90deg,
-                #ef4444 0px, #ef4444 14px,
-                #fbbf24 14px, #fbbf24 28px,
-                #10b981 28px, #10b981 42px,
-                #3b82f6 42px, #3b82f6 56px
-            );
+            background: repeating-linear-gradient(90deg, #ef4444 0 14px, #fbbf24 14px 28px, #10b981 28px 42px, #3b82f6 42px 56px);
         }
-
         body.season-winter .garland-bar { display: block; }
 
         .btn-primary-season, .btn-accent-season { transition: all 0.2s ease; }
+        body.season-winter .btn-primary-season { background: linear-gradient(to right, #dc2626, #e11d48); color: #fff; }
+        body.season-spring .btn-primary-season { background: linear-gradient(to right, #10b981, #059669); color: #fff; }
+        body.season-spring .btn-accent-season { background: linear-gradient(to right, #ec4899, #f43f5e); color: #fff; }
+        body.season-summer .btn-primary-season { background: linear-gradient(to right, #0284c7, #0ea5e9); color: #fff; }
+        body.season-summer .btn-accent-season { background: linear-gradient(to right, #f59e0b, #ea580c); color: #fff; }
+        body.season-autumn .btn-primary-season { background: linear-gradient(to right, #ea580c, #c2410c); color: #fff; }
+        body.season-autumn .btn-accent-season { background: linear-gradient(to right, #b45309, #92400e); color: #fff; }
+        body.season-normal .btn-primary-season { background: linear-gradient(to right, #2563eb, #4f46e5); color: #fff; }
 
-        body.season-winter .btn-primary-season {
-            background: linear-gradient(to right, #dc2626, #e11d48);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.25);
-        }
-        body.season-winter .btn-primary-season:hover { background: linear-gradient(to right, #b91c1c, #be123c); }
-
-        body.season-spring .btn-primary-season {
-            background: linear-gradient(to right, #10b981, #059669);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.28);
-        }
-        body.season-spring .btn-primary-season:hover { background: linear-gradient(to right, #059669, #047857); }
-        body.season-spring .btn-accent-season { background: linear-gradient(to right, #ec4899, #f43f5e); color: #ffffff; }
-
-        body.season-summer .btn-primary-season {
-            background: linear-gradient(to right, #0284c7, #0ea5e9);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.28);
-        }
-        body.season-summer .btn-primary-season:hover { background: linear-gradient(to right, #0369a1, #0284c7); }
-        body.season-summer .btn-accent-season { background: linear-gradient(to right, #f59e0b, #ea580c); color: #ffffff; }
-
-        body.season-autumn .btn-primary-season {
-            background: linear-gradient(to right, #ea580c, #c2410c);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(234, 88, 12, 0.28);
-        }
-        body.season-autumn .btn-primary-season:hover { background: linear-gradient(to right, #c2410c, #9a3412); }
-        body.season-autumn .btn-accent-season { background: linear-gradient(to right, #b45309, #92400e); color: #ffffff; }
-
-        body.season-normal .btn-primary-season {
-            background: linear-gradient(to right, #2563eb, #4f46e5);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
-        }
-        body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
-
-        /* === ФУФЛИК (ДЕТАЛЬНИЙ МАСКОТ) === */
         #fuflyk-widget {
             position: fixed;
             right: 14px;
@@ -220,15 +146,9 @@
             pointer-events: none;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
         }
-
-        #fuflyk-widget.fuflyk-visible {
-            transform: translateX(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
+        #fuflyk-widget.fuflyk-visible { transform: translateX(0); opacity: 1; pointer-events: auto; }
         #fuflyk-speech {
-            background: #ffffff;
+            background: #fff;
             color: #0f172a;
             border: 2px solid #38bdf8;
             box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
@@ -237,166 +157,17 @@
             font-size: 12px;
             font-weight: 800;
             max-width: 225px;
-            line-height: 1.35;
-            transition: transform 0.2s ease, border-color 0.25s ease;
         }
-
-        .fuflyk-body-wrap {
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            gap: 2px;
+        #fuflyk-character { width: 104px; height: 110px; background: transparent; border: none; padding: 0; cursor: pointer; }
+        @media (max-width: 640px) {
+            #fuflyk-character { width: 84px; height: 90px; }
+            #fuflyk-speech { font-size: 11px; max-width: 180px; }
         }
-
-        #fuflyk-character {
-            width: 112px;
-            height: 118px;
-            background: transparent;
-            border: none;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            position: relative;
-            filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.22));
-            animation: fuflykFloat 2.8s ease-in-out infinite;
-            transition: transform 0.2s ease;
-        }
-
-        #fuflyk-character:hover {
-            transform: scale(1.06) translateY(-2px);
-        }
-
-        #fuflyk-character.fuflyk-pop {
-            animation: fuflykPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        #fuflyk-svg {
-            width: 112px;
-            height: 118px;
-            overflow: visible;
-        }
-
-        .fuflyk-arm-left {
-            transform-origin: 36px 76px;
-            animation: fuflykWaveLeft 1.35s ease-in-out infinite;
-        }
-
-        .fuflyk-arm-right {
-            transform-origin: 84px 76px;
-            animation: fuflykWaveRight 2.2s ease-in-out infinite;
-        }
-
-        .fuflyk-ear-left {
-            transform-origin: 38px 34px;
-            animation: fuflykEarTwitch 3.4s ease-in-out infinite;
-        }
-
-        .fuflyk-ear-right {
-            transform-origin: 82px 34px;
-            animation: fuflykEarTwitch 3.4s ease-in-out infinite 0.5s;
-        }
-
-        .fuflyk-eyes-group {
-            transform-origin: 60px 55px;
-            animation: fuflykBlink 4.5s infinite;
-        }
-
-        .fuflyk-tuft {
-            transform-origin: 60px 26px;
-            animation: fuflykTuftSway 2.4s ease-in-out infinite;
-        }
-
-        #fuflyk-character.mood-happy .fuflyk-arm-left {
-            animation: fuflykWaveFast 0.45s ease-in-out infinite;
-        }
-        #fuflyk-character.mood-happy .fuflyk-arm-right {
-            animation: fuflykWaveFastRight 0.45s ease-in-out infinite;
-        }
-
-        #fuflyk-character.mood-love .fuflyk-arm-left,
-        #fuflyk-character.mood-love .fuflyk-arm-right {
-            animation: fuflykHugBounce 0.9s ease-in-out infinite;
-        }
-
-        @keyframes fuflykFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        @keyframes fuflykPop {
-            0% { transform: scale(1) rotate(0deg); }
-            35% { transform: scale(1.13) rotate(-5deg) translateY(-6px); }
-            70% { transform: scale(0.97) rotate(4deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        @keyframes fuflykWaveLeft {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-28deg); }
-            50% { transform: rotate(6deg); }
-            75% { transform: rotate(-24deg); }
-        }
-
-        @keyframes fuflykWaveRight {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(14deg); }
-        }
-
-        @keyframes fuflykWaveFast {
-            0%, 100% { transform: rotate(-10deg); }
-            50% { transform: rotate(-42deg); }
-        }
-
-        @keyframes fuflykWaveFastRight {
-            0%, 100% { transform: rotate(10deg); }
-            50% { transform: rotate(42deg); }
-        }
-
-        @keyframes fuflykHugBounce {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(-15deg) scale(1.06); }
-        }
-
-        @keyframes fuflykEarTwitch {
-            0%, 86%, 100% { transform: rotate(0deg); }
-            91% { transform: rotate(-8deg); }
-            96% { transform: rotate(5deg); }
-        }
-
-        @keyframes fuflykTuftSway {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(6deg); }
-        }
-
-        @keyframes fuflykBlink {
-            0%, 92%, 96%, 100% { transform: scaleY(1); }
-            94% { transform: scaleY(0.08); }
-        }
-
         #fuflyk-close {
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
-            background: #ffffff;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-            font-size: 12px;
-            font-weight: 800;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.14);
-            margin-top: 6px;
+            width: 22px; height: 22px; border-radius: 9999px; background: #fff; color: #475569;
+            border: 1px solid #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer;
         }
-
-        #fuflyk-close:hover {
-            background: #fee2e2;
-            color: #dc2626;
-        }
+        .fuflyk-body-wrap { position: relative; display: flex; align-items: flex-start; gap: 2px; }
     </style>
 </head>
 <body class="season-winter particles-active text-slate-800 min-h-screen flex flex-col antialiased">
@@ -404,1773 +175,117 @@
     <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
     <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
 
-    <div class="side-decor spring-decor side-left" aria-hidden="true">
-        <span class="text-4xl">🌱</span><span class="text-3xl">🌸</span><span class="text-3xl">🌿</span><span class="text-4xl">🌷</span>
-    </div>
-    <div class="side-decor spring-decor side-right" aria-hidden="true">
-        <span class="text-3xl">🌼</span><span class="text-4xl">🌱</span><span class="text-3xl">🌺</span><span class="text-3xl">🌿</span>
-    </div>
-    <div class="side-decor summer-decor side-left" aria-hidden="true">
-        <span class="text-5xl">☀️</span><span class="text-3xl">🏖️</span><span class="text-4xl">🌊</span>
-    </div>
-    <div class="side-decor summer-decor side-right" aria-hidden="true">
-        <span class="text-4xl">🌴</span><span class="text-3xl">🐚</span><span class="text-4xl">🌊</span>
-    </div>
-    <div class="side-decor autumn-decor side-left" aria-hidden="true">
-        <span class="text-4xl">🍂</span><span class="text-3xl">🍁</span><span class="text-3xl">🍄</span>
-    </div>
-    <div class="side-decor autumn-decor side-right" aria-hidden="true">
-        <span class="text-3xl">🎃</span><span class="text-4xl">🍁</span><span class="text-3xl">🍂</span>
+    <!-- Toast сповіщення для копіювання -->
+    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl">
+        Посилання скопійовано
     </div>
 
-    <header id="main-header" class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors">
+    <header id="main-header" class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
         <div class="garland-bar"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center space-x-3">
-                <div id="brand-icon-box" class="bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="brand-icon-box" class="bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md shrink-0">
                     <span id="brand-icon" class="text-xl leading-none">🎄</span>
                 </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
                         Навчальний портал <span id="brand-group-accent" class="text-red-600">ТЛ-26008Б</span>
                     </h1>
-                    <p id="live-datetime" class="text-xs text-slate-500 font-medium">Завантаження...</p>
+                    <p id="live-datetime" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Завантаження...</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">✈️ Telegram Mini App</span>
-
-                <button id="settings-btn" onclick="openSettingsModal()" aria-label="Налаштування" title="Налаштування" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
-                    ⚙️
-                </button>
-
-                <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition-all shadow-sm cursor-pointer">
-                    🛡️ Адмін-панель
-                </button>
-
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">✈️ TG</span>
+                <button id="settings-btn" onclick="openSettingsModal()" aria-label="Налаштування" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 cursor-pointer">⚙️</button>
+                <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">🛡️ Адмін</button>
                 <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
                     <span id="user-avatar-emoji">🎅</span> <span id="current-user-name">Гість</span>
-                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Вийти</button>
+                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline cursor-pointer">Вийти</button>
                 </div>
-
                 <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">⏳ Синхронізація...</span>
-                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Визначення тижня...</span>
-                <button id="admin-entry-fab" type="button" onclick="openAuthModal()" aria-label="Вхід адміністратора" title="Вхід адміністратора">
-                    <span aria-hidden="true">🛡️</span><span>Вхід адміністратора</span>
-                </button>
+                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">Визначення тижня...</span>
+                <button id="admin-entry-fab" type="button" onclick="openAuthModal()">🛡️ <span>Вхід адміністратора</span></button>
             </div>
         </div>
     </header>
 
-    <div id="new-year-banner-wrap" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 w-full">
-        <div id="ny-countdown-box" class="hidden bg-gradient-to-r from-red-600/95 via-rose-600/95 to-emerald-700/95 text-white rounded-3xl px-5 py-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="text-2xl sm:text-3xl">🎆</span>
-                <div>
-                    <div id="ny-target-label" class="text-xs uppercase tracking-wider font-extrabold text-amber-200">До Нового року залишилось</div>
-                    <div class="text-sm sm:text-base font-bold">Святковий відлік для групи ТЛ-26008Б</div>
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex-grow w-full space-y-6">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-5">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎅</span>
+                    <span id="schedule-title-text">Новорічний розклад занять</span>
+                </h2>
+                <div class="flex items-center gap-2 w-full md:w-auto justify-between md:justify-end flex-wrap">
+                    <div id="days-tabs" class="flex gap-1 bg-slate-100 p-1 rounded-2xl overflow-x-auto max-w-full"></div>
+                    <button id="add-lesson-btn" onclick="checkAdminAndDo(openAddModal)" class="hidden btn-primary-season px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">+ Додати пару</button>
                 </div>
             </div>
-            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center shrink-0">
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-days" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">днів</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-hours" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">год</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-minutes" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">хв</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-seconds" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">сек</div>
-                </div>
-            </div>
+            <div id="schedule-container" class="space-y-3"></div>
         </div>
 
-        <div id="ny-congrats-box" class="hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 text-white rounded-3xl px-6 py-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 text-center sm:text-left">
-                <span class="text-3xl sm:text-4xl">🥂🎄</span>
-                <div>
-                    <h2 id="ny-congrats-title" class="text-lg sm:text-xl font-extrabold">З Новим роком, ТЛ-26008Б! 🎉</h2>
-                    <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">Бажаємо легких пар, високих балів, тепла, затишку та успіхів у новому році!</p>
-                </div>
-            </div>
-            <button onclick="dismissCongratsBanner()" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all cursor-pointer shrink-0">Згорнути</button>
-        </div>
-    </div>
-
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full grid grid-cols-1 gap-6">
-        <div class="space-y-6">
-            <!-- РОЗКЛАД -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎅</span>
-                        <span id="schedule-title-text">Новорічний розклад занять</span>
-                    </h2>
-                    <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
-                        <div id="days-tabs" class="flex flex-wrap gap-1 bg-slate-100/90 p-1 rounded-2xl"></div>
-                        <button id="add-lesson-btn" onclick="checkAdminAndDo(openAddModal)" class="hidden btn-primary-season px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
-                            + Додати пару
-                        </button>
-                    </div>
-                </div>
-                <div id="schedule-container" class="space-y-3.5"></div>
-            </div>
-
-            <!-- ШВИДКІ СЕРВІСИ -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white/95 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                         <span id="services-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎁</span> Швидкі сервіси
                     </h3>
-                    <button id="add-service-btn" onclick="checkAdminAndDo(openServiceModal)" class="hidden btn-accent-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-                        + Додати сервіс
-                    </button>
+                    <button id="add-service-btn" onclick="checkAdminAndDo(openServiceModal)" class="hidden btn-accent-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">+ Додати сервіс</button>
                 </div>
-                <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+                    <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">👨‍🏫</span> Викладачі
+                </h3>
+                <div id="teachers-container" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
             </div>
         </div>
-
     </main>
 
-    <!-- ФУФЛИК ЗБОКУ -->
+    <!-- Фуфлик -->
     <div id="fuflyk-widget" aria-live="polite">
-        <div id="fuflyk-speech">Привіт, я фуфлик! 👋</div>
+        <div id="fuflyk-speech">Привіт, я Фуфлик! 👋</div>
         <div class="fuflyk-body-wrap">
             <button id="fuflyk-close" type="button" onclick="hideFuflyk()" title="Сховати">×</button>
-            <button id="fuflyk-character" class="mood-wave" type="button" onclick="pokeFuflyk()" aria-label="Фуфлик">
-                <svg id="fuflyk-svg" viewBox="0 0 120 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="fuflykFurGrad" cx="42%" cy="32%" r="65%">
-                            <stop offset="0%" stop-color="#7dd3fc"/>
-                            <stop offset="55%" stop-color="#38bdf8"/>
-                            <stop offset="100%" stop-color="#0284c7"/>
-                        </radialGradient>
-                        <radialGradient id="fuflykBellyGrad" cx="50%" cy="40%" r="60%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="100%" stop-color="#e0f2fe"/>
-                        </radialGradient>
-                        <linearGradient id="fuflykScarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f43f5e"/>
-                            <stop offset="50%" stop-color="#fb7185"/>
-                            <stop offset="100%" stop-color="#e11d48"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- М'яка тінь знизу -->
-                    <ellipse cx="60" cy="119" rx="26" ry="4.5" fill="rgba(15, 23, 42, 0.16)"/>
-
-                    <!-- Лапки-ніжки -->
-                    <g id="fuflyk-feet">
-                        <ellipse cx="46" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                        <circle cx="41" cy="112" r="1.4" fill="#bae6fd"/>
-                        <circle cx="46" cy="111.5" r="1.4" fill="#bae6fd"/>
-                        <circle cx="51" cy="112" r="1.4" fill="#bae6fd"/>
-
-                        <ellipse cx="74" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                        <circle cx="69" cy="112" r="1.4" fill="#bae6fd"/>
-                        <circle cx="74" cy="111.5" r="1.4" fill="#bae6fd"/>
-                        <circle cx="79" cy="112" r="1.4" fill="#bae6fd"/>
-                    </g>
-
-                    <!-- Ліва ручка (махає!) -->
-                    <g class="fuflyk-arm-left">
-                        <path d="M37 76 C22 68, 14 55, 19 46 C23 39, 32 43, 35 53 L41 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <!-- Долонька та пальчики -->
-                        <circle cx="22" cy="49" r="6.5" fill="#7dd3fc"/>
-                        <circle cx="17" cy="45" r="2.2" fill="#bae6fd"/>
-                        <circle cx="21" cy="42.5" r="2.2" fill="#bae6fd"/>
-                        <circle cx="25.5" cy="43.5" r="2.2" fill="#bae6fd"/>
-                        <!-- Подушечка лапки -->
-                        <ellipse cx="22.5" cy="50" rx="3" ry="2.3" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Права ручка -->
-                    <g class="fuflyk-arm-right">
-                        <path d="M83 76 C97 71, 104 61, 100 53 C96 47, 88 50, 85 59 L79 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <circle cx="97" cy="56" r="6" fill="#7dd3fc"/>
-                        <ellipse cx="96.5" cy="56.5" rx="2.7" ry="2" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Вушка -->
-                    <g class="fuflyk-ear-left">
-                        <path d="M37 36 C26 18, 33 8, 46 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M38 33 C31 21, 35 15, 43 25 Z" fill="#fda4af"/>
-                    </g>
-                    <g class="fuflyk-ear-right">
-                        <path d="M83 36 C94 18, 87 8, 74 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M82 33 C89 21, 85 15, 77 25 Z" fill="#fda4af"/>
-                    </g>
-
-                    <!-- Чубчик на маківці -->
-                    <g class="fuflyk-tuft">
-                        <path d="M54 25 C53 15, 60 11, 61 21 C64 13, 70 15, 66 25 Z" fill="#fde047" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>
-                    </g>
-
-                    <!-- Пухнастий тулуб / голова -->
-                    <path d="M60 23 C82 23, 93 38, 93 64 C93 92, 81 110, 60 110 C39 110, 27 92, 27 64 C27 38, 38 23, 60 23 Z"
-                          fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.8"/>
-
-                    <!-- Пухнасті щічки по боках -->
-                    <path d="M27 56 L21 59 L27 63 L22 67 L28 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
-                    <path d="M93 56 L99 59 L93 63 L98 67 L92 70" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4" stroke-linejoin="round"/>
-
-                    <!-- Світлий животик -->
-                    <ellipse cx="60" cy="89" rx="20" ry="16" fill="url(#fuflykBellyGrad)"/>
-
-                    <!-- Затишний шарфик -->
-                    <path d="M35 72 Q60 80 85 72 Q87 77 83 80 Q60 88 37 80 Q33 77 35 72 Z" fill="url(#fuflykScarfGrad)"/>
-                    <path d="M68 78 L75 93 L66 95 L62 80 Z" fill="#f43f5e"/>
-                    <line x1="69" y1="84" x2="73" y2="83" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
-                    <line x1="70" y1="89" x2="74" y2="88" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <!-- Бровки (змінюються від емоції) -->
-                    <g id="fuflyk-brows">
-                        <path id="fuflyk-brow-l" d="M40 43 Q46 39 52 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                        <path id="fuflyk-brow-r" d="M68 43 Q74 39 80 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <!-- Очі: Звичайні / Щасливі / Підморгування / Здивовані -->
-                    <g id="fuflyk-eyes-normal" class="fuflyk-eyes-group">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="46.8" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="48.5" cy="50.8" r="2" fill="#ffffff"/>
-                        <circle cx="44.8" cy="54.8" r="1" fill="#ffffff"/>
-
-                        <circle cx="74" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="73.2" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="75" cy="50.8" r="2" fill="#ffffff"/>
-                        <circle cx="71.2" cy="54.8" r="1" fill="#ffffff"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-happy" class="hidden">
-                        <path d="M39 54 Q46 46 53 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                        <path d="M67 54 Q74 46 81 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-wink" class="hidden">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/>
-                        <circle cx="47" cy="53" r="5" fill="#0f172a"/>
-                        <circle cx="48.6" cy="50.8" r="2" fill="#ffffff"/>
-                        <path d="M67 53 Q74 48 81 53" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-
-                    <g id="fuflyk-eyes-love" class="hidden">
-                        <path d="M46 58 C46 58 38 53 38 48.5 C38 46 40.5 44.5 43 46.5 C44.5 47.7 46 49.5 46 49.5 C46 49.5 47.5 47.7 49 46.5 C51.5 44.5 54 46 54 48.5 C54 53 46 58 46 58 Z" fill="#f43f5e"/>
-                        <path d="M74 58 C74 58 66 53 66 48.5 C66 46 68.5 44.5 71 46.5 C72.5 47.7 74 49.5 74 49.5 C74 49.5 75.5 47.7 77 46.5 C79.5 44.5 82 46 82 48.5 C82 53 74 58 74 58 Z" fill="#f43f5e"/>
-                    </g>
-
-                    <!-- Рум'янець на щічках -->
-                    <ellipse cx="36" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
-                    <ellipse cx="84" cy="61" rx="5" ry="3" fill="#fb7185" opacity="0.72"/>
-
-                    <!-- Носик -->
-                    <ellipse cx="60" cy="58" rx="3.2" ry="2.2" fill="#0f172a"/>
-                    <circle cx="59" cy="57.3" r="0.9" fill="#ffffff"/>
-
-                    <!-- Ротик (різні емоції) -->
-                    <g id="fuflyk-mouth-smile">
-                        <path d="M51 63 Q60 71 69 63" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                    </g>
-                    <g id="fuflyk-mouth-laugh" class="hidden">
-                        <path d="M50 62 Q60 75 70 62 Z" fill="#9f1239" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path d="M54 67 Q60 72 66 67 Q60 64 54 67 Z" fill="#fb7185"/>
-                    </g>
-                    <g id="fuflyk-mouth-wow" class="hidden">
-                        <ellipse cx="60" cy="66" rx="4.5" ry="5.5" fill="#9f1239" stroke="#0f172a" stroke-width="2.2"/>
-                    </g>
+            <button id="fuflyk-character" type="button" onclick="pokeFuflyk()" aria-label="Фуфлик">
+                <svg viewBox="0 0 120 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="119" rx="26" ry="4.5" fill="rgba(15,23,42,0.16)"/>
+                    <path d="M60 23 C82 23, 93 38, 93 64 C93 92, 81 110, 60 110 C39 110, 27 92, 27 64 C27 38, 38 23, 60 23 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/>
+                    <ellipse cx="60" cy="89" rx="20" ry="16" fill="#e0f2fe"/>
+                    <circle cx="46" cy="53" r="6" fill="#0f172a"/><circle cx="74" cy="53" r="6" fill="#0f172a"/>
+                    <circle cx="48" cy="51" r="2" fill="#fff"/><circle cx="76" cy="51" r="2" fill="#fff"/>
+                    <path d="M51 64 Q60 72 69 64" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
                 </svg>
             </button>
         </div>
     </div>
 
-    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">⚙️ Налаштування</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
-                <div>
-                    <div class="text-xs font-extrabold text-slate-800">❄️ Літаючі частинки</div>
-                    <div class="text-[11px] text-slate-500">Сніг, листя та інші анімовані елементи</div>
-                </div>
-                <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
-            </div>
-            <div class="flex justify-end">
-                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">🛡️ Адмін-панель порталу</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Керування адміністраторами та оформленням порталу</p>
-                </div>
-                <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
-            </div>
-            <div class="py-4 overflow-y-auto flex-grow space-y-5">
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h4 class="text-xs font-bold text-slate-800">🎨 Стиль оформлення порталу</h4>
-                            <p class="text-[11px] text-slate-500">Застосовується для всіх відвідувачів</p>
-                        </div>
-                        <span id="admin-current-season-label" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800">Активний: ❄️ Зима</span>
-                    </div>
-                    <div id="admin-season-buttons" class="flex flex-wrap gap-2">
-                        <button type="button" data-season="winter" onclick="adminSetSeason('winter')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
-                        <button type="button" data-season="spring" onclick="adminSetSeason('spring')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
-                        <button type="button" data-season="summer" onclick="adminSetSeason('summer')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
-                        <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
-                        <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
-                    </div>
-                </div>
-
-                <div id="admin-create-section" class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
-                    <div>
-                        <h4 class="text-xs font-bold text-slate-800">➕ Створити акаунт адміністратора</h4>
-                        <p class="text-[11px] text-slate-500">Доступ до створення нових адміністраторів має головний адміністратор.</p>
-                    </div>
-                    <form id="admin-create-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input id="admin-new-firstname" type="text" required maxlength="60" placeholder="Ім'я" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-lastname" type="text" required maxlength="60" placeholder="Прізвище" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-nickname" type="text" required maxlength="40" placeholder="Логін адміністратора" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-password" type="password" required minlength="10" autocomplete="new-password" placeholder="Пароль (від 10 символів)" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <div class="sm:col-span-2 flex justify-end">
-                            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Створити адміністратора</button>
-                        </div>
-                    </form>
-                    <p id="admin-create-message" class="hidden text-[11px] font-semibold"></p>
-                </div>
-
-                <div id="admin-cleanup-section" class="bg-rose-50 p-4 rounded-2xl border border-rose-200/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <div>
-                        <h4 class="text-xs font-bold text-rose-800">🧹 Видалити звичайні акаунти</h4>
-                        <p class="text-[11px] text-rose-700">Залишаться лише акаунти з правами адміністратора. Дія незворотна.</p>
-                    </div>
-                    <button onclick="cleanupNonAdminAccounts()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer shrink-0">Видалити звичайні акаунти</button>
-                </div>
-
-                <div>
-                    <div class="flex justify-between items-center mb-3">
-                        <h4 class="text-sm font-bold text-slate-800">🛡️ Адміністратори порталу</h4>
-                        <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-semibold cursor-pointer">🔄 Оновити</button>
-                    </div>
-                    <div id="admin-users-list" class="space-y-2.5"></div>
-                </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex justify-end">
-                <button onclick="closeAdminPanel()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[70] flex items-center justify-center p-4">
-        <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <button type="button" onclick="closeAuthModal()" aria-label="Закрити" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
-            <div class="text-center mb-5 pt-2">
-                <div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">🛡️</div>
-                <h3 class="text-lg font-extrabold text-slate-900">Вхід адміністратора</h3>
-                <p class="text-xs text-slate-500 mt-1">Розклад і швидкі сервіси відкриті всім. Вхід потрібен лише для керування сайтом.</p>
-            </div>
-            <form id="login-form" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Логін адміністратора</label>
-                    <input type="text" id="login-nickname" autocomplete="username" placeholder="Введіть логін" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
-                    <input type="password" id="login-password" autocomplete="current-password" placeholder="Введіть пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін або пароль, або цей акаунт не має прав адміністратора.</p>
-                <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Увійти як адміністратор</button>
-                <p class="text-[10px] text-slate-400 text-center leading-relaxed">Звичайним відвідувачам вхід не потрібен. Ця форма лише для адміністраторів.</p>
-            </form>
-        </div>
-    </div>
-
-    <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
-            <p id="info-modal-text" class="text-sm font-bold text-slate-800 mb-4"></p>
-            <button onclick="closeInfoModal()" class="btn-primary-season px-5 py-2 rounded-2xl text-xs font-bold cursor-pointer">Зрозуміло</button>
-        </div>
-    </div>
-
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🗑️ Підтвердження</h3>
-            <p id="confirm-text" class="text-xs text-slate-600 mb-5">Ви дійсно хочете видалити цей елемент?</p>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Так, видалити</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати пару</h3>
-            <form id="lesson-form" class="space-y-4">
-                <input type="hidden" id="edit-index">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">День тижня</label>
-                    <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 font-medium">
-                        <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Час початку</label>
-                        <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Тип заняття</label>
-                        <input type="text" id="lesson-type" placeholder="Лекція / Практика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва предмету</label>
-                    <input type="text" id="lesson-name" placeholder="Вища математика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Викладач</label>
-                        <input type="text" id="lesson-teacher" placeholder="Іванов І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Аудиторія</label>
-                        <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (Zoom / Meet)</label>
-                    <input type="url" id="lesson-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="service-modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати сервіс</h3>
-            <form id="service-form" class="space-y-4">
-                <input type="hidden" id="service-edit-index">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва сервісу</label>
-                    <input type="text" id="service-name" placeholder="Google Classroom" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Опис</label>
-                    <input type="text" id="service-desc" placeholder="Завдання та матеріали" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Іконка (емадзі)</label>
-                    <input type="text" id="service-icon" placeholder="🎓" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (URL)</label>
-                    <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                    <button type="submit" class="btn-accent-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <script>
-        const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
-        const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
-        const ADMIN_SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
-        const LESSON_DURATION_MINUTES = 80;
-        const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
-        const SUPER_ADMIN_TG_IDS = [];
-
-        const tgWebApp = window.Telegram?.WebApp || null;
-        const tgUser = tgWebApp?.initDataUnsafe?.user || null;
-        const isTelegramMiniApp = Boolean(tgUser?.id);
-
-        if (tgWebApp) {
-            try {
-                tgWebApp.ready();
-                tgWebApp.expand();
-                tgWebApp.setHeaderColor?.('#ffffff');
-            } catch (_) {}
-        }
-
-        // === ФУФЛИК (ЕМОЦІЇ ТА АНІМАЦІЯ) ===
-        const fuflykStates = [
-            {
-                text: "Привіт, я фуфлик! 👋",
-                eyes: "normal",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#38bdf8"
-            },
-            {
-                text: "Ура! Радий тебе бачити! 😄✨",
-                eyes: "happy",
-                mouth: "laugh",
-                moodClass: "mood-happy",
-                borderColor: "#fbbf24"
-            },
-            {
-                text: "Не забудь відмітитись на парі! 😉✅",
-                eyes: "wink",
-                mouth: "smile",
-                moodClass: "mood-wave",
-                borderColor: "#34d399"
-            },
-            {
-                text: "Ого, ти сьогодні суперпродуктивний! 😮🔥",
-                eyes: "normal",
-                mouth: "wow",
-                moodClass: "mood-happy",
-                borderColor: "#fb923c"
-            },
-            {
-                text: "ТЛ-26008Б — найкраща група! 💖🐾",
-                eyes: "love",
-                mouth: "laugh",
-                moodClass: "mood-love",
-                borderColor: "#f43f5e"
-            }
-        ];
-        let fuflykStateIdx = 0;
-
-        function setFuflykEmotion(state) {
-            const speech = document.getElementById('fuflyk-speech');
-            const charBtn = document.getElementById('fuflyk-character');
-            if (!speech || !charBtn) return;
-
-            speech.innerText = state.text;
-            speech.style.borderColor = state.borderColor || '#38bdf8';
-
-            ['normal', 'happy', 'wink', 'love'].forEach(type => {
-                document.getElementById(`fuflyk-eyes-${type}`)?.classList.toggle('hidden', type !== state.eyes);
-            });
-
-            ['smile', 'laugh', 'wow'].forEach(type => {
-                document.getElementById(`fuflyk-mouth-${type}`)?.classList.toggle('hidden', type !== state.mouth);
-            });
-
-            const browL = document.getElementById('fuflyk-brow-l');
-            const browR = document.getElementById('fuflyk-brow-r');
-            if (browL && browR) {
-                if (state.mouth === 'wow') {
-                    browL.setAttribute('d', 'M40 39 Q46 34 52 39');
-                    browR.setAttribute('d', 'M68 39 Q74 34 80 39');
-                } else if (state.eyes === 'wink') {
-                    browL.setAttribute('d', 'M40 42 Q46 38 52 42');
-                    browR.setAttribute('d', 'M68 45 Q74 43 80 45');
-                } else {
-                    browL.setAttribute('d', 'M40 43 Q46 39 52 43');
-                    browR.setAttribute('d', 'M68 43 Q74 39 80 43');
-                }
-            }
-
-            charBtn.classList.remove('mood-wave', 'mood-happy', 'mood-love');
-            charBtn.classList.add(state.moodClass);
-        }
-
-        function showFuflykOnEnter() {
-            const el = document.getElementById('fuflyk-widget');
+        function showToast(text) {
+            const el = document.getElementById('toast-msg');
             if (!el) return;
-            fuflykStateIdx = 0;
-            setFuflykEmotion(fuflykStates[0]);
-            setTimeout(() => el.classList.add('fuflyk-visible'), 350);
+            el.textContent = text;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
         }
 
-        function pokeFuflyk() {
-            const charBtn = document.getElementById('fuflyk-character');
-            fuflykStateIdx = (fuflykStateIdx + 1) % fuflykStates.length;
-            setFuflykEmotion(fuflykStates[fuflykStateIdx]);
-            if (charBtn) {
-                charBtn.classList.remove('fuflyk-pop');
-                void charBtn.offsetWidth;
-                charBtn.classList.add('fuflyk-pop');
-            }
-        }
-
-        function hideFuflyk() {
-            document.getElementById('fuflyk-widget')?.classList.remove('fuflyk-visible');
-        }
-
-        function sanitizeDbKey(str) {
-            return String(str || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_');
-        }
-
-        function isSuperAdminNick(nick) {
-            const value = String(nick || '').replace(/^@/, '').trim().toLowerCase();
-            return SUPER_ADMIN_NICKS.some(name => name.toLowerCase() === value);
-        }
-
-        function formatUsernameDisplay(user) {
-            if (!user) return '';
-            const raw = String(user.username || '').replace(/^@/, '').trim();
-            if (raw && !raw.startsWith('tg_')) return `@${raw}`;
-            const nick = String(user.nickname || '').replace(/^@/, '').trim();
-            if (nick && !nick.startsWith('tg_')) return `@${nick}`;
-            return '';
-        }
-
-        function formatUserFullDisplay(user) {
-            if (!user) return 'Гість';
-            const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
-            const uname = formatUsernameDisplay(user);
-            if (fullName && uname) return `${fullName} ${uname}`;
-            return fullName || uname || 'Гість';
-        }
-
-        function isAuthorizedUser() {
-            return hasAdminRights();
-        }
-
-        function populateFallingLayer(layerId, icons, count) {
-            const layer = document.getElementById(layerId);
-            if (!layer) return;
-            const frag = document.createDocumentFragment();
-            for (let i = 0; i < count; i++) {
-                const el = document.createElement('span');
-                el.className = 'falling-item';
-                el.textContent = icons[i % icons.length];
-                el.style.left = `${(i * 4.2) % 100}%`;
-                el.style.fontSize = `${12 + (i % 4) * 4}px`;
-                el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
-                el.style.animationDelay = `${-(i % 9) * 1.4}s`;
-                frag.appendChild(el);
-            }
-            layer.replaceChildren(frag);
-        }
-
-        populateFallingLayer('snow-layer', ['❄️', '❅', '❆', '•'], 24);
-        populateFallingLayer('spring-leaves-layer', ['🌿', '🌸', '🍃', '🌱'], 18);
-        populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 20);
-
-        const SEASON_CONFIGS = {
-            winter: {
-                bodyClass: 'season-winter', adminBadge: '❄️ Зима',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🎄', groupAccentClass: 'text-red-600', avatarEmoji: '🎅',
-                scheduleTitle: 'Новорічний розклад занять', scheduleIcon: '🎅',
-                scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                attendanceIcon: '🎄', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
-            },
-            spring: {
-                bodyClass: 'season-spring', adminBadge: '🌸 Весна',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🌸', groupAccentClass: 'text-emerald-600', avatarEmoji: '🌷',
-                scheduleTitle: 'Весняний розклад занять', scheduleIcon: '🌷',
-                scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                attendanceIcon: '🌱', attendanceIconBadgeClass: 'p-2 bg-pink-50 rounded-xl text-pink-600',
-                servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                teachersIcon: '👩‍🏫', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
-            },
-            summer: {
-                bodyClass: 'season-summer', adminBadge: '☀️ Літо',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-amber-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '☀️', groupAccentClass: 'text-amber-600', avatarEmoji: '😎',
-                scheduleTitle: 'Літній розклад занять', scheduleIcon: '☀️',
-                scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                attendanceIcon: '🌊', attendanceIconBadgeClass: 'p-2 bg-sky-50 rounded-xl text-sky-600',
-                servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
-            },
-            autumn: {
-                bodyClass: 'season-autumn', adminBadge: '🍂 Осінь',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-orange-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🍂', groupAccentClass: 'text-orange-600', avatarEmoji: '🍁',
-                scheduleTitle: 'Осінній розклад занять', scheduleIcon: '🍂',
-                scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                attendanceIcon: '🍁', attendanceIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-700',
-                servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                teachersIcon: '🎓', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
-            },
-            normal: {
-                bodyClass: 'season-normal', adminBadge: '📚 Звичайний',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '📚', groupAccentClass: 'text-blue-600', avatarEmoji: '👤',
-                scheduleTitle: 'Розклад занять', scheduleIcon: '📅',
-                scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
-                attendanceIcon: '✅', attendanceIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
-            }
-        };
-
-        let currentSeason = 'winter';
-        let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
-        let congratsDismissed = false;
-
-        function updateParticlesUI() {
-            document.body.classList.toggle('particles-active', particlesEnabled);
-            const btn = document.getElementById('particles-toggle-btn');
-            if (btn) {
-                btn.innerText = particlesEnabled ? 'УВІМК' : 'ВИМК';
-                btn.className = particlesEnabled
-                    ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
-                    : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 hover:bg-slate-400 text-slate-800 cursor-pointer";
-            }
-        }
-
-        function toggleParticles() {
-            particlesEnabled = !particlesEnabled;
-            localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
-            updateParticlesUI();
-        }
-
-        function openSettingsModal() {
-            updateParticlesUI();
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-        function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-
-        function updateAdminSeasonButtonsUI() {
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            const currentLabel = document.getElementById('admin-current-season-label');
-            if (currentLabel) currentLabel.innerText = `Активний: ${cfg.adminBadge}`;
-
-            document.querySelectorAll('.season-choice-btn').forEach(btn => {
-                const s = btn.getAttribute('data-season');
-                btn.className = s === currentSeason
-                    ? "season-choice-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white border border-blue-700 shadow-2xs cursor-pointer"
-                    : "season-choice-btn px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer";
-            });
-        }
-
-        function applySeasonUI() {
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
-            document.body.classList.add(cfg.bodyClass);
-
-            document.getElementById('main-header').className = cfg.headerClass;
-            document.getElementById('brand-icon-box').className = cfg.iconBoxClass;
-            document.getElementById('brand-icon').innerText = cfg.brandIcon;
-            document.getElementById('brand-group-accent').className = cfg.groupAccentClass;
-            document.getElementById('user-avatar-emoji').innerText = cfg.avatarEmoji;
-
-            document.getElementById('schedule-title-text').innerText = cfg.scheduleTitle;
-            document.getElementById('schedule-icon-badge').className = cfg.scheduleIconBadgeClass;
-            document.getElementById('schedule-icon-badge').innerText = cfg.scheduleIcon;
-
-            document.getElementById('services-icon-badge').className = cfg.servicesIconBadgeClass;
-            document.getElementById('services-icon-badge').innerText = cfg.servicesIcon;
-
-            const teachersIconBadge = document.getElementById('teachers-icon-badge');
-            if (teachersIconBadge) {
-                teachersIconBadge.className = cfg.teachersIconBadgeClass;
-                teachersIconBadge.innerText = cfg.teachersIcon;
-            }
-
-            updateParticlesUI();
-            updateWeekBadge();
-            updateAdminSeasonButtonsUI();
-            updateNewYearCountdown();
-        }
-
-        async function adminSetSeason(seasonKey) {
-            if (!hasAdminRights() || !SEASON_CONFIGS[seasonKey]) return;
-            currentSeason = seasonKey;
-            applySeasonUI();
-            await saveCloudData();
-        }
-
-        function dismissCongratsBanner() {
-            congratsDismissed = true;
-            document.getElementById('ny-congrats-box').classList.add('hidden');
-        }
-
-        function updateNewYearCountdown() {
-            const countdownBox = document.getElementById('ny-countdown-box');
-            const congratsBox = document.getElementById('ny-congrats-box');
-            if (!countdownBox || !congratsBox) return;
-
-            if (currentSeason !== 'winter') {
-                countdownBox.classList.add('hidden');
-                congratsBox.classList.add('hidden');
-                return;
-            }
-
-            const now = new Date();
-            const year = now.getFullYear();
-            const diffMs = new Date(year + 1, 0, 1, 0, 0, 0, 0).getTime() - now.getTime();
-
-            if (diffMs <= 0) {
-                countdownBox.classList.add('hidden');
-                if (!congratsDismissed) {
-                    document.getElementById('ny-congrats-title').innerText = `З Новим ${year + 1} роком, ТЛ-26008Б! 🎉`;
-                    congratsBox.classList.remove('hidden');
+        async function copyLink(btn, url) {
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('Посилання скопійовано 📋');
+                if (btn) {
+                    const prev = btn.textContent;
+                    btn.textContent = '✅';
+                    setTimeout(() => { btn.textContent = prev; }, 1200);
                 }
-                return;
-            }
-
-            countdownBox.classList.remove('hidden');
-            congratsBox.classList.add('hidden');
-            document.getElementById('ny-target-label').innerText = `До Нового ${year + 1} року залишилось`;
-
-            const totalSec = Math.floor(diffMs / 1000);
-            document.getElementById('ny-days').innerText = String(Math.floor(totalSec / 86400)).padStart(2, '0');
-            document.getElementById('ny-hours').innerText = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
-            document.getElementById('ny-minutes').innerText = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-            document.getElementById('ny-seconds').innerText = String(totalSec % 60).padStart(2, '0');
-        }
-
-        let currentUser = null;
-
-        let pendingAction = null;
-        let confirmCallback = null;
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function escapeJs(str) {
-            return escapeHtml(str).replace(/'/g, "\\'");
-        }
-
-        function getTodayIsoDate() {
-            const now = new Date();
-            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-        }
-
-        function isSuperAdmin() {
-            if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username) || isSuperAdminNick(currentUser.dbKey)) return true;
-            return Boolean(currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId)));
-        }
-
-        function hasAdminRights() {
-            if (!currentUser) return false;
-            return isSuperAdmin() || currentUser.isAdmin === true;
-        }
-
-        function isAdminAccountRecord(user, dbKey = '') {
-            return Boolean(user && (
-                user.isAdmin === true ||
-                isSuperAdminNick(user.nickname) ||
-                isSuperAdminNick(user.username) ||
-                isSuperAdminNick(dbKey)
-            ));
-        }
-
-        function saveAdminSession(user) {
-            if (!user || !user.nickname) return;
-            try {
-                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
-                    nickname: String(user.nickname),
-                    dbKey: String(user.dbKey || user.nickname),
-                    tgId: user.tgId ? Number(user.tgId) : null,
-                    savedAt: Date.now()
-                }));
-            } catch (error) {
-                console.warn('Не вдалося зберегти сесію адміністратора:', error);
-            }
-        }
-
-        function clearAdminSession() {
-            try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
-        }
-
-        function setAdminSession(user, dbKey, telegramId = null) {
-            currentUser = {
-                firstname: user.firstname || 'Адміністратор',
-                lastname: user.lastname || '',
-                nickname: user.nickname || dbKey,
-                username: user.username || dbKey,
-                dbKey: dbKey,
-                tgId: user.tgId || telegramId || null,
-                isAdmin: true
-            };
-            saveAdminSession(currentUser);
-            renderAll();
-        }
-
-        async function fetchAdminRecord(dbKey) {
-            const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' });
-            if (!response.ok) throw new Error(`Firebase не дозволив прочитати акаунт (HTTP ${response.status}).`);
-            return await response.json();
-        }
-
-        // Відновлюємо вхід після оновлення сторінки, але щоразу повторно перевіряємо права в Firebase.
-        async function restoreAdminSession() {
-            let saved;
-            try {
-                saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
             } catch (_) {
-                clearAdminSession();
-                return false;
-            }
-            if (!saved?.nickname || !saved?.savedAt || Date.now() - Number(saved.savedAt) > ADMIN_SESSION_MAX_AGE) {
-                clearAdminSession();
-                return false;
-            }
-            try {
-                const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
-                const user = await fetchAdminRecord(dbKey);
-                if (!isAdminAccountRecord(user, dbKey)) {
-                    clearAdminSession();
-                    return false;
-                }
-                const currentTelegramId = tgUser?.id ? Number(tgUser.id) : null;
-                const savedTelegramId = saved.tgId ? Number(saved.tgId) : null;
-                const linkedTelegramId = user.tgId ? Number(user.tgId) : null;
-                if ((currentTelegramId && savedTelegramId && currentTelegramId !== savedTelegramId) ||
-                    (currentTelegramId && linkedTelegramId && currentTelegramId !== linkedTelegramId)) {
-                    clearAdminSession();
-                    return false;
-                }
-                setAdminSession(user, dbKey, linkedTelegramId || savedTelegramId || currentTelegramId);
-                return true;
-            } catch (error) {
-                console.warn('Не вдалося відновити сесію адміністратора:', error);
-                return false;
+                showToast('Не вдалося скопіювати');
             }
         }
-
-        // Telegram Mini App: авторизуємо лише наявний адміністраторський запис.
-        // Пошук працює за Telegram ID або за точним username/nickname акаунта.
-        async function initTelegramAdminAuth() {
-            if (!isTelegramMiniApp || !tgUser?.id) return false;
-
-            document.getElementById('tg-badge')?.classList.remove('hidden');
-            const rawUsername = String(tgUser.username || '').replace(/^@/, '').trim();
-            const normalizedUsername = rawUsername.toLowerCase();
-            const telegramId = Number(tgUser.id);
-            let matchedUser = null;
-            let matchedKey = '';
-
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/users.json`, { cache: 'no-store' });
-                if (!response.ok) throw new Error(`Firebase не дозволив перевірити Telegram-акаунт (HTTP ${response.status}).`);
-                const users = (await response.json()) || {};
-
-                const entries = Object.entries(users);
-                // Спершу довіряємо вже прив'язаному Telegram ID.
-                let match = entries.find(([key, user]) =>
-                    isAdminAccountRecord(user, key) && user.tgId && Number(user.tgId) === telegramId
-                );
-
-                // Для першого входу звіряємо Telegram username з логіном/нікнеймом адміністратора.
-                if (!match && normalizedUsername) {
-                    match = entries.find(([key, user]) => {
-                        if (!isAdminAccountRecord(user, key)) return false;
-                        const linkedId = user.tgId ? Number(user.tgId) : null;
-                        if (linkedId && linkedId !== telegramId) return false;
-                        const names = [key, user.nickname, user.username]
-                            .map(value => String(value || '').replace(/^@/, '').trim().toLowerCase());
-                        return names.includes(normalizedUsername);
-                    });
-                }
-
-                if (match) {
-                    matchedKey = match[0];
-                    matchedUser = match[1];
-                    // Запам'ятовуємо прив'язку Telegram ID, щоб надалі не залежати від username.
-                    if (!matchedUser.tgId) {
-                        try {
-                            const linkResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(matchedKey)}.json`, {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ tgId: telegramId, telegramUsername: rawUsername || null })
-                            });
-                            if (linkResponse.ok) matchedUser.tgId = telegramId;
-                        } catch (linkError) {
-                            console.warn('Не вдалося зберегти прив’язку Telegram ID:', linkError);
-                        }
-                    }
-                }
-            } catch (error) {
-                console.warn('Telegram admin auto sign-in was not completed:', error);
-                return false;
-            }
-
-            // Не створюємо профілі для відвідувачів і не даємо права адміністратора звичайному акаунту.
-            if (!matchedUser) return false;
-            setAdminSession(matchedUser, matchedKey, telegramId);
-            return true;
-        }
-
-        async function initializeAdminAuth() {
-            const restored = await restoreAdminSession();
-            if (!restored) await initTelegramAdminAuth();
-            renderAll();
-        }
-
-        function openConfirmModal(message, callback) {
-            const modal = document.getElementById('confirm-modal');
-            const text = document.getElementById('confirm-text');
-            const yesButton = document.getElementById('confirm-yes-btn');
-            if (!modal || !text || !yesButton || typeof callback !== 'function') {
-                showInfoModal('Не вдалося відкрити підтвердження дії.');
-                return;
-            }
-            confirmCallback = callback;
-            text.textContent = message || 'Ви дійсно хочете видалити цей елемент?';
-            yesButton.disabled = false;
-            yesButton.textContent = 'Так, видалити';
-            yesButton.classList.remove('opacity-60', 'cursor-not-allowed');
-            modal.classList.remove('hidden');
-        }
-
-        function closeConfirmModal() {
-            const modal = document.getElementById('confirm-modal');
-            const yesButton = document.getElementById('confirm-yes-btn');
-            modal?.classList.add('hidden');
-            confirmCallback = null;
-            if (yesButton) {
-                yesButton.disabled = false;
-                yesButton.textContent = 'Так, видалити';
-                yesButton.classList.remove('opacity-60', 'cursor-not-allowed');
-            }
-        }
-
-        document.getElementById('confirm-yes-btn').addEventListener('click', async function() {
-            if (typeof confirmCallback !== 'function') return;
-            const callback = confirmCallback;
-            confirmCallback = null;
-            this.disabled = true;
-            this.textContent = 'Видалення...';
-            this.classList.add('opacity-60', 'cursor-not-allowed');
-            document.getElementById('confirm-modal').classList.add('hidden');
-            try {
-                await callback();
-            } catch (error) {
-                showInfoModal(error?.message || 'Не вдалося виконати видалення. Перевірте з’єднання та правила Firebase.');
-            } finally {
-                this.disabled = false;
-                this.textContent = 'Так, видалити';
-                this.classList.remove('opacity-60', 'cursor-not-allowed');
-            }
-        });
-
-        function showInfoModal(msg) {
-            document.getElementById('info-modal-text').innerText = msg;
-            document.getElementById('info-modal').classList.remove('hidden');
-        }
-        function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
-
-        function getCurrentWeekId() {
-            const now = new Date();
-            const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-            return `${sunday.getFullYear()}-${sunday.getMonth() + 1}-${sunday.getDate()}`;
-        }
-
-        function getLessonTimeStatus(dayIndex, timeStr) {
-            const now = new Date();
-            const todayDay = now.getDay();
-            if (todayDay !== dayIndex) {
-                return todayDay > dayIndex || todayDay === 0 ? 'finished' : 'upcoming';
-            }
-            const parts = String(timeStr || '').split(':');
-            if (parts.length < 2) return 'active';
-            const currentMin = now.getHours() * 60 + now.getMinutes();
-            const startMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-            const endMin = startMin + LESSON_DURATION_MINUTES;
-            if (currentMin < startMin) return 'upcoming';
-            if (currentMin <= endMin) return 'active';
-            return 'finished';
-        }
-
-        function checkAdminAndDo(actionCallback) {
-            if (!hasAdminRights()) {
-                pendingAction = actionCallback;
-                openAuthModal();
-                return;
-            }
-            actionCallback();
-        }
-
-        function openAuthModal() {
-            const modal = document.getElementById('auth-modal');
-            const errorEl = document.getElementById('login-error');
-            if (errorEl) errorEl.classList.add('hidden');
-            modal.classList.remove('hidden');
-            document.getElementById('login-nickname')?.focus();
-        }
-
-        function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-            document.getElementById('login-password').value = '';
-        }
-
-        const PASSWORD_HASH_ITERATIONS = 310000;
-
-        function bytesToHex(bytes) {
-            return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        async function derivePasswordHash(password, saltHex, iterations = PASSWORD_HASH_ITERATIONS) {
-            if (!window.crypto?.subtle) throw new Error('Для безпечного входу відкрийте сайт через HTTPS.');
-            const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(part => parseInt(part, 16)));
-            const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-            const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
-            return bytesToHex(new Uint8Array(bits));
-        }
-
-        async function createPasswordRecord(password) {
-            const saltBytes = crypto.getRandomValues(new Uint8Array(16));
-            const salt = bytesToHex(saltBytes);
-            const passwordHash = await derivePasswordHash(password, salt, PASSWORD_HASH_ITERATIONS);
-            return { passwordHash, passwordSalt: salt, passwordIterations: PASSWORD_HASH_ITERATIONS };
-        }
-
-        async function verifyAdminPassword(user, password, dbKey) {
-            if (user?.passwordHash && user?.passwordSalt) {
-                const storedIterations = Number(user.passwordIterations) || PASSWORD_HASH_ITERATIONS;
-                const iterations = Math.min(600000, Math.max(100000, storedIterations));
-                const supplied = await derivePasswordHash(password, user.passwordSalt, iterations);
-                return supplied === user.passwordHash;
-            }
-            if (typeof user?.password === 'string' && user.password === password) {
-                const passwordRecord = await createPasswordRecord(password);
-                const migrated = { ...user, ...passwordRecord };
-                delete migrated.password;
-                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(migrated)
-                });
-                if (!response.ok) throw new Error('Не вдалося оновити захист пароля в базі.');
-                return true;
-            }
-            return false;
-        }
-
-        document.getElementById('login-form').onsubmit = async function(e) {
-            e.preventDefault();
-            const rawNick = document.getElementById('login-nickname').value.replace(/^@/, '').trim();
-            const nickname = sanitizeDbKey(rawNick);
-            const password = document.getElementById('login-password').value;
-            const errorEl = document.getElementById('login-error');
-            errorEl.classList.add('hidden');
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`);
-                if (!response.ok) throw new Error('Помилка з’єднання з базою.');
-                const user = await response.json();
-                const allowedAdmin = isAdminAccountRecord(user, nickname);
-                if (!allowedAdmin || !(await verifyAdminPassword(user, password, nickname))) {
-                    errorEl.classList.remove('hidden');
-                    return;
-                }
-                const telegramId = user.tgId ? Number(user.tgId) : (isTelegramMiniApp && tgUser?.id ? Number(tgUser.id) : null);
-                if (isTelegramMiniApp && tgUser?.id && !user.tgId) {
-                    try {
-                        const linkResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
-                            method: 'PATCH',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ tgId: telegramId, telegramUsername: tgUser.username || null })
-                        });
-                        if (linkResponse.ok) user.tgId = telegramId;
-                    } catch (linkError) {
-                        console.warn('Не вдалося зберегти прив’язку Telegram ID:', linkError);
-                    }
-                }
-                setAdminSession({ ...user, nickname: user.nickname || nickname, username: user.username || rawNick }, nickname, telegramId);
-                renderAll();
-                closeAuthModal();
-                document.getElementById('login-password').value = '';
-                if (pendingAction) {
-                    const callback = pendingAction;
-                    pendingAction = null;
-                    callback();
-                }
-            } catch (error) {
-                errorEl.textContent = error?.message || 'Не вдалося перевірити обліковий запис.';
-                errorEl.classList.remove('hidden');
-            }
-        };
-
-        function logoutUser() {
-            currentUser = null;
-            clearAdminSession();
-            pendingAction = null;
-            closeAdminPanel();
-            closeAuthModal();
-            renderAll();
-        }
-
-        function updateUserUI() {
-            const statusDiv = document.getElementById('user-account-status');
-            const adminEntryBtn = document.getElementById('admin-entry-fab');
-            const logoutBtn = document.getElementById('logout-btn');
-            const nameSpan = document.getElementById('current-user-name');
-            const adminBtn = document.getElementById('admin-panel-btn');
-            const settingsBtn = document.getElementById('settings-btn');
-            const addLessonBtn = document.getElementById('add-lesson-btn');
-            const addServiceBtn = document.getElementById('add-service-btn');
-            const isAdmin = hasAdminRights();
-            if (isAdmin) {
-                const badge = isSuperAdmin() ? ' 👑' : ' 🛡️';
-                nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${badge}`;
-                statusDiv.classList.remove('hidden');
-                statusDiv.classList.add('flex');
-                logoutBtn.classList.remove('hidden');
-            } else {
-                statusDiv.classList.add('hidden');
-                statusDiv.classList.remove('flex');
-            }
-            if (adminEntryBtn) adminEntryBtn.classList.toggle('hidden', isAdmin);
-            // Налаштування доступні кожному відвідувачу; перемикач частинок працює локально.
-            if (settingsBtn) settingsBtn.classList.remove('hidden');
-            adminBtn.classList.toggle('hidden', !isAdmin);
-            addLessonBtn.classList.toggle('hidden', !isAdmin);
-            addServiceBtn.classList.toggle('hidden', !isAdmin);
-        }
-
-        function openAdminPanel() {
-            if (!hasAdminRights()) return;
-            updateAdminSeasonButtonsUI();
-            document.getElementById('admin-modal').classList.remove('hidden');
-            loadUsersForAdmin();
-        }
-        function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
-
-        async function loadUsersForAdmin() {
-            const container = document.getElementById('admin-users-list');
-            const createSection = document.getElementById('admin-create-section');
-            const cleanupSection = document.getElementById('admin-cleanup-section');
-            if (createSection) createSection.classList.toggle('hidden', !isSuperAdmin());
-            if (cleanupSection) cleanupSection.classList.toggle('hidden', !isSuperAdmin());
-            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження адміністраторів...</p>`;
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/users.json`);
-                if (!response.ok) throw new Error('Не вдалося отримати список акаунтів.');
-                const usersObject = (await response.json()) || {};
-                const admins = Object.entries(usersObject).filter(([key, user]) =>
-                    user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key))
-                );
-
-                if (!admins.length) {
-                    container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">У базі не знайдено адміністративних акаунтів.</p>`;
-                    return;
-                }
-
-                const frag = document.createDocumentFragment();
-                admins.forEach(([key, user]) => {
-                    const isOwner = isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key);
-                    const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim() || 'Ім’я не вказано';
-                    const card = document.createElement('div');
-                    card.className = 'flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2';
-                    card.innerHTML = `
-                        <div>
-                            <div class="text-xs font-bold text-slate-900">${escapeHtml(fullName)}</div>
-                            <div class="text-[11px] text-slate-500">@${escapeHtml(user.username || user.nickname || key)}</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${isOwner ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">${isOwner ? '👑 Головний адмін' : '🛡️ Адміністратор'}</span>
-                            ${(!isOwner && isSuperAdmin()) ? `<button onclick="deleteUserAccount('${escapeJs(key)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold cursor-pointer" title="Видалити адміністратора">🗑️</button>` : ''}
-                        </div>
-                    `;
-                    frag.appendChild(card);
-                });
-                container.replaceChildren(frag);
-            } catch (error) {
-                container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">${escapeHtml(error.message || 'Помилка завантаження адміністраторів')}</p>`;
-            }
-        }
-
-        document.getElementById('admin-create-form').onsubmit = async function(e) {
-            e.preventDefault();
-            if (!isSuperAdmin()) return;
-            const message = document.getElementById('admin-create-message');
-            const firstname = document.getElementById('admin-new-firstname').value.trim();
-            const lastname = document.getElementById('admin-new-lastname').value.trim();
-            const rawNick = document.getElementById('admin-new-nickname').value.replace(/^@/, '').trim();
-            const nickname = sanitizeDbKey(rawNick);
-            const password = document.getElementById('admin-new-password').value;
-            const showMessage = (text, success = false) => {
-                message.textContent = text;
-                message.className = `text-[11px] font-semibold ${success ? 'text-emerald-700' : 'text-rose-600'}`;
-            };
-
-            if (!firstname || !lastname || !nickname || password.length < 10) {
-                showMessage('Заповніть усі поля. Пароль має містити щонайменше 10 символів.');
-                return;
-            }
-            try {
-                const existingResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`);
-                if (!existingResponse.ok) throw new Error('Не вдалося перевірити логін.');
-                if (await existingResponse.json()) {
-                    showMessage('Такий логін уже зайнятий.');
-                    return;
-                }
-                const passwordRecord = await createPasswordRecord(password);
-                const payload = { firstname, lastname, nickname, username: rawNick, isAdmin: true, ...passwordRecord, createdAt: new Date().toISOString() };
-                const saveResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
-                    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-                });
-                if (!saveResponse.ok) throw new Error('Не вдалося зберегти адміністратора в базі.');
-                this.reset();
-                showMessage('Акаунт адміністратора створено.', true);
-                await loadUsersForAdmin();
-            } catch (error) {
-                showMessage(error?.message || 'Помилка створення адміністратора.');
-            }
-        };
-
-        async function cleanupNonAdminAccounts() {
-            if (!isSuperAdmin()) return;
-            openConfirmModal('Ви справді хочете видалити всі звичайні акаунти? Акаунти Ivan та Ivan4ik100 і всі інші записи з isAdmin=true залишаться. Дію не можна скасувати.', async function() {
-                const response = await fetch(`${FIREBASE_DB_URL}/users.json`, { cache: 'no-store' });
-                if (!response.ok) throw new Error(`Не вдалося прочитати акаунти з Firebase (HTTP ${response.status}).`);
-                const usersObject = (await response.json()) || {};
-                const removableKeys = Object.entries(usersObject)
-                    .filter(([key, user]) => user && !isAdminAccountRecord(user, key))
-                    .map(([key]) => key);
-
-                if (!removableKeys.length) {
-                    showInfoModal('Звичайних акаунтів не знайдено. Адміністратори залишилися без змін.');
-                    return;
-                }
-
-                let deletedCount = 0;
-                for (const key of removableKeys) {
-                    const deleteResponse = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
-                        method: 'DELETE'
-                    });
-                    if (!deleteResponse.ok) {
-                        throw new Error(`Firebase не дозволив видалити акаунт «${key}» (HTTP ${deleteResponse.status}). Видалено до помилки: ${deletedCount}. Перевірте правила доступу Realtime Database.`);
-                    }
-                    deletedCount += 1;
-                }
-                await loadUsersForAdmin();
-                showInfoModal(`Готово! Видалено звичайних акаунтів: ${deletedCount}. Усі адміністратори залишилися в системі.`);
-            });
-        }
-
-        function deleteUserAccount(nickname) {
-            if (!isSuperAdmin() || isSuperAdminNick(nickname)) return;
-            openConfirmModal(`Ви справді хочете видалити адміністратора «${nickname}»?`, async function() {
-                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
-                    method: 'DELETE'
-                });
-                if (!response.ok) throw new Error(`Не вдалося видалити адміністратора (HTTP ${response.status}). Перевірте правила Firebase.`);
-                await loadUsersForAdmin();
-                showInfoModal(`Акаунт «${nickname}» видалено.`);
-            });
-        }
-
-        let attendanceData = {};
-        let storedWeekId = getCurrentWeekId();
-
-        // Статичний розклад прибрано: актуальні пари завантажуються тільки з Firebase.
-
-        const defaultServices = [
-            { name: "Google Classroom", desc: "Завдання та матеріали", icon: "🎓", link: "https://classroom.google.com" },
-            { name: "E-Learn NUBIP", desc: "Успішність та бали", icon: "💻", link: "https://elearn.nubip.edu.ua" },
-            { name: "Пошта", desc: "Outlook та листи", icon: "✉️", link: "https://outlook.office.com" },
-            { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
-        ];
-
-        const defaultTeachers = [
-            { lastname: "Братішко", firstname: "В'ячеслав", middlename: "В'ячеславович", phone: "", email: "", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"], notes: "" },
-            { lastname: "Ляшенко", firstname: "Я.Г.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Сокульський", firstname: "О.Є.", middlename: "", phone: "", email: "", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"], notes: "" },
-            { lastname: "Савченко", firstname: "Л.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 308 к.11", subjects: ["Інформаційні технології у логістиці"], notes: "" },
-            { lastname: "Степанович", firstname: "О.В.", middlename: "", phone: "", email: "", position: "Викладач", department: "213 к.11 / 205 к.11", subjects: ["Транспортні засоби"], notes: "" },
-            { lastname: "Бурмак", firstname: "А.С.", middlename: "", phone: "", email: "", position: "Викладач (практичні)", department: "205 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Пузаренко", firstname: "Я.В.", middlename: "", phone: "", email: "", position: "Лектор", department: "202 к.11", subjects: ["Українська мова за професійним спрямуванням"], notes: "" },
-            { lastname: "Вербицький", firstname: "С.О.", middlename: "", phone: "", email: "", position: "Викладач", department: "Спортзал", subjects: ["Фізичне виховання"], notes: "" },
-            { lastname: "Сорокіна", firstname: "Т.М.", middlename: "", phone: "", email: "", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"], notes: "" },
-            { lastname: "Колєснік", firstname: "І.В.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "360 к.11", subjects: ["Вступ до фаху"], notes: "" },
-            { lastname: "Василенко-Пащенко", firstname: "О.", middlename: "", phone: "", email: "", position: "Лектор", department: "136 к.111", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Гуща", firstname: "І.О.", middlename: "", phone: "", email: "", position: "Викладач (практика)", department: "317 к.11", subjects: ["Економічна теорія"], notes: "" },
-            { lastname: "Головата", firstname: "Н.А.", middlename: "", phone: "", email: "", position: "Викладач", department: "136 к.11 / 354 к.11", subjects: ["Ділова комунікація"], notes: "" }
-        ];
-
-        let scheduleData = {};
-        let cloudDataLoaded = false;
-        let cloudDataLoadError = false;
-        let servicesData = defaultServices;
-        let teachersData = defaultTeachers;
-        let modalSelectedTeacherSubjects = [];
-
-        function toggleLessonHidden(day, index) {
-            if (!hasAdminRights()) return;
-            const lesson = (scheduleData[day] || [])[index];
-            if (!lesson) return;
-            lesson.hidden = !lesson.hidden;
-            saveCloudData();
-            renderSchedule();
-        }
-
-        async function loadCloudData() {
-            const statusBadge = document.getElementById('sync-status');
-            const currentWeek = getCurrentWeekId();
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`Firebase повернув помилку ${res.status}`);
-                const data = await res.json();
-                if (data && typeof data === 'object') {
-                    // Не підставляємо старий розклад із HTML: Firebase є єдиним джерелом пар.
-                    scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
-                    if (data.services) servicesData = data.services;
-                    if (Array.isArray(data.teachers)) teachersData = data.teachers;
-                    if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
-                    else if (typeof data.winterMode === 'boolean') currentSeason = data.winterMode ? 'winter' : 'normal';
-
-                    attendanceData = data.attendance || {};
-                    storedWeekId = data.attendanceWeekId || currentWeek;
-                } else {
-                    scheduleData = {};
-                    storedWeekId = currentWeek;
-                }
-                cloudDataLoadError = false;
-                statusBadge.innerText = "🟢 Синхронізовано";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
-            } catch (_) {
-                cloudDataLoadError = true;
-                statusBadge.innerText = "🔴 Помилка мережі";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
-            }
-            cloudDataLoaded = true;
-            renderAll();
-        }
-
-        async function saveCloudData() {
-            if (!hasAdminRights()) return false;
-            const statusBadge = document.getElementById('sync-status');
-            statusBadge.innerText = "⏳ Збереження...";
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        schedule: scheduleData,
-                        services: servicesData,
-                        teachers: teachersData,
-                        siteSeason: currentSeason,
-                        attendance: attendanceData,
-                        attendanceWeekId: storedWeekId
-                    })
-                });
-                if (!response.ok) throw new Error(`Firebase повернув помилку ${response.status}. Перевірте правила доступу бази.`);
-                statusBadge.innerText = "🟢 Оновлено для всіх";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
-                return true;
-            } catch (error) {
-                console.error('Не вдалося зберегти портал:', error);
-                statusBadge.innerText = "🔴 Помилка збереження";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
-                return false;
-            }
-        }
-
-        function renderAll() {
-            updateUserUI();
-            applySeasonUI();
-            renderTabs();
-            renderSchedule();
-            renderServices();
-        }
-
-        const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
-        let currentDay = new Date().getDay();
-        if (currentDay === 0 || currentDay === 6) currentDay = 1;
-
-        function updateDateTime() {
-            const now = new Date();
-            document.getElementById('live-datetime').innerText =
-                now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) +
-                ' — ' + now.toLocaleTimeString('uk-UA');
-        }
-
-        function updateWeekBadge() {
-            const d = new Date();
-            const startOfYear = new Date(d.getFullYear(), 0, 1);
-            const weekNumber = Math.ceil((((d - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-            const isNum = weekNumber % 2 === 0;
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.getElementById('week-badge').innerText = isNum ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
-        }
-
-        function renderTabs() {
-            const container = document.getElementById('days-tabs');
-            const frag = document.createDocumentFragment();
-            for (let day = 1; day <= 5; day++) {
-                const btn = document.createElement('button');
-                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${currentDay === day ? 'btn-primary-season' : 'text-slate-600 hover:bg-slate-200/60'}`;
-                btn.innerText = daysNames[day];
-                btn.onclick = () => {
-                    currentDay = day;
-                    renderTabs();
-                    renderSchedule();
-                };
-                frag.appendChild(btn);
-            }
-            container.replaceChildren(frag);
-        }
-
-        function renderSchedule() {
-            const container = document.getElementById('schedule-container');
-            if (!cloudDataLoaded) {
-                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Завантаження розкладу...</div>`;
-                return;
-            }
-            if (cloudDataLoadError) {
-                container.innerHTML = `<div class="text-center py-10 text-rose-500 font-medium text-sm">Не вдалося завантажити розклад. Перевірте з’єднання.</div>`;
-                return;
-            }
-            const dayLessons = scheduleData[currentDay] || [];
-            const canEdit = hasAdminRights();
-
-            const visibleEntries = dayLessons
-                .map((lesson, index) => ({ lesson, index }))
-                .filter(({ lesson }) => canEdit || !lesson.hidden);
-
-            if (!visibleEntries.length) {
-                container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Сьогодні пар немає 🎉</div>`;
-                return;
-            }
-
-            const frag = document.createDocumentFragment();
-            visibleEntries.forEach(({ lesson, index }) => {
-                const isHidden = Boolean(lesson.hidden);
-
-                const teacherDisplayHTML = `<span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span>`;
-
-                const adminButtons = canEdit ? `
-                    <button onclick="checkAdminAndDo(() => toggleLessonHidden(${currentDay}, ${index}))" class="px-2.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${isHidden ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
-                        ${isHidden ? '👁️ Показати' : '🙈 Сховати'}
-                    </button>
-                    <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
-                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold" title="Видалити пару">🗑️</button>
-                ` : '';
-
-                const card = document.createElement('div');
-                card.className = `flex flex-col p-4 rounded-2xl border transition-all ${isHidden ? 'border-amber-300 bg-amber-50/40 opacity-80' : 'border-slate-100 bg-white/60 hover:bg-blue-50/20 hover:border-blue-200/60'}`;
-                card.innerHTML = `
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 w-full">
-                        <div class="flex items-start space-x-3.5">
-                            <div class="bg-blue-50 text-blue-700 font-extrabold px-3 py-2 rounded-xl text-xs shrink-0 border border-blue-100/60">${escapeHtml(lesson.time)}</div>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h4 class="text-sm font-bold text-slate-900">${escapeHtml(lesson.name)}</h4>
-                                    ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Приховано</span>` : ''}
-                                </div>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    Викладач: ${teacherDisplayHTML} • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
-                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
-                            <button onclick="copyLink(this, '${escapeJs(lesson.link)}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer">📋</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
-                            ${adminButtons}
-                        </div>
-                    </div>
-                `;
-                frag.appendChild(card);
-            });
-            container.replaceChildren(frag);
-        }
-
-        function renderServices() {
-            const container = document.getElementById('services-container');
-            const canEdit = hasAdminRights();
-            const frag = document.createDocumentFragment();
-
-            servicesData.forEach((service, index) => {
-                const adminButtons = canEdit ? `
-                    <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                        <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">✏️</button>
-                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm" title="Видалити сервіс">🗑️</button>
-                    </div>
-                ` : '';
-
-                const card = document.createElement('div');
-                card.className = "p-3.5 rounded-2xl border border-slate-200/80 bg-white/70 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all flex items-center justify-between group";
-                card.innerHTML = `
-                    <a href="${escapeHtml(service.link)}" target="_blank" class="flex items-center space-x-3 overflow-hidden flex-grow">
-                        <span class="text-2xl p-2 bg-indigo-50 rounded-xl shrink-0">${escapeHtml(service.icon)}</span>
-                        <div class="truncate">
-                            <h4 class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">${escapeHtml(service.name)}</h4>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(service.desc)}</p>
-                        </div>
-                    </a>
-                    ${adminButtons}
-                `;
-                frag.appendChild(card);
-            });
-            container.replaceChildren(frag);
-        }
-
-        function openAddModal() {
-            document.getElementById('modal-title').innerText = "Додати пару";
-            document.getElementById('edit-index').value = "";
-            document.getElementById('lesson-day').value = currentDay;
-            ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link']
-                .forEach(id => { document.getElementById(id).value = ""; });
-            document.getElementById('lesson-modal').classList.remove('hidden');
-        }
-
-        function editLesson(day, index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const lesson = scheduleData[day]?.[index];
-            if (!lesson) return;
-            document.getElementById('modal-title').innerText = "Редагувати пару";
-            document.getElementById('edit-index').value = index;
-            document.getElementById('lesson-day').value = day;
-            document.getElementById('lesson-time').value = lesson.time;
-            document.getElementById('lesson-type').value = lesson.type;
-            document.getElementById('lesson-name').value = lesson.name;
-            document.getElementById('lesson-teacher').value = lesson.teacher;
-            document.getElementById('lesson-room').value = lesson.room;
-            document.getElementById('lesson-link').value = lesson.link;
-            document.getElementById('lesson-modal').classList.remove('hidden');
-        }
-        function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
-
-        function deleteLesson(day, index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const lesson = scheduleData[day]?.[index];
-            if (!lesson) return;
-            openConfirmModal(`Ви справді хочете видалити пару «${lesson.name}» для всіх?`, async function() {
-                if (!hasAdminRights()) throw new Error('Потрібно увійти як адміністратор.');
-                const previous = [...(scheduleData[day] || [])];
-                scheduleData[day].splice(index, 1);
-                renderSchedule();
-                const saved = await saveCloudData();
-                if (!saved) {
-                    scheduleData[day] = previous;
-                    renderSchedule();
-                    throw new Error('Пару не видалено: Firebase не зберіг зміни. Перевірте правила доступу бази.');
-                }
-                showInfoModal('Пару успішно видалено для всіх відвідувачів.');
-            });
-        }
-
-        document.getElementById('lesson-form').onsubmit = function(e) {
-            e.preventDefault();
-            if (!hasAdminRights()) return;
-            const day = document.getElementById('lesson-day').value;
-            const editIndex = document.getElementById('edit-index').value;
-            const existingHidden = (editIndex !== "" && scheduleData[day]?.[editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
-
-            const newLesson = {
-                time: document.getElementById('lesson-time').value,
-                type: document.getElementById('lesson-type').value,
-                name: document.getElementById('lesson-name').value,
-                teacher: document.getElementById('lesson-teacher').value,
-                room: document.getElementById('lesson-room').value,
-                link: document.getElementById('lesson-link').value,
-                hidden: existingHidden
-            };
-            if (!scheduleData[day]) scheduleData[day] = [];
-            if (editIndex !== "") scheduleData[day][editIndex] = newLesson;
-            else scheduleData[day].push(newLesson);
-
-            saveCloudData();
-            closeAddModal();
-            currentDay = parseInt(day, 10);
-            renderTabs();
-            renderSchedule();
-        };
-
-        function openServiceModal() {
-            document.getElementById('service-modal-title').innerText = "Додати сервіс";
-            document.getElementById('service-edit-index').value = "";
-            document.getElementById('service-name').value = "";
-            document.getElementById('service-desc').value = "";
-            document.getElementById('service-icon').value = "🎓";
-            document.getElementById('service-link').value = "";
-            document.getElementById('service-modal').classList.remove('hidden');
-        }
-
-        function editService(index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const s = servicesData[index];
-            if (!s) return;
-            document.getElementById('service-modal-title').innerText = "Редагувати сервіс";
-            document.getElementById('service-edit-index').value = index;
-            document.getElementById('service-name').value = s.name;
-            document.getElementById('service-desc').value = s.desc;
-            document.getElementById('service-icon').value = s.icon;
-            document.getElementById('service-link').value = s.link;
-            document.getElementById('service-modal').classList.remove('hidden');
-        }
-        function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
-
-        function deleteService(index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const service = servicesData[index];
-            if (!service) return;
-            openConfirmModal(`Ви справді хочете видалити сервіс «${service.name}» для всіх?`, async function() {
-                if (!hasAdminRights()) throw new Error('Потрібно увійти як адміністратор.');
-                const previous = [...servicesData];
-                servicesData.splice(index, 1);
-                renderServices();
-                const saved = await saveCloudData();
-                if (!saved) {
-                    servicesData = previous;
-                    renderServices();
-                    throw new Error('Сервіс не видалено: Firebase не зберіг зміни. Перевірте правила доступу бази.');
-                }
-                showInfoModal('Швидкий сервіс успішно видалено для всіх відвідувачів.');
-            });
-        }
-
-        document.getElementById('service-form').onsubmit = function(e) {
-            e.preventDefault();
-            if (!hasAdminRights()) return;
-            const editIndex = document.getElementById('service-edit-index').value;
-            const newService = {
-                name: document.getElementById('service-name').value,
-                desc: document.getElementById('service-desc').value,
-                icon: document.getElementById('service-icon').value,
-                link: document.getElementById('service-link').value
-            };
-            if (editIndex !== "") servicesData[editIndex] = newService;
-            else servicesData.push(newService);
-            saveCloudData();
-            closeServiceModal();
-            renderServices();
-        };
-
-        updateDateTime();
-        updateNewYearCountdown();
-        renderAll();
-        showFuflykOnEnter();
-        loadCloudData();
-        initializeAdminAuth();
-
-        setInterval(updateDateTime, 1000);
-        setInterval(updateNewYearCountdown, 1000);
-        setInterval(renderSchedule, 30000);
     </script>
 </body>
 </html>
