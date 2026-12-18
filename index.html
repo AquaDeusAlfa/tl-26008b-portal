@@ -646,6 +646,15 @@
           <button type="button" data-week-mode="numerator" onclick="adminSetWeekMode('numerator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Чисельник</button>
           <button type="button" data-week-mode="denominator" onclick="adminSetWeekMode('denominator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Знаменник</button>
         </div>
+        <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold">Порядок в авто-режимі</div>
+            <div id="admin-auto-swap-status" class="text-[11px] text-slate-500 dark:text-slate-400">Стандартний</div>
+          </div>
+          <button type="button" id="swap-auto-week-btn" onclick="adminToggleAutoWeekInvert()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 hover:opacity-90 cursor-pointer">
+            ⇄ Поміняти чисельник ↔ знаменник місцями
+          </button>
+        </div>
       </div>
 
       <!-- Глобальний сезон -->
@@ -672,13 +681,20 @@
 
   <!-- MODAL: Add / Edit Lesson -->
   <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
       <h3 id="modal-title" class="text-lg font-extrabold mb-4">Додати пару</h3>
       <form id="lesson-form" class="space-y-3">
         <input type="hidden" id="edit-index">
-        <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
-        </select>
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
+          </select>
+          <select id="lesson-week" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="always">Тиждень: Завжди</option>
+            <option value="numerator">Тільки Чисельник</option>
+            <option value="denominator">Тільки Знаменник</option>
+          </select>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
           <select id="lesson-type" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
@@ -701,6 +717,20 @@
           <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
         </div>
         <input type="url" id="lesson-link" placeholder="https://zoom.us/... або https://meet.google.com/..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+
+        <!-- Аватарка / Фото пари (тільки адмін) -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">🖼️ Аватарка пари (необов'язково)</span>
+            <button type="button" id="lesson-image-clear" onclick="clearLessonImage()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Видалити фото</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="lesson-image-preview" alt="Прев'ю" class="hidden w-12 h-12 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
+            <input type="file" id="lesson-image-input" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
+          </div>
+          <input type="hidden" id="lesson-image-data">
+        </div>
+
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
           <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
@@ -762,12 +792,15 @@
     let currentSeason = 'winter';
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
     let weekMode = 'auto';
+    let invertAutoWeek = false;
 
     function getAutoWeekType() {
       const d = new Date();
       const start = new Date(d.getFullYear(), 0, 1);
       const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
-      return weekNum % 2 === 0 ? 'numerator' : 'denominator';
+      const isEven = weekNum % 2 === 0;
+      const effectiveEven = invertAutoWeek ? !isEven : isEven;
+      return effectiveEven ? 'numerator' : 'denominator';
     }
 
     function getActiveWeekType() {
@@ -843,6 +876,16 @@
       await saveCloudData();
       const label = mode === 'auto' ? 'Авто (по даті)' : (mode === 'numerator' ? 'Чисельник' : 'Знаменник');
       showToast(`Тиждень: ${label}`);
+    }
+
+    async function adminToggleAutoWeekInvert() {
+      if (!hasAdminRights()) return;
+      invertAutoWeek = !invertAutoWeek;
+      renderDateAndWeek();
+      renderSchedule();
+      await saveCloudData();
+      const autoLabel = getAutoWeekType() === 'numerator' ? 'Чисельник' : 'Знаменник';
+      showToast(`Авто-порядок змінено. Зараз за датою: ${autoLabel}`);
     }
 
     function updateNewYearCountdown() {
@@ -1080,6 +1123,7 @@
           if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') {
             weekMode = data.weekMode;
           }
+          invertAutoWeek = Boolean(data.invertAutoWeek);
           if (data.siteSeason && SEASON_META[data.siteSeason]) {
             currentSeason = data.siteSeason;
           }
@@ -1106,7 +1150,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             schedule: scheduleData, services: servicesData, teachers: teachersData,
-            siteSeason: currentSeason, weekMode, attendance: attendanceData, attendanceWeekId: storedWeekId
+            siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId
           })
         });
       } catch (_) { showToast('Помилка збереження в Firebase'); }
@@ -1126,6 +1170,12 @@
       const modeLabel = document.getElementById('admin-week-mode-label');
       if (modeLabel) {
         modeLabel.textContent = weekMode === 'auto' ? `Авто (${wLabel})` : `Вручну: ${wLabel}`;
+      }
+      const swapStatus = document.getElementById('admin-auto-swap-status');
+      if (swapStatus) {
+        swapStatus.textContent = invertAutoWeek
+          ? 'Поміняно місцями (інвертовано)'
+          : 'Стандартний порядок';
       }
       document.querySelectorAll('.week-mode-btn').forEach(btn => {
         const active = btn.dataset.weekMode === weekMode;
@@ -1187,19 +1237,32 @@
       }
 
       const raw = scheduleData[currentDay] || [];
-      const entries = raw.map((lesson, idx) => ({ lesson, idx })).filter(({ lesson }) => canEdit || !lesson.hidden);
+      const allEntries = raw.map((lesson, idx) => {
+        const lWeek = lesson.week || 'always';
+        const matchesWeek = (lWeek === 'always' || lWeek === activeWeek);
+        return { lesson, idx, lWeek, matchesWeek };
+      });
 
-      document.getElementById('day-class-count').textContent = getPluralPairs(entries.length);
-      document.getElementById('stat-total').textContent = entries.length;
+      // Для звичайних користувачів показуємо лише не приховані пари поточного тижня (або "завжди")
+      // Для адміна показуємо всі пари, але ті, що не з поточного тижня, позначаємо бейджем і приглушуємо
+      const entries = allEntries.filter(({ lesson, matchesWeek }) => {
+        if (canEdit) return true;
+        return !lesson.hidden && matchesWeek;
+      });
+
+      const activeEntries = entries.filter(({ lesson, matchesWeek }) => !lesson.hidden && matchesWeek);
+
+      document.getElementById('day-class-count').textContent = getPluralPairs(activeEntries.length);
+      document.getElementById('stat-total').textContent = activeEntries.length;
 
       let onlineCount = 0;
-      entries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room, lesson.platform).isOnline) onlineCount++; });
+      activeEntries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room, lesson.platform).isOnline) onlineCount++; });
       document.getElementById('stat-online').textContent = onlineCount;
-      document.getElementById('stat-offline').textContent = Math.max(0, entries.length - onlineCount);
+      document.getElementById('stat-offline').textContent = Math.max(0, activeEntries.length - onlineCount);
 
-      const nextLesson = entries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'live')?.lesson
-        || entries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'upcoming')?.lesson
-        || entries[0]?.lesson;
+      const nextLesson = activeEntries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'live')?.lesson
+        || activeEntries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'upcoming')?.lesson
+        || activeEntries[0]?.lesson;
       document.getElementById('mini-next-class').textContent = nextLesson ? `${nextLesson.name} • ${nextLesson.time}` : 'Сьогодні пар немає 🎉';
 
       if (!entries.length) {
@@ -1207,16 +1270,27 @@
           <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl rounded-3xl p-10 text-center border border-white/60 dark:border-slate-800">
             <div class="text-4xl mb-2">🛋️</div>
             <h3 class="font-extrabold text-lg">Сьогодні пар немає!</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Можна відпочити або зайнятися своїми справами.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Для тижня «${activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}» занять не заплановано.</p>
           </div>`;
         return;
       }
 
-      list.innerHTML = entries.map(({ lesson, idx }, i) => {
+      list.innerHTML = entries.map(({ lesson, idx, lWeek, matchesWeek }, i) => {
         const plat = detectPlatform(lesson.link, lesson.room, lesson.platform);
-        const status = getLessonStatus(currentDay, lesson.time);
+        const status = matchesWeek ? getLessonStatus(currentDay, lesson.time) : 'normal';
         const isLive = status === 'live';
         const isHidden = Boolean(lesson.hidden);
+        const isOtherWeek = !matchesWeek;
+
+        const weekBadge = lWeek === 'always'
+          ? ''
+          : (lWeek === 'numerator'
+            ? `<span class="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">Чисельник</span>`
+            : `<span class="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">Знаменник</span>`);
+
+        const avatarHtml = lesson.image
+          ? `<img src="${escapeHtml(lesson.image)}" alt="${escapeHtml(lesson.name)}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border border-slate-200/80 dark:border-slate-700 shadow-sm shrink-0" />`
+          : '';
 
         const adminBtns = canEdit ? `
           <div class="flex items-center gap-1 mt-1">
@@ -1227,26 +1301,31 @@
         ` : '';
 
         return `
-          <article class="animate-card bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border ${isLive ? 'accent-border shadow-glow' : 'border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark'} ${isHidden ? 'opacity-65' : ''} rounded-3xl p-4 sm:p-5 transition-all hover:-translate-y-0.5" style="animation-delay:${i * 40}ms">
+          <article class="animate-card bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border ${isLive ? 'accent-border shadow-glow' : 'border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark'} ${isHidden || isOtherWeek ? 'opacity-60' : ''} rounded-3xl p-4 sm:p-5 transition-all hover:-translate-y-0.5" style="animation-delay:${i * 40}ms">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 accent-text"></i>
-                    ${escapeHtml(lesson.time)}
-                  </span>
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold ${getTypeBadge(lesson.type)}">${escapeHtml(lesson.type)}</span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold ${plat.badgeClass}">
-                    <i data-lucide="${plat.icon}" class="w-3.5 h-3.5"></i>
-                    ${escapeHtml(plat.label)}
-                  </span>
-                  ${isLive ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>Зараз триває</span>` : ''}
-                  ${isHidden ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Приховано</span>` : ''}
-                </div>
-                <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(lesson.name)}</h3>
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-                  <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.teacher)}</span>
-                  <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.room)}</span>
+              <div class="flex items-start gap-3 flex-1">
+                ${avatarHtml}
+                <div class="space-y-2 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 accent-text"></i>
+                      ${escapeHtml(lesson.time)}
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold ${getTypeBadge(lesson.type)}">${escapeHtml(lesson.type)}</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold ${plat.badgeClass}">
+                      <i data-lucide="${plat.icon}" class="w-3.5 h-3.5"></i>
+                      ${escapeHtml(plat.label)}
+                    </span>
+                    ${weekBadge}
+                    ${isLive ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>Зараз триває</span>` : ''}
+                    ${isHidden ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Приховано</span>` : ''}
+                    ${isOtherWeek && canEdit ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Інший тиждень (приховано для групи)</span>` : ''}
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(lesson.name)}</h3>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.teacher)}</span>
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.room)}</span>
+                  </div>
                 </div>
               </div>
               <div class="flex sm:flex-col items-center sm:items-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800 shrink-0">
@@ -1334,13 +1413,60 @@
       }).join('');
     }
 
+    // --- АВАТАРКА ПАРИ (Стиснення та прев'ю) ---
+    function updateLessonImagePreview(dataUrl) {
+      const preview = document.getElementById('lesson-image-preview');
+      const clearBtn = document.getElementById('lesson-image-clear');
+      document.getElementById('lesson-image-data').value = dataUrl || '';
+      if (dataUrl) {
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearLessonImage() {
+      document.getElementById('lesson-image-input').value = '';
+      updateLessonImagePreview('');
+    }
+
+    document.getElementById('lesson-image-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 256;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+            else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          updateLessonImagePreview(compressed);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     function openAddModal() {
       document.getElementById('modal-title').textContent = 'Додати пару';
       document.getElementById('edit-index').value = '';
       document.getElementById('lesson-day').value = currentDay;
+      document.getElementById('lesson-week').value = 'always';
       document.getElementById('lesson-type').value = 'Лекція';
       document.getElementById('lesson-platform').value = 'auto';
       ['lesson-time', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link'].forEach(id => document.getElementById(id).value = '');
+      clearLessonImage();
       document.getElementById('lesson-modal').classList.remove('hidden');
     }
     function editLesson(day, idx) {
@@ -1349,6 +1475,7 @@
       document.getElementById('modal-title').textContent = 'Редагувати пару';
       document.getElementById('edit-index').value = idx;
       document.getElementById('lesson-day').value = day;
+      document.getElementById('lesson-week').value = l.week || 'always';
       document.getElementById('lesson-time').value = l.time;
       document.getElementById('lesson-type').value = l.type || 'Лекція';
       document.getElementById('lesson-platform').value = l.platform || 'auto';
@@ -1356,6 +1483,8 @@
       document.getElementById('lesson-teacher').value = l.teacher;
       document.getElementById('lesson-room').value = l.room;
       document.getElementById('lesson-link').value = l.link;
+      document.getElementById('lesson-image-input').value = '';
+      updateLessonImagePreview(l.image || '');
       document.getElementById('lesson-modal').classList.remove('hidden');
     }
     function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
@@ -1379,11 +1508,13 @@
       const obj = {
         time: document.getElementById('lesson-time').value,
         type: document.getElementById('lesson-type').value,
+        week: document.getElementById('lesson-week').value,
         platform: document.getElementById('lesson-platform').value,
         name: document.getElementById('lesson-name').value,
         teacher: document.getElementById('lesson-teacher').value,
         room: document.getElementById('lesson-room').value,
         link: document.getElementById('lesson-link').value,
+        image: document.getElementById('lesson-image-data').value || '',
         hidden: idx !== '' ? Boolean(scheduleData[day]?.[idx]?.hidden) : false
       };
       if (!scheduleData[day]) scheduleData[day] = [];
