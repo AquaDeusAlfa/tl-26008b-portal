@@ -168,20 +168,29 @@
       100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
     }
 
-    /* Winter garland bar */
-    .garland-bar {
+    /* Animated winter garland */
+    .garland-wrap {
       display: none;
-      height: 4px;
-      border-radius: 24px 24px 0 0;
-      background: repeating-linear-gradient(
-        90deg,
-        #ef4444 0px, #ef4444 14px,
-        #fbbf24 14px, #fbbf24 28px,
-        #10b981 28px, #10b981 42px,
-        #3b82f6 42px, #3b82f6 56px
-      );
+      width: 100%;
+      height: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.06), transparent);
+      pointer-events: none;
     }
-    body.season-winter .garland-bar { display: block; }
+    body.season-winter .garland-wrap { display: block; }
+    .garland-bulb {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: bulbBlink 1.8s ease-in-out infinite;
+    }
+    .garland-bulb.b2 { animation-delay: 0.35s; }
+    .garland-bulb.b3 { animation-delay: 0.7s; }
+    .garland-bulb.b4 { animation-delay: 1.05s; }
+    .garland-bulb.b5 { animation-delay: 1.4s; }
+    @keyframes bulbBlink {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); transform: rotate(-3deg); }
+      50% { opacity: 0.32; filter: drop-shadow(0 0 0 transparent); transform: rotate(3deg); }
+    }
 
     @keyframes livePulse {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -223,7 +232,43 @@
 
     <!-- Top Header -->
     <header class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl overflow-hidden mb-5">
-      <div class="garland-bar"></div>
+      <div class="garland-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1200 34" preserveAspectRatio="none" class="w-full h-full">
+          <path d="M0,4 Q75,20 150,4 T300,4 T450,4 T600,4 T750,4 T900,4 T1050,4 T1200,4" fill="none" stroke="#334155" stroke-width="2" />
+          <g class="garland-bulb b1" style="color:#ef4444" transform="translate(75,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#ef4444"/>
+          </g>
+          <g class="garland-bulb b2" style="color:#fbbf24" transform="translate(225,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#fbbf24"/>
+          </g>
+          <g class="garland-bulb b3" style="color:#10b981" transform="translate(375,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#10b981"/>
+          </g>
+          <g class="garland-bulb b4" style="color:#38bdf8" transform="translate(525,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#38bdf8"/>
+          </g>
+          <g class="garland-bulb b5" style="color:#f472b6" transform="translate(675,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#f472b6"/>
+          </g>
+          <g class="garland-bulb b1" style="color:#fbbf24" transform="translate(825,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#fbbf24"/>
+          </g>
+          <g class="garland-bulb b3" style="color:#ef4444" transform="translate(975,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#ef4444"/>
+          </g>
+          <g class="garland-bulb b4" style="color:#10b981" transform="translate(1125,12)">
+            <rect x="-2.5" y="-3" width="5" height="4" rx="1" fill="#475569"/>
+            <ellipse cx="0" cy="6" rx="5" ry="7.5" fill="#10b981"/>
+          </g>
+        </svg>
+      </div>
       <div class="p-4 sm:p-5">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
@@ -411,7 +456,7 @@
           <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
             <div class="flex items-center justify-between mb-3.5">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Швидкі сервіси</h3>
-              <button type="button" onclick="currentTab='links'; renderTabsState();" class="text-xs font-bold accent-text hover:underline cursor-pointer">Всі →</button>
+              <button type="button" onclick="switchTab('links')" class="text-xs font-bold accent-text hover:underline cursor-pointer">Всі →</button>
             </div>
             <div id="quick-services-grid" class="grid grid-cols-2 gap-2.5"></div>
           </div>
@@ -422,9 +467,15 @@
     <!-- TAB 2: LINKS / SERVICES VIEW -->
     <section id="tab-links" class="tab-content hidden">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Швидкі посилання групи</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Сервіси НУБіП, чати та корисні ресурси.</p>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="switchTab('schedule')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>До розкладу</span>
+          </button>
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Швидкі посилання групи</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Сервіси НУБіП, чати та корисні ресурси.</p>
+          </div>
         </div>
         <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold accent-solid text-white cursor-pointer self-start">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -436,9 +487,17 @@
 
     <!-- TAB 3: TEACHERS VIEW -->
     <section id="tab-teachers" class="tab-content hidden">
-      <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Викладачі • ТЛ-26008Б</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Кафедри, аудиторії та дисципліни (синхронізується з Firebase).</p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="switchTab('schedule')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>До розкладу</span>
+          </button>
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Викладачі • ТЛ-26008Б</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Кафедри, аудиторії та дисципліни (синхронізується з Firebase).</p>
+          </div>
+        </div>
       </div>
       <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -637,7 +696,7 @@
 
     let currentSeason = 'winter';
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
-    let weekMode = 'auto'; // 'auto' | 'numerator' | 'denominator'
+    let weekMode = 'auto';
 
     function getAutoWeekType() {
       const d = new Date();
@@ -738,7 +797,6 @@
       document.getElementById('ny-seconds').textContent = String(s % 60).padStart(2, '0');
     }
 
-    // --- РОЗПІЗНАВАННЯ ПЛАТФОРМИ (ZOOM / GOOGLE MEET / ОЧНО) ---
     function detectPlatform(link, room, manualPlatform = 'auto') {
       if (manualPlatform && manualPlatform !== 'auto') {
         if (manualPlatform === 'Zoom') return { label: 'Zoom', isOnline: true, icon: 'video', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' };
@@ -824,7 +882,6 @@
       return `${n} пар`;
     }
 
-    // --- СТАН ---
     const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
     let currentDay = new Date().getDay();
     if (currentDay === 0 || currentDay === 6) currentDay = 1;
@@ -841,7 +898,6 @@
     let storedWeekId = '';
     let cloudLoaded = false;
 
-    // --- АВТОРИЗАЦІЯ АДМІНІСТРАТОРА ---
     let currentUser = null;
     let pendingAction = null;
     let confirmCallback = null;
@@ -939,7 +995,6 @@
       } catch (_) { box.innerHTML = ''; }
     }
 
-    // --- FIREBASE ---
     async function loadCloudData() {
       const badge = document.getElementById('sync-status');
       try {
@@ -985,7 +1040,6 @@
       } catch (_) { showToast('Помилка збереження в Firebase'); }
     }
 
-    // --- РЕНДЕР ДАТИ, ЧАСУ ТА ТИЖНЯ ---
     function renderDateAndWeek() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1009,6 +1063,15 @@
       });
     }
 
+    function switchTab(tabName) {
+      currentTab = tabName;
+      renderTabsState();
+      if (tabName === 'schedule') renderSchedule();
+      if (tabName === 'links') renderLinks();
+      if (tabName === 'teachers') renderTeachers();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function renderTabsState() {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${currentTab}`)?.classList.remove('hidden');
@@ -1026,6 +1089,7 @@
           ? "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer accent-soft-bg"
           : "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer text-slate-500 dark:text-slate-400";
       });
+      lucide.createIcons();
     }
 
     function renderSchedule() {
@@ -1183,7 +1247,6 @@
       }).join('');
     }
 
-    // --- CRUD ---
     function openAddModal() {
       document.getElementById('modal-title').textContent = 'Додати пару';
       document.getElementById('edit-index').value = '';
@@ -1291,7 +1354,6 @@
       if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); }
     };
 
-    // --- ІНІЦІАЛІЗАЦІЯ ---
     document.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('tl_theme') === 'dark') document.documentElement.classList.add('dark');
       document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -1303,7 +1365,7 @@
         btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); });
       });
       document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => { currentTab = btn.dataset.tab; renderTabsState(); });
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       renderDateAndWeek();
