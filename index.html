@@ -230,10 +230,9 @@
           <!-- Left: Group Identity -->
           <div class="flex items-center gap-3.5 sm:gap-4">
             <div class="relative shrink-0">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-white">
-                <i data-lucide="smartphone" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+              <div id="header-main-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-2xl sm:text-3xl select-none">
+                🎄
               </div>
-              <span id="season-dot-badge" class="absolute -bottom-1 -right-1 text-sm leading-none bg-white dark:bg-slate-900 rounded-full p-0.5 shadow">🎄</span>
             </div>
 
             <div>
@@ -406,6 +405,15 @@
               </div>
               <div id="mini-next-class" class="text-sm font-bold text-slate-800 dark:text-slate-100">Завантаження...</div>
             </div>
+          </div>
+
+          <!-- Quick Services Panel -->
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Швидкі сервіси</h3>
+              <button type="button" onclick="currentTab='links'; renderTabsState();" class="text-xs font-bold accent-text hover:underline cursor-pointer">Всі →</button>
+            </div>
+            <div id="quick-services-grid" class="grid grid-cols-2 gap-2.5"></div>
           </div>
         </aside>
       </div>
@@ -624,7 +632,7 @@
       spring: { label: "🌸 Весна", badge: "🌸" },
       summer: { label: "☀️ Літо", badge: "☀️" },
       autumn: { label: "🍂 Осінь", badge: "🍁" },
-      normal: { label: "📚 Звичайний", badge: "📱" }
+      normal: { label: "📚 Звичайний", badge: "📚" }
     };
 
     let currentSeason = 'winter';
@@ -669,7 +677,9 @@
       document.body.classList.add(`season-${currentSeason}`);
       document.body.classList.toggle('particles-active', particlesEnabled);
 
-      document.getElementById('season-dot-badge').textContent = meta.badge;
+      const mainIcon = document.getElementById('header-main-icon');
+      if (mainIcon) mainIcon.textContent = meta.badge;
+
       const adminLabel = document.getElementById('admin-current-season-label');
       if (adminLabel) adminLabel.textContent = `Активний: ${meta.label}`;
 
@@ -1122,7 +1132,18 @@
 
     function renderLinks() {
       const grid = document.getElementById('links-grid');
+      const quickGrid = document.getElementById('quick-services-grid');
       const canEdit = hasAdminRights();
+
+      if (quickGrid) {
+        quickGrid.innerHTML = servicesData.slice(0, 4).map(s => `
+          <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 transition-all">
+            <span class="text-lg shrink-0">${escapeHtml(s.icon)}</span>
+            <span class="text-xs font-bold truncate">${escapeHtml(s.name)}</span>
+          </a>
+        `).join('');
+      }
+
       grid.innerHTML = servicesData.map((s, idx) => `
         <div class="bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-all">
           <div class="flex items-start justify-between gap-3">
@@ -1287,6 +1308,7 @@
 
       renderDateAndWeek();
       applySeasonUI();
+      renderLinks();
       restoreAdminSession();
       loadCloudData();
       setInterval(() => {
