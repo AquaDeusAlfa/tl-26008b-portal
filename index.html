@@ -1,1544 +1,1315 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Навчальний портал ТЛ-26008Б</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        @layer utilities {
-            .hidden { display: none !important; }
-        }
-        #admin-entry-fab {
-            position: static;
-            display: inline-flex;
-            flex: 0 0 auto;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            max-width: 100%;
-            padding: 9px 12px;
-            border: 1px solid rgba(255,255,255,.28);
-            border-radius: 13px;
-            color: #fff;
-            background: linear-gradient(135deg, #1e40af, #4338ca);
-            box-shadow: 0 5px 14px rgba(30, 64, 175, .20);
-            font-size: 11px;
-            line-height: 1.2;
-            font-weight: 800;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-        #admin-entry-fab:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(30, 64, 175, .28);
-        }
-        #admin-entry-fab.hidden { display: none !important; }
-        @media (max-width: 640px) {
-            #admin-entry-fab {
-                padding: 8px 10px;
-                border-radius: 12px;
-                font-size: 10px;
-            }
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%);
-            transition: background 0.35s ease;
-        }
-        body.season-winter {
-            background: radial-gradient(circle at top right, rgba(220, 38, 38, 0.08), transparent 45%),
-                        radial-gradient(circle at top left, rgba(16, 185, 129, 0.11), transparent 45%),
-                        linear-gradient(135deg, #f0f9ff 0%, #f8fafc 45%, #fef2f2 100%);
-        }
-        body.season-spring {
-            background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.11), transparent 45%),
-                        radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 45%),
-                        linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fdf2f8 100%);
-        }
-        body.season-summer {
-            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
-                        radial-gradient(circle at top left, rgba(6, 182, 212, 0.14), transparent 45%),
-                        linear-gradient(135deg, #fefce8 0%, #ecfeff 50%, #fffbeb 100%);
-        }
-        body.season-autumn {
-            background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.13), transparent 45%),
-                        radial-gradient(circle at top left, rgba(180, 83, 9, 0.13), transparent 45%),
-                        linear-gradient(135deg, #fff7ed 0%, #fefce8 50%, #ffedd5 100%);
-        }
-        .falling-layer {
-            display: none;
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 4;
-            overflow: hidden;
-        }
-        body.particles-active.season-winter .falling-layer.winter-snow,
-        body.particles-active.season-spring .falling-layer.spring-leaves,
-        body.particles-active.season-autumn .falling-layer.autumn-leaves {
-            display: block;
-        }
-        .falling-item {
-            position: absolute;
-            top: -28px;
-            user-select: none;
-            animation: seasonalFall linear infinite;
-        }
-        .winter-snow .falling-item {
-            color: #93c5fd;
-            opacity: 0.78;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-        }
-        .spring-leaves .falling-item,
-        .autumn-leaves .falling-item {
-            opacity: 0.8;
-        }
-        @keyframes seasonalFall {
-            0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
-            50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
-            100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
-        }
-        .side-decor {
-            display: none;
-            position: fixed;
-            pointer-events: none;
-            z-index: 3;
-            user-select: none;
-        }
-        .side-left { left: 10px; top: 22%; flex-direction: column; gap: 14px; align-items: center; }
-        .side-right { right: 10px; bottom: 10%; flex-direction: column; gap: 12px; align-items: center; }
-        body.season-spring .side-decor.spring-decor.side-left,
-        body.season-spring .side-decor.spring-decor.side-right,
-        body.season-summer .side-decor.summer-decor.side-left,
-        body.season-summer .side-decor.summer-decor.side-right,
-        body.season-autumn .side-decor.autumn-decor.side-left,
-        body.season-autumn .side-decor.autumn-decor.side-right { display: flex; }
-        @media (max-width: 1180px) { .side-decor { display: none !important; } }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТЛ-26008Б • Навчальний портал НУБіП України</title>
 
-        .garland-bar {
-            display: none;
-            height: 4px;
-            background: repeating-linear-gradient(
-                90deg,
-                #ef4444 0px, #ef4444 14px,
-                #fbbf24 14px, #fbbf24 28px,
-                #10b981 28px, #10b981 42px,
-                #3b82f6 42px, #3b82f6 56px
-            );
-        }
-        body.season-winter .garland-bar { display: block; }
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-        .btn-primary-season, .btn-accent-season { transition: all 0.2s ease; }
-        body.season-winter .btn-primary-season {
-            background: linear-gradient(to right, #dc2626, #e11d48);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.25);
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            glass: '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+            'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.35)',
+            glow: '0 0 0 2px var(--accent-glow), 0 8px 24px -4px var(--accent-glow)',
+          }
         }
-        body.season-winter .btn-primary-season:hover { background: linear-gradient(to right, #b91c1c, #be123c); }
-        body.season-spring .btn-primary-season {
-            background: linear-gradient(to right, #10b981, #059669);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.28);
-        }
-        body.season-spring .btn-primary-season:hover { background: linear-gradient(to right, #059669, #047857); }
-        body.season-spring .btn-accent-season { background: linear-gradient(to right, #ec4899, #f43f5e); color: #ffffff; }
-        body.season-summer .btn-primary-season {
-            background: linear-gradient(to right, #0284c7, #0ea5e9);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.28);
-        }
-        body.season-summer .btn-primary-season:hover { background: linear-gradient(to right, #0369a1, #0284c7); }
-        body.season-summer .btn-accent-season { background: linear-gradient(to right, #f59e0b, #ea580c); color: #ffffff; }
-        body.season-autumn .btn-primary-season {
-            background: linear-gradient(to right, #ea580c, #c2410c);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(234, 88, 12, 0.28);
-        }
-        body.season-autumn .btn-primary-season:hover { background: linear-gradient(to right, #c2410c, #9a3412); }
-        body.season-autumn .btn-accent-season { background: linear-gradient(to right, #b45309, #92400e); color: #ffffff; }
-        body.season-normal .btn-primary-season {
-            background: linear-gradient(to right, #2563eb, #4f46e5);
-            color: #ffffff;
-            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
-        }
-        body.season-normal .btn-primary-season:hover { background: linear-gradient(to right, #1d4ed8, #4338ca); }
+      }
+    }
+  </script>
 
-        /* Фуфлик */
-        #fuflyk-widget {
-            position: fixed;
-            right: 14px;
-            bottom: 14px;
-            z-index: 45;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-            transform: translateX(150%);
-            opacity: 0;
-            pointer-events: none;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-        }
-        #fuflyk-widget.fuflyk-visible { transform: translateX(0); opacity: 1; pointer-events: auto; }
-        #fuflyk-speech {
-            background: #ffffff;
-            color: #0f172a;
-            border: 2px solid #38bdf8;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
-            border-radius: 18px 18px 4px 18px;
-            padding: 8px 13px;
-            font-size: 12px;
-            font-weight: 800;
-            max-width: 225px;
-            line-height: 1.35;
-        }
-        .fuflyk-body-wrap { position: relative; display: flex; align-items: flex-start; gap: 2px; }
-        #fuflyk-character {
-            width: 112px;
-            height: 118px;
-            background: transparent;
-            border: none;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.22));
-            animation: fuflykFloat 2.8s ease-in-out infinite;
-            transition: transform 0.2s ease;
-        }
-        @media (max-width: 640px) {
-            #fuflyk-character { width: 86px; height: 92px; }
-            #fuflyk-svg { width: 86px; height: 92px; }
-            #fuflyk-speech { font-size: 11px; max-width: 180px; }
-        }
-        #fuflyk-character:hover { transform: scale(1.06) translateY(-2px); }
-        #fuflyk-character.fuflyk-pop { animation: fuflykPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        #fuflyk-svg { width: 112px; height: 118px; overflow: visible; }
-        .fuflyk-arm-left { transform-origin: 36px 76px; animation: fuflykWaveLeft 1.35s ease-in-out infinite; }
-        .fuflyk-arm-right { transform-origin: 84px 76px; animation: fuflykWaveRight 2.2s ease-in-out infinite; }
-        .fuflyk-ear-left { transform-origin: 38px 34px; animation: fuflykEarTwitch 3.4s ease-in-out infinite; }
-        .fuflyk-ear-right { transform-origin: 82px 34px; animation: fuflykEarTwitch 3.4s ease-in-out infinite 0.5s; }
-        .fuflyk-eyes-group { transform-origin: 60px 55px; animation: fuflykBlink 4.5s infinite; }
-        .fuflyk-tuft { transform-origin: 60px 26px; animation: fuflykTuftSway 2.4s ease-in-out infinite; }
-        #fuflyk-character.mood-happy .fuflyk-arm-left { animation: fuflykWaveFast 0.45s ease-in-out infinite; }
-        #fuflyk-character.mood-happy .fuflyk-arm-right { animation: fuflykWaveFastRight 0.45s ease-in-out infinite; }
-        #fuflyk-character.mood-love .fuflyk-arm-left,
-        #fuflyk-character.mood-love .fuflyk-arm-right { animation: fuflykHugBounce 0.9s ease-in-out infinite; }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-        @keyframes fuflykFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-        @keyframes fuflykPop {
-            0% { transform: scale(1) rotate(0deg); }
-            35% { transform: scale(1.13) rotate(-5deg) translateY(-6px); }
-            70% { transform: scale(0.97) rotate(4deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-        @keyframes fuflykWaveLeft { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-28deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-24deg); } }
-        @keyframes fuflykWaveRight { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
-        @keyframes fuflykWaveFast { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-42deg); } }
-        @keyframes fuflykWaveFastRight { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(42deg); } }
-        @keyframes fuflykHugBounce { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(-15deg) scale(1.06); } }
-        @keyframes fuflykEarTwitch { 0%, 86%, 100% { transform: rotate(0deg); } 91% { transform: rotate(-8deg); } 96% { transform: rotate(5deg); } }
-        @keyframes fuflykTuftSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
-        @keyframes fuflykBlink { 0%, 92%, 96%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-        #fuflyk-close {
-            width: 22px; height: 22px; border-radius: 9999px; background: #ffffff; color: #475569;
-            border: 1px solid #cbd5e1; font-size: 12px; font-weight: 800; line-height: 1;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.14); margin-top: 6px;
-        }
-        #fuflyk-close:hover { background: #fee2e2; color: #dc2626; }
-    </style>
+  <style>
+    /* === СЕЗОННІ ТЕМИ (CSS Variables) === */
+    :root,
+    body.season-normal {
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-soft-dark: rgba(99, 102, 241, 0.18);
+      --accent-text: #4338ca;
+      --accent-text-dark: #a5b4fc;
+      --accent-grad-from: #4f46e5;
+      --accent-grad-to: #7c3aed;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --blob-1: #818cf8;
+      --blob-2: #34d399;
+      --blob-3: #fbbf24;
+    }
+
+    body.season-winter {
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: #fff1f2;
+      --accent-soft-dark: rgba(244, 63, 94, 0.18);
+      --accent-text: #be123c;
+      --accent-text-dark: #fda4af;
+      --accent-grad-from: #dc2626;
+      --accent-grad-to: #059669;
+      --accent-glow: rgba(225, 29, 72, 0.32);
+      --blob-1: #f87171;
+      --blob-2: #34d399;
+      --blob-3: #60a5fa;
+    }
+
+    body.season-spring {
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-soft-dark: rgba(16, 185, 129, 0.18);
+      --accent-text: #047857;
+      --accent-text-dark: #6ee7b7;
+      --accent-grad-from: #10b981;
+      --accent-grad-to: #ec4899;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --blob-1: #34d399;
+      --blob-2: #f472b6;
+      --blob-3: #a7f3d0;
+    }
+
+    body.season-summer {
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #f0f9ff;
+      --accent-soft-dark: rgba(14, 165, 233, 0.18);
+      --accent-text: #0369a1;
+      --accent-text-dark: #7dd3fc;
+      --accent-grad-from: #0284c7;
+      --accent-grad-to: #f59e0b;
+      --accent-glow: rgba(14, 165, 233, 0.32);
+      --blob-1: #38bdf8;
+      --blob-2: #fbbf24;
+      --blob-3: #2dd4bf;
+    }
+
+    body.season-autumn {
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --accent-soft-dark: rgba(234, 88, 12, 0.18);
+      --accent-text: #c2410c;
+      --accent-text-dark: #fdba74;
+      --accent-grad-from: #ea580c;
+      --accent-grad-to: #b45309;
+      --accent-glow: rgba(234, 88, 12, 0.32);
+      --blob-1: #fb923c;
+      --blob-2: #fbbf24;
+      --blob-3: #b45309;
+    }
+
+    .accent-bg { background: linear-gradient(135deg, var(--accent-grad-from), var(--accent-grad-to)); }
+    .accent-solid { background-color: var(--accent); }
+    .accent-solid:hover { background-color: var(--accent-hover); }
+    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-text); }
+    .dark .accent-soft-bg { background-color: var(--accent-soft-dark); color: var(--accent-text-dark); }
+    .accent-text { color: var(--accent-text); }
+    .dark .accent-text { color: var(--accent-text-dark); }
+    .accent-border { border-color: var(--accent); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glassmorphism background blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      opacity: 0.42;
+      pointer-events: none;
+      transition: background 0.5s ease, opacity 0.4s ease;
+    }
+    .dark .blob { opacity: 0.20; }
+    .blob-1 { background: var(--blob-1); }
+    .blob-2 { background: var(--blob-2); }
+    .blob-3 { background: var(--blob-3); }
+
+    /* Falling seasonal particles */
+    .falling-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    body.particles-active.season-winter .falling-layer.winter-snow,
+    body.particles-active.season-spring .falling-layer.spring-leaves,
+    body.particles-active.season-autumn .falling-layer.autumn-leaves {
+      display: block;
+    }
+    .falling-item {
+      position: absolute;
+      top: -28px;
+      user-select: none;
+      animation: seasonalFall linear infinite;
+      opacity: 0.72;
+    }
+    @keyframes seasonalFall {
+      0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
+    }
+
+    /* Winter garland bar */
+    .garland-bar {
+      display: none;
+      height: 4px;
+      border-radius: 24px 24px 0 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444 0px, #ef4444 14px,
+        #fbbf24 14px, #fbbf24 28px,
+        #10b981 28px, #10b981 42px,
+        #3b82f6 42px, #3b82f6 56px
+      );
+    }
+    body.season-winter .garland-bar { display: block; }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body class="season-winter particles-active text-slate-800 min-h-screen flex flex-col antialiased">
-    <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
-    <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
-    <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
+<body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-24 lg:pb-10 overflow-x-hidden">
 
-    <div class="side-decor spring-decor side-left" aria-hidden="true">
-        <span class="text-4xl">🌱</span><span class="text-3xl">🌸</span><span class="text-3xl">🌿</span><span class="text-4xl">🌷</span>
-    </div>
-    <div class="side-decor spring-decor side-right" aria-hidden="true">
-        <span class="text-3xl">🌼</span><span class="text-4xl">🌱</span><span class="text-3xl">🌺</span><span class="text-3xl">🌿</span>
-    </div>
-    <div class="side-decor summer-decor side-left" aria-hidden="true">
-        <span class="text-5xl">☀️</span><span class="text-3xl">🏖️</span><span class="text-4xl">🌊</span>
-    </div>
-    <div class="side-decor summer-decor side-right" aria-hidden="true">
-        <span class="text-4xl">🌴</span><span class="text-3xl">🐚</span><span class="text-4xl">🌊</span>
-    </div>
-    <div class="side-decor autumn-decor side-left" aria-hidden="true">
-        <span class="text-4xl">🍂</span><span class="text-3xl">🍁</span><span class="text-3xl">🍄</span>
-    </div>
-    <div class="side-decor autumn-decor side-right" aria-hidden="true">
-        <span class="text-3xl">🎃</span><span class="text-4xl">🍁</span><span class="text-3xl">🍂</span>
-    </div>
+  <!-- Seasonal Falling Particles -->
+  <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
+  <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
+  <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
 
-    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl">
-        Посилання скопійовано
-    </div>
+  <!-- Ambient decorative background blobs -->
+  <div class="blob blob-1 w-72 h-72 md:w-96 md:h-96 -top-20 -left-20"></div>
+  <div class="blob blob-2 w-64 h-64 md:w-80 md:h-80 top-1/3 -right-24"></div>
+  <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
 
-    <header id="main-header" class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors">
-        <div class="garland-bar"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center space-x-3 min-w-0">
-                <div id="brand-icon-box" class="bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md shrink-0">
-                    <span id="brand-icon" class="text-xl leading-none">🎄</span>
-                </div>
-                <div class="min-w-0">
-                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
-                        Навчальний портал <span id="brand-group-accent" class="text-red-600">ТЛ-26008Б</span>
-                    </h1>
-                    <p id="live-datetime" class="text-xs text-slate-500 font-medium truncate">Завантаження...</p>
-                </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-sm font-semibold shadow-xl backdrop-blur-md">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-message">Посилання скопійовано!</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 relative z-10">
+
+    <!-- Top Header -->
+    <header class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl overflow-hidden mb-5">
+      <div class="garland-bar"></div>
+      <div class="p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+          <!-- Left: Group Identity & Mascot Фуфлик -->
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <button type="button" onclick="cycleFuflykTip()" class="relative shrink-0 group cursor-pointer" title="Натисни на Фуфлика!">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Фуфлик">
+                  <rect x="10" y="16" width="44" height="34" rx="12" fill="white" fill-opacity="0.95"/>
+                  <path d="M16 20C16 14 23 10 32 10C41 10 48 14 48 20H16Z" fill="#fbbf24"/>
+                  <rect x="26" y="12" width="12" height="5" rx="2.5" fill="#d97706"/>
+                  <circle cx="24" cy="31" r="3.5" fill="#1e293b"/>
+                  <circle cx="40" cy="31" r="3.5" fill="#1e293b"/>
+                  <circle cx="25.2" cy="29.8" r="1.2" fill="white"/>
+                  <circle cx="41.2" cy="29.8" r="1.2" fill="white"/>
+                  <ellipse cx="18" cy="36" rx="3" ry="1.8" fill="#fda4af" fill-opacity="0.8"/>
+                  <ellipse cx="46" cy="36" rx="3" ry="1.8" fill="#fda4af" fill-opacity="0.8"/>
+                  <path d="M27 37.5C28.5 40 35.5 40 37 37.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="26" y="43" width="12" height="6" rx="2" fill="#10b981"/>
+                </svg>
+              </div>
+              <span id="season-dot-badge" class="absolute -bottom-1 -right-1 text-sm leading-none bg-white dark:bg-slate-900 rounded-full p-0.5 shadow">🎄</span>
+            </button>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">
+                  <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+                  ТЛ-26008Б • НУБіП України
+                </span>
+                <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  ⏳ Синхронізація...
+                </span>
+                <span id="tg-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
+                  ✈️ TG Mini App
+                </span>
+              </div>
+              <h1 id="hero-greeting" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Привіт! Фуфлик тримає твій маршрут ❄️
+              </h1>
+              <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                Завантаження дати...
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div class="flex items-center justify-between md:justify-end gap-2 flex-wrap pt-2 md:pt-0 border-t border-slate-200/60 dark:border-slate-800 md:border-none">
+            <!-- Week Switcher -->
+            <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
+              <button data-week="numerator" class="week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
+                Чисельник
+              </button>
+              <button data-week="denominator" class="week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
+                Знаменник
+              </button>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <span id="tg-badge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200">✈️ Telegram Mini App</span>
+            <!-- Settings (Season + Particles) -->
+            <button type="button" onclick="openSettingsModal()" aria-label="Налаштування теми" title="Тема та сезон" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+            </button>
 
-                <button id="settings-btn" onclick="openSettingsModal()" aria-label="Налаштування" title="Налаштування" class="p-2 rounded-xl text-base bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition-all cursor-pointer leading-none">
-                    ⚙️
-                </button>
+            <!-- Light/Dark Theme Toggle -->
+            <button id="theme-toggle" type="button" aria-label="Перемкнути тему" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
+              <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+              <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            </button>
 
-                <button id="admin-panel-btn" onclick="openAdminPanel()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition-all shadow-sm cursor-pointer">
-                    🛡️ Адмін-панель
-                </button>
-
-                <div id="user-account-status" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
-                    <span id="user-avatar-emoji">🎅</span> <span id="current-user-name">Гість</span>
-                    <button id="logout-btn" onclick="logoutUser()" class="text-xs text-rose-600 hover:underline ml-0.5 cursor-pointer">Вийти</button>
-                </div>
-
-                <span id="sync-status" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200/60">⏳ Синхронізація...</span>
-                <span id="week-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs">Визначення тижня...</span>
-                <button id="admin-entry-fab" type="button" onclick="openAuthModal()" aria-label="Вхід адміністратора" title="Вхід адміністратора">
-                    <span aria-hidden="true">🛡️</span><span>Вхід адміністратора</span>
-                </button>
-            </div>
+            <!-- Admin Buttons -->
+            <button id="admin-entry-btn" type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold accent-bg text-white shadow-sm hover:opacity-95 transition-all cursor-pointer">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Адмін</span>
+            </button>
+            <button id="admin-panel-btn" type="button" onclick="openAdminPanel()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition-all cursor-pointer">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+              <span>Панель</span>
+            </button>
+            <button id="logout-btn" type="button" onclick="logoutUser()" class="hidden p-2.5 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-all cursor-pointer" title="Вийти">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-2 mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/80">
+          <button data-tab="schedule" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            Розклад
+          </button>
+          <button data-tab="links" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="link-2" class="w-4 h-4"></i>
+            Посилання
+          </button>
+          <button data-tab="teachers" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            Викладачі
+          </button>
+        </nav>
+      </div>
     </header>
 
-    <div id="new-year-banner-wrap" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 w-full">
-        <div id="ny-countdown-box" class="hidden bg-gradient-to-r from-red-600/95 via-rose-600/95 to-emerald-700/95 text-white rounded-3xl px-5 py-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="text-2xl sm:text-3xl">🎆</span>
-                <div>
-                    <div id="ny-target-label" class="text-xs uppercase tracking-wider font-extrabold text-amber-200">До Нового року залишилось</div>
-                    <div class="text-sm sm:text-base font-bold">Святковий відлік для групи ТЛ-26008Б</div>
-                </div>
-            </div>
-            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center shrink-0">
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-days" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">днів</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-hours" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">год</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-minutes" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">хв</div>
-                </div>
-                <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[60px]">
-                    <div id="ny-seconds" class="text-lg sm:text-xl font-extrabold leading-tight">00</div>
-                    <div class="text-[10px] uppercase text-white/80 font-bold">сек</div>
-                </div>
-            </div>
+    <!-- Winter Countdown Banner -->
+    <div id="ny-countdown-box" class="hidden accent-bg text-white rounded-3xl px-5 py-4 shadow-md mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <span class="text-2xl sm:text-3xl">🎆</span>
+        <div>
+          <div id="ny-target-label" class="text-[11px] uppercase tracking-wider font-extrabold text-white/85">До Нового року залишилось</div>
+          <div class="text-sm sm:text-base font-bold">Святковий відлік для групи ТЛ-26008Б</div>
         </div>
-
-        <div id="ny-congrats-box" class="hidden bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 text-white rounded-3xl px-6 py-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 text-center sm:text-left">
-                <span class="text-3xl sm:text-4xl">🥂🎄</span>
-                <div>
-                    <h2 id="ny-congrats-title" class="text-lg sm:text-xl font-extrabold">З Новим роком, ТЛ-26008Б! 🎉</h2>
-                    <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">Бажаємо легких пар, високих балів, тепла, затишку та успіхів у новому році!</p>
-                </div>
-            </div>
-            <button onclick="dismissCongratsBanner()" class="px-4 py-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all cursor-pointer shrink-0">Згорнути</button>
-        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2 text-center shrink-0">
+        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-days" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">днів</div></div>
+        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-hours" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">год</div></div>
+        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-minutes" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">хв</div></div>
+        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-seconds" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">сек</div></div>
+      </div>
     </div>
 
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow w-full space-y-6">
-        <!-- РОЗКЛАД -->
-        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <span id="schedule-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎅</span>
-                    <span id="schedule-title-text">Новорічний розклад занять</span>
-                </h2>
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
-                    <div id="days-tabs" class="flex gap-1 bg-slate-100/90 p-1 rounded-2xl overflow-x-auto max-w-full"></div>
-                    <button id="add-lesson-btn" onclick="checkAdminAndDo(openAddModal)" class="hidden btn-primary-season px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer active:scale-95">
-                        + Додати пару
-                    </button>
-                </div>
+    <!-- TAB 1: SCHEDULE VIEW -->
+    <section id="tab-schedule" class="tab-content block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+
+        <!-- Main Column: Day Selector & Classes -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Day Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-1">
+              <button data-day="1" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+                <span class="text-[11px] font-semibold uppercase opacity-75">Пн</span>
+                <span class="text-sm font-extrabold mt-0.5">Понед.</span>
+              </button>
+              <button data-day="2" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+                <span class="text-[11px] font-semibold uppercase opacity-75">Вт</span>
+                <span class="text-sm font-extrabold mt-0.5">Вівт.</span>
+              </button>
+              <button data-day="3" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+                <span class="text-[11px] font-semibold uppercase opacity-75">Ср</span>
+                <span class="text-sm font-extrabold mt-0.5">Середа</span>
+              </button>
+              <button data-day="4" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+                <span class="text-[11px] font-semibold uppercase opacity-75">Чт</span>
+                <span class="text-sm font-extrabold mt-0.5">Четвер</span>
+              </button>
+              <button data-day="5" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+                <span class="text-[11px] font-semibold uppercase opacity-75">Пт</span>
+                <span class="text-sm font-extrabold mt-0.5">П'ятн.</span>
+              </button>
             </div>
-            <div id="schedule-container" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Summary Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h2 id="selected-day-title" class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              Середа
+            </h2>
+            <div class="flex items-center gap-2">
+              <span id="day-class-count" class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">0 пар</span>
+              <button id="add-lesson-btn" type="button" onclick="checkAdminAndDo(openAddModal)" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Додати пару
+              </button>
+            </div>
+          </div>
+
+          <!-- Class Cards -->
+          <div id="schedule-list" class="space-y-3.5"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- ШВИДКІ СЕРВІСИ -->
-            <div class="lg:col-span-2 bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
-                        <span id="services-icon-badge" class="p-2 bg-red-50 rounded-xl text-red-600">🎁</span> Швидкі сервіси
-                    </h3>
-                    <button id="add-service-btn" onclick="checkAdminAndDo(openServiceModal)" class="hidden btn-accent-season px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-                        + Додати сервіс
-                    </button>
-                </div>
-                <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        <!-- Side Panel -->
+        <aside class="lg:col-span-4 space-y-4">
+          <!-- Day Stats Card -->
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Огляд дня</h3>
+              <i data-lucide="bar-chart-3" class="w-4 h-4 accent-text"></i>
             </div>
-
-            <!-- ВИКЛАДАЧІ -->
-            <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-                <h3 class="text-md font-bold text-slate-900 flex items-center gap-2 mb-4">
-                    <span id="teachers-icon-badge" class="p-2 bg-indigo-50 rounded-xl text-indigo-600">👨‍🏫</span> Викладачі
-                </h3>
-                <div id="teachers-container" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl accent-soft-bg text-center">
+                <div id="stat-total" class="text-xl sm:text-2xl font-extrabold">0</div>
+                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Всього</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-center">
+                <div id="stat-online" class="text-xl sm:text-2xl font-extrabold">0</div>
+                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Онлайн</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-center">
+                <div id="stat-offline" class="text-xl sm:text-2xl font-extrabold">0</div>
+                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Очно</div>
+              </div>
             </div>
-        </div>
-    </main>
+            <div class="mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-800">
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                Найближчий орієнтир
+              </div>
+              <div id="mini-next-class" class="text-sm font-bold text-slate-800 dark:text-slate-100">Завантаження...</div>
+            </div>
+          </div>
 
-    <!-- ФУФЛИК -->
-    <div id="fuflyk-widget" aria-live="polite">
-        <div id="fuflyk-speech">Привіт, я фуфлик! 👋</div>
-        <div class="fuflyk-body-wrap">
-            <button id="fuflyk-close" type="button" onclick="hideFuflyk()" title="Сховати">×</button>
-            <button id="fuflyk-character" class="mood-wave" type="button" onclick="pokeFuflyk()" aria-label="Фуфлик">
-                <svg id="fuflyk-svg" viewBox="0 0 120 126" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="fuflykFurGrad" cx="42%" cy="32%" r="65%">
-                            <stop offset="0%" stop-color="#7dd3fc"/>
-                            <stop offset="55%" stop-color="#38bdf8"/>
-                            <stop offset="100%" stop-color="#0284c7"/>
-                        </radialGradient>
-                        <radialGradient id="fuflykBellyGrad" cx="50%" cy="40%" r="60%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="100%" stop-color="#e0f2fe"/>
-                        </radialGradient>
-                        <linearGradient id="fuflykScarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f43f5e"/>
-                            <stop offset="50%" stop-color="#fb7185"/>
-                            <stop offset="100%" stop-color="#e11d48"/>
-                        </linearGradient>
-                    </defs>
-                    <ellipse cx="60" cy="119" rx="26" ry="4.5" fill="rgba(15, 23, 42, 0.16)"/>
-                    <g id="fuflyk-feet">
-                        <ellipse cx="46" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="46" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                        <ellipse cx="74" cy="113" rx="11" ry="6" fill="#0369a1"/>
-                        <ellipse cx="74" cy="112" rx="9" ry="4.5" fill="#38bdf8"/>
-                    </g>
-                    <g class="fuflyk-arm-left">
-                        <path d="M37 76 C22 68, 14 55, 19 46 C23 39, 32 43, 35 53 L41 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <circle cx="22" cy="49" r="6.5" fill="#7dd3fc"/>
-                    </g>
-                    <g class="fuflyk-arm-right">
-                        <path d="M83 76 C97 71, 104 61, 100 53 C96 47, 88 50, 85 59 L79 72 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5"/>
-                        <circle cx="97" cy="56" r="6" fill="#7dd3fc"/>
-                    </g>
-                    <g class="fuflyk-ear-left">
-                        <path d="M37 36 C26 18, 33 8, 46 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M38 33 C31 21, 35 15, 43 25 Z" fill="#fda4af"/>
-                    </g>
-                    <g class="fuflyk-ear-right">
-                        <path d="M83 36 C94 18, 87 8, 74 24 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M82 33 C89 21, 85 15, 77 25 Z" fill="#fda4af"/>
-                    </g>
-                    <g class="fuflyk-tuft">
-                        <path d="M54 25 C53 15, 60 11, 61 21 C64 13, 70 15, 66 25 Z" fill="#fde047" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>
-                    </g>
-                    <path d="M60 23 C82 23, 93 38, 93 64 C93 92, 81 110, 60 110 C39 110, 27 92, 27 64 C27 38, 38 23, 60 23 Z" fill="url(#fuflykFurGrad)" stroke="#0284c7" stroke-width="1.8"/>
-                    <ellipse cx="60" cy="89" rx="20" ry="16" fill="url(#fuflykBellyGrad)"/>
-                    <path d="M35 72 Q60 80 85 72 Q87 77 83 80 Q60 88 37 80 Q33 77 35 72 Z" fill="url(#fuflykScarfGrad)"/>
-                    <g id="fuflyk-brows">
-                        <path id="fuflyk-brow-l" d="M40 43 Q46 39 52 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                        <path id="fuflyk-brow-r" d="M68 43 Q74 39 80 43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                    </g>
-                    <g id="fuflyk-eyes-normal" class="fuflyk-eyes-group">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/><circle cx="46.8" cy="53" r="5" fill="#0f172a"/><circle cx="48.5" cy="50.8" r="2" fill="#ffffff"/>
-                        <circle cx="74" cy="53" r="7.5" fill="#ffffff"/><circle cx="73.2" cy="53" r="5" fill="#0f172a"/><circle cx="75" cy="50.8" r="2" fill="#ffffff"/>
-                    </g>
-                    <g id="fuflyk-eyes-happy" class="hidden">
-                        <path d="M39 54 Q46 46 53 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                        <path d="M67 54 Q74 46 81 54" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-                    <g id="fuflyk-eyes-wink" class="hidden">
-                        <circle cx="46" cy="53" r="7.5" fill="#ffffff"/><circle cx="47" cy="53" r="5" fill="#0f172a"/>
-                        <path d="M67 53 Q74 48 81 53" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </g>
-                    <g id="fuflyk-eyes-love" class="hidden">
-                        <path d="M46 58 C46 58 38 53 38 48.5 C38 46 40.5 44.5 43 46.5 C46 49.5 46 49.5 46 49.5 C46 49.5 49 46.5 51.5 44.5 C54 46 54 48.5 54 53 46 58 Z" fill="#f43f5e"/>
-                        <path d="M74 58 C74 58 66 53 66 48.5 C66 46 68.5 44.5 71 46.5 C74 49.5 74 49.5 74 49.5 C74 49.5 77 46.5 79.5 44.5 C82 46 82 48.5 82 53 74 58 Z" fill="#f43f5e"/>
-                    </g>
-                    <ellipse cx="60" cy="58" rx="3.2" ry="2.2" fill="#0f172a"/>
-                    <g id="fuflyk-mouth-smile"><path d="M51 63 Q60 71 69 63" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" fill="none"/></g>
-                    <g id="fuflyk-mouth-laugh" class="hidden"><path d="M50 62 Q60 75 70 62 Z" fill="#9f1239" stroke="#0f172a" stroke-width="2.2"/></g>
-                    <g id="fuflyk-mouth-wow" class="hidden"><ellipse cx="60" cy="66" rx="4.5" ry="5.5" fill="#9f1239" stroke="#0f172a" stroke-width="2.2"/></g>
-                </svg>
-            </button>
+          <!-- Mascot Tip Card -->
+          <div class="relative overflow-hidden accent-bg text-white rounded-3xl p-5 shadow-lg">
+            <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+            <div class="flex items-start gap-3">
+              <div id="mascot-tip-icon" class="shrink-0 w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-lg">📦</div>
+              <div>
+                <h3 class="font-extrabold text-sm">Фуфлик радить</h3>
+                <p id="mascot-tip-text" class="text-xs sm:text-sm text-white/90 mt-1.5 leading-relaxed">
+                  Оптимізуй свій день як маршрут доставки: 15 хвилин підготовки економлять годину перед модулем!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend Card -->
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Типи занять та платформи</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">Лекція</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Практика</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">Лабораторна</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">🎥 Zoom</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">📹 Google Meet</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: LINKS / SERVICES VIEW -->
+    <section id="tab-links" class="tab-content hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Швидкі посилання групи</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Сервіси НУБіП, чати та корисні ресурси.</p>
         </div>
+        <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold accent-solid text-white cursor-pointer self-start">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Додати сервіс
+        </button>
+      </div>
+      <div id="links-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: TEACHERS VIEW -->
+    <section id="tab-teachers" class="tab-content hidden">
+      <div class="mb-4">
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Викладачі • ТЛ-26008Б</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Кафедри, аудиторії та дисципліни (синхронізується з Firebase).</p>
+      </div>
+      <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-5 border-t border-slate-200/60 dark:border-slate-800/60 text-center">
+      <p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+        <span class="accent-text font-bold">#іванчиксотка</span> • ТЛ-26008Б Portal • НУБіП України
+      </p>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-3 pt-2 pointer-events-none">
+    <div class="pointer-events-auto max-w-md mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-3xl p-1.5 flex items-center justify-around">
+      <button data-tab="schedule" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">Розклад</span>
+      </button>
+      <button data-tab="links" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
+        <i data-lucide="link-2" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">Посилання</span>
+      </button>
+      <button data-tab="teachers" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">Викладачі</span>
+      </button>
     </div>
+  </nav>
 
-    <!-- МОДАЛКИ -->
-    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">⚙️ Налаштування</h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between gap-3">
-                <div>
-                    <div class="text-xs font-extrabold text-slate-800">❄️ Літаючі частинки</div>
-                    <div class="text-[11px] text-slate-500">Сніг, листя та інші анімовані елементи</div>
-                </div>
-                <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
-            </div>
-            <div class="flex justify-end">
-                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
-            </div>
+  <!-- MODAL: Settings (Seasons & Particles) -->
+  <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
+      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-extrabold flex items-center gap-2">🎨 Оформлення порталу</h3>
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2.5">Обери сезонну тему (для себе локально):</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button type="button" data-season="winter" onclick="previewSeason('winter')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
+          <button type="button" data-season="spring" onclick="previewSeason('spring')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
+          <button type="button" data-season="summer" onclick="previewSeason('summer')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
+          <button type="button" data-season="autumn" onclick="previewSeason('autumn')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
+          <button type="button" data-season="normal" onclick="previewSeason('normal')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer col-span-2 sm:col-span-2">📚 Звичайний</button>
         </div>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-extrabold">❄️ Анімовані частинки</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Сніг, пелюстки або листя на фоні</div>
+        </div>
+        <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
+      </div>
     </div>
+  </div>
 
-    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">🛡️ Адмін-панель порталу</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Керування адміністраторами та оформленням порталу</p>
-                </div>
-                <button onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-xl cursor-pointer px-2">×</button>
+  <!-- MODAL: Admin Login -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[70] flex items-center justify-center p-4">
+    <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <button type="button" onclick="closeAuthModal()" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
+      <div class="text-center mb-5 pt-2">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
+        <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад і посилання відкриті всім.</p>
+      </div>
+      <form id="login-form" class="space-y-3">
+        <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="password" id="login-password" autocomplete="current-password" placeholder="Пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін або пароль.</p>
+        <button type="submit" class="accent-solid w-full py-2.5 rounded-2xl text-xs font-bold text-white cursor-pointer">Увійти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Admin Panel -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-extrabold">🛡️ Адмін-панель порталу</h3>
+        <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
+        <div class="flex justify-between items-center">
+          <h4 class="text-xs font-extrabold">🌍 Глобальний сезон для всіх</h4>
+          <span id="admin-current-season-label" class="text-[11px] font-bold accent-text">Активний</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="adminSetSeason('winter')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">❄️ Зима</button>
+          <button type="button" onclick="adminSetSeason('spring')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🌸 Весна</button>
+          <button type="button" onclick="adminSetSeason('summer')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">☀️ Літо</button>
+          <button type="button" onclick="adminSetSeason('autumn')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🍂 Осінь</button>
+          <button type="button" onclick="adminSetSeason('normal')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">📚 Звичайний</button>
+        </div>
+      </div>
+      <div id="admin-users-list" class="space-y-2"></div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeAdminPanel()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Lesson -->
+  <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <h3 id="modal-title" class="text-lg font-extrabold mb-4">Додати пару</h3>
+      <form id="lesson-form" class="space-y-3">
+        <input type="hidden" id="edit-index">
+        <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <input type="text" id="lesson-type" placeholder="Лекція / Практика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        </div>
+        <input type="text" id="lesson-name" placeholder="Назва предмету" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="lesson-teacher" placeholder="Викладач" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        </div>
+        <input type="url" id="lesson-link" placeholder="https://zoom.us/... або https://meet.google.com/..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Service -->
+  <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <h3 id="service-modal-title" class="text-lg font-extrabold mb-4">Додати сервіс</h3>
+      <form id="service-form" class="space-y-3">
+        <input type="hidden" id="service-edit-index">
+        <input type="text" id="service-name" placeholder="Назва сервісу" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="service-desc" placeholder="Опис" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="service-icon" placeholder="🎓" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <h3 class="text-lg font-extrabold mb-2">🗑️ Підтвердження</h3>
+      <p id="confirm-text" class="text-xs text-slate-500 dark:text-slate-400 mb-5">Видалити цей елемент?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+        <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Так, видалити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
+    const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
+    const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
+    const LESSON_DURATION_MINUTES = 80;
+
+    const tgWebApp = window.Telegram?.WebApp || null;
+    const tgUser = tgWebApp?.initDataUnsafe?.user || null;
+    if (tgWebApp) { try { tgWebApp.ready(); tgWebApp.expand(); } catch (_) {} }
+    if (tgUser?.id) document.getElementById('tg-badge')?.classList.remove('hidden');
+
+    // --- СЕЗОНИ ---
+    const SEASON_META = {
+      winter: { label: "❄️ Зима", badge: "🎄", greeting: "Привіт! Фуфлик тримає зимовий маршрут ❄️", tipIcon: "🎄" },
+      spring: { label: "🌸 Весна", badge: "🌸", greeting: "Привіт! Весняний настрій у ТЛ-26008Б 🌸", tipIcon: "🌱" },
+      summer: { label: "☀️ Літо", badge: "☀️", greeting: "Привіт! Світлий літній маршрут ☀️", tipIcon: "🌊" },
+      autumn: { label: "🍂 Осінь", badge: "🍁", greeting: "Привіт! Затишний осінній маршрут 🍂", tipIcon: "☕" },
+      normal: { label: "📚 Звичайний", badge: "🚛", greeting: "Привіт! Фуфлик тримає твій маршрут 🚛", tipIcon: "📦" }
+    };
+
+    let currentSeason = localStorage.getItem('tl_local_season') || 'winter';
+    let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
+
+    function populateFallingLayer(layerId, icons, count) {
+      const layer = document.getElementById(layerId);
+      if (!layer) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'falling-item';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${(i * 4.3) % 100}%`;
+        el.style.fontSize = `${12 + (i % 4) * 4}px`;
+        el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
+        el.style.animationDelay = `${-(i % 9) * 1.4}s`;
+        frag.appendChild(el);
+      }
+      layer.replaceChildren(frag);
+    }
+    populateFallingLayer('snow-layer', ['❄️', '❅', '❆'], 22);
+    populateFallingLayer('spring-leaves-layer', ['🌸', '🌿', '🍃'], 16);
+    populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 18);
+
+    function applySeasonUI() {
+      const meta = SEASON_META[currentSeason] || SEASON_META.normal;
+      document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
+      document.body.classList.add(`season-${currentSeason}`);
+      document.body.classList.toggle('particles-active', particlesEnabled);
+
+      document.getElementById('season-dot-badge').textContent = meta.badge;
+      document.getElementById('hero-greeting').textContent = meta.greeting;
+      document.getElementById('mascot-tip-icon').textContent = meta.tipIcon;
+      const adminLabel = document.getElementById('admin-current-season-label');
+      if (adminLabel) adminLabel.textContent = `Активний: ${meta.label}`;
+
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        const active = btn.dataset.season === currentSeason;
+        btn.className = active
+          ? "season-btn px-3 py-2.5 rounded-2xl text-xs font-extrabold border accent-solid text-white border-transparent cursor-pointer"
+          : "season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 cursor-pointer";
+      });
+
+      const pBtn = document.getElementById('particles-toggle-btn');
+      if (pBtn) {
+        pBtn.textContent = particlesEnabled ? 'УВІМК' : 'ВИМК';
+        pBtn.className = particlesEnabled
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer";
+      }
+
+      updateNewYearCountdown();
+      renderTabsState();
+      renderSchedule();
+    }
+
+    function previewSeason(season) {
+      currentSeason = season;
+      localStorage.setItem('tl_local_season', season);
+      applySeasonUI();
+      showToast(`Тема: ${(SEASON_META[season] || SEASON_META.normal).label}`);
+    }
+
+    function toggleParticles() {
+      particlesEnabled = !particlesEnabled;
+      localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
+      applySeasonUI();
+    }
+
+    async function adminSetSeason(season) {
+      if (!hasAdminRights() || !SEASON_META[season]) return;
+      currentSeason = season;
+      localStorage.setItem('tl_local_season', season);
+      applySeasonUI();
+      await saveCloudData();
+      showToast(`Сезон збережено для всіх: ${SEASON_META[season].label}`);
+    }
+
+    function updateNewYearCountdown() {
+      const box = document.getElementById('ny-countdown-box');
+      if (!box) return;
+      if (currentSeason !== 'winter') { box.classList.add('hidden'); return; }
+      const now = new Date();
+      const targetYear = now.getFullYear() + 1;
+      const diff = new Date(targetYear, 0, 1).getTime() - now.getTime();
+      if (diff <= 0) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      document.getElementById('ny-target-label').textContent = `До Нового ${targetYear} року залишилось`;
+      const s = Math.floor(diff / 1000);
+      document.getElementById('ny-days').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+      document.getElementById('ny-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+      document.getElementById('ny-minutes').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      document.getElementById('ny-seconds').textContent = String(s % 60).padStart(2, '0');
+    }
+
+    // --- РОЗПІЗНАВАННЯ ПЛАТФОРМИ (ZOOM / GOOGLE MEET / ОЧНО) ---
+    function detectPlatform(link, room) {
+      const url = String(link || '').toLowerCase();
+      const r = String(room || '').toLowerCase();
+      if (url.includes('zoom.us') || r.includes('zoom')) {
+        return { label: 'Zoom', isOnline: true, icon: 'video', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' };
+      }
+      if (url.includes('meet.google.com') || r.includes('meet')) {
+        return { label: 'Google Meet', isOnline: true, icon: 'video', badgeClass: 'bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300' };
+      }
+      if (url.includes('teams.microsoft')) {
+        return { label: 'MS Teams', isOnline: true, icon: 'video', badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' };
+      }
+      if (url.startsWith('http')) {
+        return { label: room || 'Онлайн', isOnline: true, icon: 'globe', badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' };
+      }
+      return { label: room || 'Очно', isOnline: false, icon: 'map-pin', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' };
+    }
+
+    // --- ДОПОМІЖНІ ФУНКЦІЇ ---
+    const mascotTips = [
+      "Оптимізуй свій день як маршрут доставки: 15 хвилин підготовки до пари економлять годину перед модулем!",
+      "Не забудь перевірити тиждень (Чисельник / Знаменник) перед першою парою!",
+      "Натискай «Копіювати посилання», щоб швидко перекинути пару одногрупнику в Telegram.",
+      "Фуфлик нагадує: ковток води між парами додає +10 до продуктивності!"
+    ];
+    let tipIdx = 0;
+    function cycleFuflykTip() {
+      tipIdx = (tipIdx + 1) % mascotTips.length;
+      document.getElementById('mascot-tip-text').textContent = mascotTips[tipIdx];
+      showToast('Фуфлик дав нову пораду 🚛');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function escapeJs(str) { return escapeHtml(str).replace(/'/g, "\\'"); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    async function copyToClipboard(text, message = 'Посилання скопійовано!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(message);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(message); } catch (__) { showToast('Не вдалося скопіювати'); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function getLessonStatus(dayIndex, timeStr) {
+      const now = new Date();
+      const todayDay = now.getDay();
+      if (todayDay !== Number(dayIndex)) return 'normal';
+      const parts = String(timeStr || '').split(':');
+      if (parts.length < 2) return 'normal';
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const start = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      const end = start + LESSON_DURATION_MINUTES;
+      if (cur >= start && cur <= end) return 'live';
+      if (cur > end) return 'past';
+      return 'upcoming';
+    }
+
+    function getTypeBadge(type) {
+      const t = String(type || '').toLowerCase();
+      if (t.includes('лекц')) return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300';
+      if (t.includes('лаб')) return 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300';
+      return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
+    }
+
+    function getPluralPairs(n) {
+      if (n === 1) return '1 пара';
+      if (n >= 2 && n <= 4) return `${n} пари`;
+      return `${n} пар`;
+    }
+
+    // --- СТАН ---
+    const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
+    let currentDay = new Date().getDay();
+    if (currentDay === 0 || currentDay === 6) currentDay = 1;
+    let currentWeek = 'numerator';
+    let currentTab = 'schedule';
+    let scheduleData = {};
+    let servicesData = [
+      { name: "Google Classroom", desc: "Завдання та матеріали", icon: "🎓", link: "https://classroom.google.com" },
+      { name: "E-Learn NUBIP", desc: "Успішність та бали", icon: "💻", link: "https://elearn.nubip.edu.ua" },
+      { name: "Пошта", desc: "Outlook та листи", icon: "✉️", link: "https://outlook.office.com" },
+      { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
+    ];
+    let teachersData = [];
+    let attendanceData = {};
+    let storedWeekId = '';
+    let cloudLoaded = false;
+
+    // --- АВТОРИЗАЦІЯ АДМІНІСТРАТОРА ---
+    let currentUser = null;
+    let pendingAction = null;
+    let confirmCallback = null;
+
+    function sanitizeDbKey(s) { return String(s || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
+    function isSuperAdminNick(nick) {
+      const v = String(nick || '').replace(/^@/, '').trim().toLowerCase();
+      return SUPER_ADMIN_NICKS.some(n => n.toLowerCase() === v);
+    }
+    function isAdminRecord(user, key = '') {
+      return Boolean(user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key)));
+    }
+    function hasAdminRights() { return Boolean(currentUser && (currentUser.isAdmin || isSuperAdminNick(currentUser.nickname))); }
+
+    const PASSWORD_HASH_ITERATIONS = 310000;
+    async function deriveHash(password, saltHex, iterations = PASSWORD_HASH_ITERATIONS) {
+      const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(p => parseInt(p, 16)));
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
+      return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function verifyPassword(user, password) {
+      if (user?.passwordHash && user?.passwordSalt) {
+        const supplied = await deriveHash(password, user.passwordSalt, Number(user.passwordIterations) || PASSWORD_HASH_ITERATIONS);
+        return supplied === user.passwordHash;
+      }
+      return typeof user?.password === 'string' && user.password === password;
+    }
+
+    async function restoreAdminSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+        if (!saved?.nickname) return;
+        const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
+        const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' })).json();
+        if (isAdminRecord(user, dbKey)) {
+          currentUser = { ...user, dbKey, isAdmin: true };
+          updateAdminUI();
+        }
+      } catch (_) {}
+    }
+
+    function updateAdminUI() {
+      const isAdmin = hasAdminRights();
+      document.getElementById('admin-entry-btn').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-panel-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('logout-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
+      renderSchedule();
+      renderLinks();
+    }
+
+    function checkAdminAndDo(cb) { if (!hasAdminRights()) { pendingAction = cb; openAuthModal(); return; } cb(); }
+    function openAuthModal() { document.getElementById('login-error').classList.add('hidden'); document.getElementById('auth-modal').classList.remove('hidden'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function openSettingsModal() { document.getElementById('settings-modal').classList.remove('hidden'); }
+    function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
+    function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); }
+    function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
+    function logoutUser() { currentUser = null; localStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
+
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const key = sanitizeDbKey(document.getElementById('login-nickname').value);
+      const pw = document.getElementById('login-password').value;
+      const err = document.getElementById('login-error');
+      err.classList.add('hidden');
+      try {
+        const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`)).json();
+        if (!isAdminRecord(user, key) || !(await verifyPassword(user, pw))) { err.classList.remove('hidden'); return; }
+        currentUser = { ...user, dbKey: key, isAdmin: true };
+        localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ nickname: user.nickname || key, dbKey: key, savedAt: Date.now() }));
+        closeAuthModal();
+        updateAdminUI();
+        showToast('Вхід виконано 🛡️');
+        if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
+      } catch (_) { err.classList.remove('hidden'); }
+    };
+
+    async function loadAdminsList() {
+      const box = document.getElementById('admin-users-list');
+      try {
+        const users = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
+        const admins = Object.entries(users).filter(([k, u]) => isAdminRecord(u, k));
+        box.innerHTML = admins.map(([k, u]) => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <div>
+              <div class="text-xs font-bold">${escapeHtml(`${u.firstname || ''} ${u.lastname || ''}`.trim() || k)}</div>
+              <div class="text-[11px] text-slate-500">@${escapeHtml(u.username || u.nickname || k)}</div>
             </div>
-            <div class="py-4 overflow-y-auto flex-grow space-y-5">
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h4 class="text-xs font-bold text-slate-800">🎨 Стиль оформлення порталу</h4>
-                            <p class="text-[11px] text-slate-500">Застосовується для всіх відвідувачів</p>
-                        </div>
-                        <span id="admin-current-season-label" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800">Активний: ❄️ Зима</span>
-                    </div>
-                    <div id="admin-season-buttons" class="flex flex-wrap gap-2">
-                        <button type="button" data-season="winter" onclick="adminSetSeason('winter')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
-                        <button type="button" data-season="spring" onclick="adminSetSeason('spring')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
-                        <button type="button" data-season="summer" onclick="adminSetSeason('summer')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
-                        <button type="button" data-season="autumn" onclick="adminSetSeason('autumn')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
-                        <button type="button" data-season="normal" onclick="adminSetSeason('normal')" class="season-choice-btn px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
-                    </div>
-                </div>
+            <span class="text-[11px] font-bold accent-soft-bg px-2.5 py-1 rounded-lg">${isSuperAdminNick(k) ? '👑 Головний' : '🛡️ Адмін'}</span>
+          </div>
+        `).join('');
+      } catch (_) { box.innerHTML = ''; }
+    }
 
-                <div id="admin-create-section" class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-800">➕ Створити акаунт адміністратора</h4>
-                    <form id="admin-create-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input id="admin-new-firstname" type="text" required maxlength="60" placeholder="Ім'я" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-lastname" type="text" required maxlength="60" placeholder="Прізвище" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-nickname" type="text" required maxlength="40" placeholder="Логін адміністратора" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <input id="admin-new-password" type="password" required minlength="10" autocomplete="new-password" placeholder="Пароль (від 10 символів)" class="text-xs px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
-                        <div class="sm:col-span-2 flex justify-end">
-                            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Створити адміністратора</button>
-                        </div>
-                    </form>
-                    <p id="admin-create-message" class="hidden text-[11px] font-semibold"></p>
-                </div>
-
-                <div id="admin-cleanup-section" class="bg-rose-50 p-4 rounded-2xl border border-rose-200/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <div>
-                        <h4 class="text-xs font-bold text-rose-800">🧹 Видалити звичайні акаунти</h4>
-                        <p class="text-[11px] text-rose-700">Залишаться лише акаунти з правами адміністратора.</p>
-                    </div>
-                    <button onclick="cleanupNonAdminAccounts()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer shrink-0">Видалити звичайні акаунти</button>
-                </div>
-
-                <div>
-                    <div class="flex justify-between items-center mb-3">
-                        <h4 class="text-sm font-bold text-slate-800">🛡️ Адміністратори порталу</h4>
-                        <button onclick="loadUsersForAdmin()" class="text-xs text-blue-600 hover:underline font-semibold cursor-pointer">🔄 Оновити</button>
-                    </div>
-                    <div id="admin-users-list" class="space-y-2.5"></div>
-                </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex justify-end">
-                <button onclick="closeAdminPanel()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold cursor-pointer">Закрити</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[70] flex items-center justify-center p-4">
-        <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <button type="button" onclick="closeAuthModal()" aria-label="Закрити" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
-            <div class="text-center mb-5 pt-2">
-                <div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">🛡️</div>
-                <h3 class="text-lg font-extrabold text-slate-900">Вхід адміністратора</h3>
-                <p class="text-xs text-slate-500 mt-1">Розклад і сервіси відкриті всім.</p>
-            </div>
-            <form id="login-form" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Логін адміністратора</label>
-                    <input type="text" id="login-nickname" autocomplete="username" placeholder="Введіть логін" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Пароль</label>
-                    <input type="password" id="login-password" autocomplete="current-password" placeholder="Введіть пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін або пароль.</p>
-                <button type="submit" class="btn-primary-season w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Увійти як адміністратор</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
-            <p id="info-modal-text" class="text-sm font-bold text-slate-800 mb-4"></p>
-            <button onclick="closeInfoModal()" class="btn-primary-season px-5 py-2 rounded-2xl text-xs font-bold cursor-pointer">Зрозуміло</button>
-        </div>
-    </div>
-
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">🗑️ Підтвердження</h3>
-            <p id="confirm-text" class="text-xs text-slate-600 mb-5">Ви дійсно хочете видалити цей елемент?</p>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Так, видалити</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати пару</h3>
-            <form id="lesson-form" class="space-y-4">
-                <input type="hidden" id="edit-index">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">День тижня</label>
-                    <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 font-medium">
-                        <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Час початку</label>
-                        <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Тип заняття</label>
-                        <input type="text" id="lesson-type" placeholder="Лекція / Практика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва предмету</label>
-                    <input type="text" id="lesson-name" placeholder="Вища математика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Викладач</label>
-                        <input type="text" id="lesson-teacher" placeholder="Іванов І.І." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Аудиторія</label>
-                        <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (Zoom / Meet)</label>
-                    <input type="url" id="lesson-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                    <button type="submit" class="btn-primary-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-            <h3 id="service-modal-title" class="text-lg font-extrabold text-slate-900 mb-5">Додати сервіс</h3>
-            <form id="service-form" class="space-y-4">
-                <input type="hidden" id="service-edit-index">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Назва сервісу</label>
-                    <input type="text" id="service-name" placeholder="Google Classroom" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Опис</label>
-                    <input type="text" id="service-desc" placeholder="Завдання та матеріали" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Іконка (емадзі)</label>
-                    <input type="text" id="service-icon" placeholder="🎓" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Посилання (URL)</label>
-                    <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-                </div>
-                <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeServiceModal()" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Скасувати</button>
-                    <button type="submit" class="btn-accent-season px-5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer">Зберегти</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
-        const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
-        const ADMIN_SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
-        const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
-        const SUPER_ADMIN_TG_IDS = [];
-
-        const tgWebApp = window.Telegram?.WebApp || null;
-        const tgUser = tgWebApp?.initDataUnsafe?.user || null;
-        const isTelegramMiniApp = Boolean(tgUser?.id);
-
-        if (tgWebApp) {
-            try {
-                tgWebApp.ready();
-                tgWebApp.expand();
-                tgWebApp.setHeaderColor?.('#ffffff');
-            } catch (_) {}
+    // --- FIREBASE ---
+    async function loadCloudData() {
+      const badge = document.getElementById('sync-status');
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
+          if (Array.isArray(data.services)) servicesData = data.services;
+          if (Array.isArray(data.teachers)) teachersData = data.teachers;
+          if (!localStorage.getItem('tl_local_season') && data.siteSeason && SEASON_META[data.siteSeason]) {
+            currentSeason = data.siteSeason;
+          }
+          attendanceData = data.attendance || {};
+          storedWeekId = data.attendanceWeekId || '';
         }
+        badge.textContent = '🟢 Синхронізовано';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
+      } catch (_) {
+        badge.textContent = '🔴 Помилка мережі';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
+      }
+      cloudLoaded = true;
+      applySeasonUI();
+      renderLinks();
+      renderTeachers();
+    }
 
-        function showToast(text) {
-            const el = document.getElementById('toast-msg');
-            if (!el) return;
-            el.textContent = text;
-            el.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
-        }
-
-        async function copyLink(btn, url) {
-            try {
-                await navigator.clipboard.writeText(url);
-                showToast('Посилання скопійовано 📋');
-                if (btn) {
-                    const prev = btn.textContent;
-                    btn.textContent = '✅';
-                    setTimeout(() => { btn.textContent = prev; }, 1200);
-                }
-            } catch (_) {
-                showToast('Не вдалося скопіювати посилання');
-            }
-        }
-
-        const fuflykStates = [
-            { text: "Привіт, я фуфлик! 👋", eyes: "normal", mouth: "smile", moodClass: "mood-wave", borderColor: "#38bdf8" },
-            { text: "Ура! Радий тебе бачити! 😄✨", eyes: "happy", mouth: "laugh", moodClass: "mood-happy", borderColor: "#fbbf24" },
-            { text: "Не забудь перевірити розклад! 😉✅", eyes: "wink", mouth: "smile", moodClass: "mood-wave", borderColor: "#34d399" },
-            { text: "Ого, ти сьогодні суперпродуктивний! 😮🔥", eyes: "normal", mouth: "wow", moodClass: "mood-happy", borderColor: "#fb923c" },
-            { text: "ТЛ-26008Б — найкраща група! 💖🐾", eyes: "love", mouth: "laugh", moodClass: "mood-love", borderColor: "#f43f5e" }
-        ];
-        let fuflykStateIdx = 0;
-
-        function setFuflykEmotion(state) {
-            const speech = document.getElementById('fuflyk-speech');
-            const charBtn = document.getElementById('fuflyk-character');
-            if (!speech || !charBtn) return;
-            speech.innerText = state.text;
-            speech.style.borderColor = state.borderColor || '#38bdf8';
-            ['normal', 'happy', 'wink', 'love'].forEach(type => {
-                document.getElementById(`fuflyk-eyes-${type}`)?.classList.toggle('hidden', type !== state.eyes);
-            });
-            ['smile', 'laugh', 'wow'].forEach(type => {
-                document.getElementById(`fuflyk-mouth-${type}`)?.classList.toggle('hidden', type !== state.mouth);
-            });
-            charBtn.classList.remove('mood-wave', 'mood-happy', 'mood-love');
-            charBtn.classList.add(state.moodClass);
-        }
-
-        function showFuflykOnEnter() {
-            const el = document.getElementById('fuflyk-widget');
-            if (!el) return;
-            fuflykStateIdx = 0;
-            setFuflykEmotion(fuflykStates[0]);
-            setTimeout(() => el.classList.add('fuflyk-visible'), 350);
-        }
-
-        function pokeFuflyk() {
-            const charBtn = document.getElementById('fuflyk-character');
-            fuflykStateIdx = (fuflykStateIdx + 1) % fuflykStates.length;
-            setFuflykEmotion(fuflykStates[fuflykStateIdx]);
-            if (charBtn) {
-                charBtn.classList.remove('fuflyk-pop');
-                void charBtn.offsetWidth;
-                charBtn.classList.add('fuflyk-pop');
-            }
-        }
-
-        function hideFuflyk() { document.getElementById('fuflyk-widget')?.classList.remove('fuflyk-visible'); }
-
-        function sanitizeDbKey(str) { return String(str || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
-        function isSuperAdminNick(nick) {
-            const value = String(nick || '').replace(/^@/, '').trim().toLowerCase();
-            return SUPER_ADMIN_NICKS.some(name => name.toLowerCase() === value);
-        }
-        function formatUsernameDisplay(user) {
-            if (!user) return '';
-            const raw = String(user.username || '').replace(/^@/, '').trim();
-            if (raw && !raw.startsWith('tg_')) return `@${raw}`;
-            const nick = String(user.nickname || '').replace(/^@/, '').trim();
-            if (nick && !nick.startsWith('tg_')) return `@${nick}`;
-            return '';
-        }
-        function formatUserFullDisplay(user) {
-            if (!user) return 'Гість';
-            const fullName = `${user.firstname || ''} ${user.lastname || ''}`.trim();
-            const uname = formatUsernameDisplay(user);
-            return fullName && uname ? `${fullName} ${uname}` : (fullName || uname || 'Гість');
-        }
-
-        function populateFallingLayer(layerId, icons, count) {
-            const layer = document.getElementById(layerId);
-            if (!layer) return;
-            const frag = document.createDocumentFragment();
-            for (let i = 0; i < count; i++) {
-                const el = document.createElement('span');
-                el.className = 'falling-item';
-                el.textContent = icons[i % icons.length];
-                el.style.left = `${(i * 4.2) % 100}%`;
-                el.style.fontSize = `${12 + (i % 4) * 4}px`;
-                el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
-                el.style.animationDelay = `${-(i % 9) * 1.4}s`;
-                frag.appendChild(el);
-            }
-            layer.replaceChildren(frag);
-        }
-
-        populateFallingLayer('snow-layer', ['❄️', '❅', '❆', '•'], 24);
-        populateFallingLayer('spring-leaves-layer', ['🌿', '🌸', '🍃', '🌱'], 18);
-        populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 20);
-
-        const SEASON_CONFIGS = {
-            winter: {
-                bodyClass: 'season-winter', adminBadge: '❄️ Зима',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/70 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-red-600 via-rose-600 to-emerald-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🎄', groupAccentClass: 'text-red-600', avatarEmoji: '🎅',
-                scheduleTitle: 'Новорічний розклад занять', scheduleIcon: '🎅',
-                scheduleIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                servicesIcon: '🎁', servicesIconBadgeClass: 'p-2 bg-red-50 rounded-xl text-red-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: '❄️ ', weekDenPrefix: '🎄 '
-            },
-            spring: {
-                bodyClass: 'season-spring', adminBadge: '🌸 Весна',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-emerald-500 via-green-500 to-pink-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🌸', groupAccentClass: 'text-emerald-600', avatarEmoji: '🌷',
-                scheduleTitle: 'Весняний розклад занять', scheduleIcon: '🌷',
-                scheduleIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                servicesIcon: '🌺', servicesIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                teachersIcon: '👩‍🏫', teachersIconBadgeClass: 'p-2 bg-emerald-50 rounded-xl text-emerald-600',
-                weekNumPrefix: '🌸 ', weekDenPrefix: '🌷 '
-            },
-            summer: {
-                bodyClass: 'season-summer', adminBadge: '☀️ Літо',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-amber-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-amber-500 via-orange-500 to-sky-500 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '☀️', groupAccentClass: 'text-amber-600', avatarEmoji: '😎',
-                scheduleTitle: 'Літній розклад занять', scheduleIcon: '☀️',
-                scheduleIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                servicesIcon: '🌻', servicesIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-amber-50 rounded-xl text-amber-600',
-                weekNumPrefix: '☀️ ', weekDenPrefix: '🌻 '
-            },
-            autumn: {
-                bodyClass: 'season-autumn', adminBadge: '🍂 Осінь',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-orange-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-orange-600 via-amber-600 to-yellow-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '🍂', groupAccentClass: 'text-orange-600', avatarEmoji: '🍁',
-                scheduleTitle: 'Осінній розклад занять', scheduleIcon: '🍂',
-                scheduleIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                servicesIcon: '🎒', servicesIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                teachersIcon: '🎓', teachersIconBadgeClass: 'p-2 bg-orange-50 rounded-xl text-orange-600',
-                weekNumPrefix: '🍂 ', weekDenPrefix: '🍁 '
-            },
-            normal: {
-                bodyClass: 'season-normal', adminBadge: '📚 Звичайний',
-                headerClass: 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs transition-colors',
-                iconBoxClass: 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white p-2.5 rounded-2xl shadow-md',
-                brandIcon: '📚', groupAccentClass: 'text-blue-600', avatarEmoji: '👤',
-                scheduleTitle: 'Розклад занять', scheduleIcon: '📅',
-                scheduleIconBadgeClass: 'p-2 bg-blue-50 rounded-xl text-blue-600',
-                servicesIcon: '🔗', servicesIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                teachersIcon: '👨‍🏫', teachersIconBadgeClass: 'p-2 bg-indigo-50 rounded-xl text-indigo-600',
-                weekNumPrefix: '📌 ', weekDenPrefix: '📌 '
-            }
-        };
-
-        let currentSeason = 'winter';
-        let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
-        let congratsDismissed = false;
-
-        function updateParticlesUI() {
-            document.body.classList.toggle('particles-active', particlesEnabled);
-            const btn = document.getElementById('particles-toggle-btn');
-            if (btn) {
-                btn.innerText = particlesEnabled ? 'УВІМК' : 'ВИМК';
-                btn.className = particlesEnabled
-                    ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
-                    : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 hover:bg-slate-400 text-slate-800 cursor-pointer";
-            }
-        }
-        function toggleParticles() { particlesEnabled = !particlesEnabled; localStorage.setItem('tl_particles_enabled', String(particlesEnabled)); updateParticlesUI(); }
-        function openSettingsModal() { updateParticlesUI(); document.getElementById('settings-modal').classList.remove('hidden'); }
-        function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-
-        function updateAdminSeasonButtonsUI() {
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            const currentLabel = document.getElementById('admin-current-season-label');
-            if (currentLabel) currentLabel.innerText = `Активний: ${cfg.adminBadge}`;
-            document.querySelectorAll('.season-choice-btn').forEach(btn => {
-                const s = btn.getAttribute('data-season');
-                btn.className = s === currentSeason
-                    ? "season-choice-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white border border-blue-700 shadow-2xs cursor-pointer"
-                    : "season-choice-btn px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer";
-            });
-        }
-
-        function applySeasonUI() {
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
-            document.body.classList.add(cfg.bodyClass);
-            document.getElementById('main-header').className = cfg.headerClass;
-            document.getElementById('brand-icon-box').className = cfg.iconBoxClass;
-            document.getElementById('brand-icon').innerText = cfg.brandIcon;
-            document.getElementById('brand-group-accent').className = cfg.groupAccentClass;
-            document.getElementById('user-avatar-emoji').innerText = cfg.avatarEmoji;
-            document.getElementById('schedule-title-text').innerText = cfg.scheduleTitle;
-            document.getElementById('schedule-icon-badge').className = cfg.scheduleIconBadgeClass;
-            document.getElementById('schedule-icon-badge').innerText = cfg.scheduleIcon;
-            document.getElementById('services-icon-badge').className = cfg.servicesIconBadgeClass;
-            document.getElementById('services-icon-badge').innerText = cfg.servicesIcon;
-            const teachersIconBadge = document.getElementById('teachers-icon-badge');
-            if (teachersIconBadge) { teachersIconBadge.className = cfg.teachersIconBadgeClass; teachersIconBadge.innerText = cfg.teachersIcon; }
-            updateParticlesUI();
-            updateWeekBadge();
-            updateAdminSeasonButtonsUI();
-            updateNewYearCountdown();
-        }
-
-        async function adminSetSeason(seasonKey) {
-            if (!hasAdminRights() || !SEASON_CONFIGS[seasonKey]) return;
-            currentSeason = seasonKey;
-            applySeasonUI();
-            await saveCloudData();
-        }
-
-        function dismissCongratsBanner() { congratsDismissed = true; document.getElementById('ny-congrats-box').classList.add('hidden'); }
-
-        function updateNewYearCountdown() {
-            const countdownBox = document.getElementById('ny-countdown-box');
-            const congratsBox = document.getElementById('ny-congrats-box');
-            if (!countdownBox || !congratsBox) return;
-            if (currentSeason !== 'winter') { countdownBox.classList.add('hidden'); congratsBox.classList.add('hidden'); return; }
-            const now = new Date();
-            const year = now.getFullYear();
-            const diffMs = new Date(year + 1, 0, 1, 0, 0, 0, 0).getTime() - now.getTime();
-            if (diffMs <= 0) {
-                countdownBox.classList.add('hidden');
-                if (!congratsDismissed) {
-                    document.getElementById('ny-congrats-title').innerText = `З Новим ${year + 1} роком, ТЛ-26008Б! 🎉`;
-                    congratsBox.classList.remove('hidden');
-                }
-                return;
-            }
-            countdownBox.classList.remove('hidden');
-            congratsBox.classList.add('hidden');
-            document.getElementById('ny-target-label').innerText = `До Нового ${year + 1} року залишилось`;
-            const totalSec = Math.floor(diffMs / 1000);
-            document.getElementById('ny-days').innerText = String(Math.floor(totalSec / 86400)).padStart(2, '0');
-            document.getElementById('ny-hours').innerText = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
-            document.getElementById('ny-minutes').innerText = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-            document.getElementById('ny-seconds').innerText = String(totalSec % 60).padStart(2, '0');
-        }
-
-        let currentUser = null;
-        let pendingAction = null;
-        let confirmCallback = null;
-
-        function escapeHtml(str) {
-            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-        function escapeJs(str) { return escapeHtml(str).replace(/'/g, "\\'"); }
-
-        function isSuperAdmin() {
-            if (!currentUser) return false;
-            if (isSuperAdminNick(currentUser.nickname) || isSuperAdminNick(currentUser.username) || isSuperAdminNick(currentUser.dbKey)) return true;
-            return Boolean(currentUser.tgId && SUPER_ADMIN_TG_IDS.includes(Number(currentUser.tgId)));
-        }
-        function hasAdminRights() { return Boolean(currentUser && (isSuperAdmin() || currentUser.isAdmin === true)); }
-        function isAdminAccountRecord(user, dbKey = '') {
-            return Boolean(user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(dbKey)));
-        }
-
-        function saveAdminSession(user) {
-            if (!user?.nickname) return;
-            try {
-                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
-                    nickname: String(user.nickname), dbKey: String(user.dbKey || user.nickname),
-                    tgId: user.tgId ? Number(user.tgId) : null, savedAt: Date.now()
-                }));
-            } catch (_) {}
-        }
-        function clearAdminSession() { try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {} }
-
-        function setAdminSession(user, dbKey, telegramId = null) {
-            currentUser = {
-                firstname: user.firstname || 'Адміністратор', lastname: user.lastname || '',
-                nickname: user.nickname || dbKey, username: user.username || dbKey,
-                dbKey, tgId: user.tgId || telegramId || null, isAdmin: true
-            };
-            saveAdminSession(currentUser);
-            renderAll();
-        }
-
-        async function fetchAdminRecord(dbKey) {
-            const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            return await response.json();
-        }
-
-        async function restoreAdminSession() {
-            let saved;
-            try { saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null'); } catch (_) { clearAdminSession(); return false; }
-            if (!saved?.nickname || !saved?.savedAt || Date.now() - Number(saved.savedAt) > ADMIN_SESSION_MAX_AGE) { clearAdminSession(); return false; }
-            try {
-                const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
-                const user = await fetchAdminRecord(dbKey);
-                if (!isAdminAccountRecord(user, dbKey)) { clearAdminSession(); return false; }
-                setAdminSession(user, dbKey, user.tgId || saved.tgId || null);
-                return true;
-            } catch (_) { return false; }
-        }
-
-        async function initTelegramAdminAuth() {
-            if (!isTelegramMiniApp || !tgUser?.id) return false;
-            document.getElementById('tg-badge')?.classList.remove('hidden');
-            const rawUsername = String(tgUser.username || '').replace(/^@/, '').trim().toLowerCase();
-            const telegramId = Number(tgUser.id);
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/users.json`, { cache: 'no-store' });
-                if (!response.ok) return false;
-                const users = (await response.json()) || {};
-                const entries = Object.entries(users);
-                let match = entries.find(([key, user]) => isAdminAccountRecord(user, key) && user.tgId && Number(user.tgId) === telegramId);
-                if (!match && rawUsername) {
-                    match = entries.find(([key, user]) => {
-                        if (!isAdminAccountRecord(user, key)) return false;
-                        const names = [key, user.nickname, user.username].map(v => String(v || '').replace(/^@/, '').trim().toLowerCase());
-                        return names.includes(rawUsername);
-                    });
-                }
-                if (!match) return false;
-                setAdminSession(match[1], match[0], telegramId);
-                return true;
-            } catch (_) { return false; }
-        }
-
-        async function initializeAdminAuth() {
-            const restored = await restoreAdminSession();
-            if (!restored) await initTelegramAdminAuth();
-            renderAll();
-        }
-
-        function openConfirmModal(message, callback) {
-            confirmCallback = callback;
-            document.getElementById('confirm-text').textContent = message || 'Ви дійсно хочете видалити цей елемент?';
-            document.getElementById('confirm-modal').classList.remove('hidden');
-        }
-        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
-
-        document.getElementById('confirm-yes-btn').addEventListener('click', async function() {
-            if (typeof confirmCallback !== 'function') return;
-            const cb = confirmCallback;
-            closeConfirmModal();
-            try { await cb(); } catch (err) { showInfoModal(err?.message || 'Помилка видалення.'); }
+    async function saveCloudData() {
+      if (!hasAdminRights()) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            schedule: scheduleData, services: servicesData, teachers: teachersData,
+            siteSeason: currentSeason, attendance: attendanceData, attendanceWeekId: storedWeekId
+          })
         });
+      } catch (_) { showToast('Помилка збереження в Firebase'); }
+    }
 
-        function showInfoModal(msg) { document.getElementById('info-modal-text').innerText = msg; document.getElementById('info-modal').classList.remove('hidden'); }
-        function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
+    // --- РЕНДЕР ---
+    function renderDateAndWeek() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
+      const wLabel = currentWeek === 'numerator' ? 'Чисельник' : 'Знаменник';
+      document.getElementById('current-date-label').textContent = `${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)} • ${wLabel}`;
 
-        function checkAdminAndDo(actionCallback) {
-            if (!hasAdminRights()) { pendingAction = actionCallback; openAuthModal(); return; }
-            actionCallback();
-        }
-        function openAuthModal() { document.getElementById('login-error')?.classList.add('hidden'); document.getElementById('auth-modal').classList.remove('hidden'); }
-        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); document.getElementById('login-password').value = ''; }
+      document.querySelectorAll('.week-btn').forEach(btn => {
+        const active = btn.dataset.week === currentWeek;
+        btn.className = active
+          ? "week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-700 accent-text shadow-sm"
+          : "week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400";
+      });
+    }
 
-        const PASSWORD_HASH_ITERATIONS = 310000;
-        function bytesToHex(bytes) { return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''); }
-        async function derivePasswordHash(password, saltHex, iterations = PASSWORD_HASH_ITERATIONS) {
-            const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(part => parseInt(part, 16)));
-            const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-            const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
-            return bytesToHex(new Uint8Array(bits));
-        }
-        async function createPasswordRecord(password) {
-            const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-            const passwordHash = await derivePasswordHash(password, salt, PASSWORD_HASH_ITERATIONS);
-            return { passwordHash, passwordSalt: salt, passwordIterations: PASSWORD_HASH_ITERATIONS };
-        }
-        async function verifyAdminPassword(user, password, dbKey) {
-            if (user?.passwordHash && user?.passwordSalt) {
-                const supplied = await derivePasswordHash(password, user.passwordSalt, Math.min(600000, Math.max(100000, Number(user.passwordIterations) || PASSWORD_HASH_ITERATIONS)));
-                return supplied === user.passwordHash;
-            }
-            if (typeof user?.password === 'string' && user.password === password) {
-                const passwordRecord = await createPasswordRecord(password);
-                const migrated = { ...user, ...passwordRecord };
-                delete migrated.password;
-                await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(migrated) });
-                return true;
-            }
-            return false;
-        }
+    function renderTabsState() {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${currentTab}`)?.classList.remove('hidden');
 
-        document.getElementById('login-form').onsubmit = async function(e) {
-            e.preventDefault();
-            const rawNick = document.getElementById('login-nickname').value.replace(/^@/, '').trim();
-            const nickname = sanitizeDbKey(rawNick);
-            const password = document.getElementById('login-password').value;
-            const errorEl = document.getElementById('login-error');
-            errorEl.classList.add('hidden');
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`);
-                const user = await response.json();
-                if (!isAdminAccountRecord(user, nickname) || !(await verifyAdminPassword(user, password, nickname))) {
-                    errorEl.classList.remove('hidden');
-                    return;
-                }
-                setAdminSession({ ...user, nickname: user.nickname || nickname, username: user.username || rawNick }, nickname, user.tgId || null);
-                closeAuthModal();
-                if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
-            } catch (err) {
-                errorEl.textContent = err?.message || 'Помилка входу.';
-                errorEl.classList.remove('hidden');
-            }
-        };
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = active
+          ? "nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer accent-solid text-white shadow-md"
+          : "nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+      });
 
-        function logoutUser() { currentUser = null; clearAdminSession(); pendingAction = null; closeAdminPanel(); closeAuthModal(); renderAll(); }
+      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = active
+          ? "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer accent-soft-bg"
+          : "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer text-slate-500 dark:text-slate-400";
+      });
+    }
 
-        function updateUserUI() {
-            const statusDiv = document.getElementById('user-account-status');
-            const adminEntryBtn = document.getElementById('admin-entry-fab');
-            const nameSpan = document.getElementById('current-user-name');
-            const isAdmin = hasAdminRights();
-            if (isAdmin) {
-                nameSpan.innerText = `${formatUserFullDisplay(currentUser)}${isSuperAdmin() ? ' 👑' : ' 🛡️'}`;
-                statusDiv.classList.remove('hidden'); statusDiv.classList.add('flex');
-            } else {
-                statusDiv.classList.add('hidden'); statusDiv.classList.remove('flex');
-            }
-            if (adminEntryBtn) adminEntryBtn.classList.toggle('hidden', isAdmin);
-            document.getElementById('admin-panel-btn').classList.toggle('hidden', !isAdmin);
-            document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
-            document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
-        }
+    function renderSchedule() {
+      const list = document.getElementById('schedule-list');
+      const canEdit = hasAdminRights();
 
-        function openAdminPanel() { if (!hasAdminRights()) return; updateAdminSeasonButtonsUI(); document.getElementById('admin-modal').classList.remove('hidden'); loadUsersForAdmin(); }
-        function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
+      document.querySelectorAll('.day-pill').forEach(btn => {
+        const active = Number(btn.dataset.day) === currentDay;
+        btn.className = active
+          ? "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer accent-solid border-transparent text-white shadow-lg"
+          : "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer bg-white/75 dark:bg-slate-900/75 border-white/60 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800";
+      });
 
-        async function loadUsersForAdmin() {
-            const container = document.getElementById('admin-users-list');
-            document.getElementById('admin-create-section')?.classList.toggle('hidden', !isSuperAdmin());
-            document.getElementById('admin-cleanup-section')?.classList.toggle('hidden', !isSuperAdmin());
-            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Завантаження...</p>`;
-            try {
-                const usersObject = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
-                const admins = Object.entries(usersObject).filter(([key, user]) => isAdminAccountRecord(user, key));
-                const frag = document.createDocumentFragment();
-                admins.forEach(([key, user]) => {
-                    const isOwner = isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key);
-                    const card = document.createElement('div');
-                    card.className = 'flex justify-between items-center p-3 rounded-2xl border border-slate-200/80 bg-white gap-2';
-                    card.innerHTML = `
-                        <div>
-                            <div class="text-xs font-bold text-slate-900">${escapeHtml(`${user.firstname || ''} ${user.lastname || ''}`.trim() || key)}</div>
-                            <div class="text-[11px] text-slate-500">@${escapeHtml(user.username || user.nickname || key)}</div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${isOwner ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">${isOwner ? '👑 Головний адмін' : '🛡️ Адмін'}</span>
-                    `;
-                    frag.appendChild(card);
-                });
-                container.replaceChildren(frag);
-            } catch (_) { container.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">Помилка завантаження.</p>`; }
-        }
+      document.getElementById('selected-day-title').innerHTML = `
+        ${daysNames[currentDay]}
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-soft-bg">${currentWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}</span>
+      `;
 
-        document.getElementById('admin-create-form').onsubmit = async function(e) {
-            e.preventDefault();
-            if (!isSuperAdmin()) return;
-            const firstname = document.getElementById('admin-new-firstname').value.trim();
-            const lastname = document.getElementById('admin-new-lastname').value.trim();
-            const rawNick = document.getElementById('admin-new-nickname').value.replace(/^@/, '').trim();
-            const nickname = sanitizeDbKey(rawNick);
-            const password = document.getElementById('admin-new-password').value;
-            const passwordRecord = await createPasswordRecord(password);
-            await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(nickname)}.json`, {
-                method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ firstname, lastname, nickname, username: rawNick, isAdmin: true, ...passwordRecord, createdAt: new Date().toISOString() })
-            });
-            this.reset();
-            await loadUsersForAdmin();
-            showInfoModal('Адміністратора створено.');
-        };
+      if (!cloudLoaded) {
+        list.innerHTML = `<div class="bg-white/70 dark:bg-slate-900/70 rounded-3xl p-8 text-center text-sm text-slate-400 font-semibold">Завантаження розкладу з Firebase...</div>`;
+        return;
+      }
 
-        async function cleanupNonAdminAccounts() {
-            if (!isSuperAdmin()) return;
-            openConfirmModal('Видалити всі звичайні акаунти?', async function() {
-                const usersObject = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
-                const keys = Object.entries(usersObject).filter(([k, u]) => u && !isAdminAccountRecord(u, k)).map(([k]) => k);
-                for (const k of keys) await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(k)}.json`, { method: 'DELETE' });
-                await loadUsersForAdmin();
-                showInfoModal(`Видалено акаунтів: ${keys.length}`);
-            });
-        }
+      const raw = scheduleData[currentDay] || [];
+      const entries = raw.map((lesson, idx) => ({ lesson, idx })).filter(({ lesson }) => canEdit || !lesson.hidden);
 
-        const defaultServices = [
-            { name: "Google Classroom", desc: "Завдання та матеріали", icon: "🎓", link: "https://classroom.google.com" },
-            { name: "E-Learn NUBIP", desc: "Успішність та бали", icon: "💻", link: "https://elearn.nubip.edu.ua" },
-            { name: "Пошта", desc: "Outlook та листи", icon: "✉️", link: "https://outlook.office.com" },
-            { name: "Telegram чат", desc: "Оголошення групи", icon: "💬", link: "https://t.me" }
-        ];
+      document.getElementById('day-class-count').textContent = getPluralPairs(entries.length);
+      document.getElementById('stat-total').textContent = entries.length;
 
-        const defaultTeachers = [
-            { lastname: "Братішко", firstname: "В'ячеслав В'ячеславович", position: "Професор, д.т.н.", department: "202 к.11", subjects: ["Вступ до фаху та академічна доброчесність"] },
-            { lastname: "Ляшенко", firstname: "Я.Г.", position: "Лектор", department: "136 к.11", subjects: ["Вища та прикладна математика"] },
-            { lastname: "Сокульський", firstname: "О.Є.", position: "Практик", department: "340 к.11", subjects: ["Вища та прикладна математика"] },
-            { lastname: "Савченко", firstname: "Л.А.", position: "Викладач", department: "213 / 308 к.11", subjects: ["Інформаційні технології у логістиці"] },
-            { lastname: "Степанович", firstname: "О.В.", position: "Викладач", department: "213 / 205 к.11", subjects: ["Транспортні засоби"] },
-            { lastname: "Бурмак", firstname: "А.С.", position: "Викладач", department: "205 к.11", subjects: ["Українська мова за проф. спрямуванням"] },
-            { lastname: "Сорокіна", firstname: "Т.М.", position: "Викладач", department: "103 к.7а", subjects: ["Іноземна мова"] },
-            { lastname: "Головата", firstname: "Н.А.", position: "Викладач", department: "136 / 354 к.11", subjects: ["Ділова комунікація"] }
-        ];
+      let onlineCount = 0;
+      entries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room).isOnline) onlineCount++; });
+      document.getElementById('stat-online').textContent = onlineCount;
+      document.getElementById('stat-offline').textContent = Math.max(0, entries.length - onlineCount);
 
-        let scheduleData = {};
-        let servicesData = defaultServices;
-        let teachersData = defaultTeachers;
-        let cloudDataLoaded = false;
-        let cloudDataLoadError = false;
-        let attendanceData = {};
-        let storedWeekId = '';
+      const nextLesson = entries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'live')?.lesson
+        || entries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'upcoming')?.lesson
+        || entries[0]?.lesson;
+      document.getElementById('mini-next-class').textContent = nextLesson ? `${nextLesson.name} • ${nextLesson.time}` : 'Сьогодні пар немає 🎉';
 
-        function getCurrentWeekId() {
-            const now = new Date();
-            const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-            return `${sunday.getFullYear()}-${sunday.getMonth() + 1}-${sunday.getDate()}`;
-        }
+      if (!entries.length) {
+        list.innerHTML = `
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl rounded-3xl p-10 text-center border border-white/60 dark:border-slate-800">
+            <div class="text-4xl mb-2">🛋️</div>
+            <h3 class="font-extrabold text-lg">Сьогодні пар немає!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Фуфлик каже, що можна відпочити.</p>
+          </div>`;
+        return;
+      }
 
-        async function loadCloudData() {
-            const statusBadge = document.getElementById('sync-status');
-            storedWeekId = getCurrentWeekId();
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                if (data && typeof data === 'object') {
-                    scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
-                    if (data.services) servicesData = data.services;
-                    if (Array.isArray(data.teachers) && data.teachers.length) teachersData = data.teachers;
-                    if (data.siteSeason && SEASON_CONFIGS[data.siteSeason]) currentSeason = data.siteSeason;
-                    else if (typeof data.winterMode === 'boolean') currentSeason = data.winterMode ? 'winter' : 'normal';
-                    attendanceData = data.attendance || {};
-                    storedWeekId = data.attendanceWeekId || storedWeekId;
-                }
-                cloudDataLoadError = false;
-                statusBadge.innerText = "🟢 Синхронізовано";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
-            } catch (_) {
-                cloudDataLoadError = true;
-                statusBadge.innerText = "🔴 Помилка мережі";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
-            }
-            cloudDataLoaded = true;
-            renderAll();
-        }
+      list.innerHTML = entries.map(({ lesson, idx }, i) => {
+        const plat = detectPlatform(lesson.link, lesson.room);
+        const status = getLessonStatus(currentDay, lesson.time);
+        const isLive = status === 'live';
+        const isHidden = Boolean(lesson.hidden);
 
-        async function saveCloudData() {
-            if (!hasAdminRights()) return false;
-            const statusBadge = document.getElementById('sync-status');
-            statusBadge.innerText = "⏳ Збереження...";
-            try {
-                const response = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        schedule: scheduleData, services: servicesData, teachers: teachersData,
-                        siteSeason: currentSeason, attendance: attendanceData, attendanceWeekId: storedWeekId
-                    })
-                });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                statusBadge.innerText = "🟢 Оновлено для всіх";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60";
-                return true;
-            } catch (_) {
-                statusBadge.innerText = "🔴 Помилка збереження";
-                statusBadge.className = "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/60";
-                return false;
-            }
-        }
+        const adminBtns = canEdit ? `
+          <div class="flex items-center gap-1 mt-1">
+            <button type="button" onclick="toggleLessonHidden(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer" title="Приховати/показати">${isHidden ? '👁️' : '🙈'}</button>
+            <button type="button" onclick="editLesson(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer" title="Редагувати">✏️</button>
+            <button type="button" onclick="deleteLesson(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer" title="Видалити">🗑️</button>
+          </div>
+        ` : '';
 
-        const daysNames = { 1: "Понеділок", 2: "Вівторок", 3: "Середа", 4: "Четвер", 5: "П'ятниця" };
-        let currentDay = new Date().getDay();
-        if (currentDay === 0 || currentDay === 6) currentDay = 1;
+        return `
+          <article class="animate-card bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border ${isLive ? 'accent-border shadow-glow' : 'border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark'} ${isHidden ? 'opacity-65' : ''} rounded-3xl p-4 sm:p-5 transition-all hover:-translate-y-0.5" style="animation-delay:${i * 40}ms">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 accent-text"></i>
+                    ${escapeHtml(lesson.time)}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold ${getTypeBadge(lesson.type)}">${escapeHtml(lesson.type)}</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold ${plat.badgeClass}">
+                    <i data-lucide="${plat.icon}" class="w-3.5 h-3.5"></i>
+                    ${escapeHtml(plat.label)}
+                  </span>
+                  ${isLive ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>Зараз триває</span>` : ''}
+                  ${isHidden ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Приховано</span>` : ''}
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(lesson.name)}</h3>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+                  <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.teacher)}</span>
+                  <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.room)}</span>
+                </div>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800 shrink-0">
+                <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold accent-solid text-white shadow-sm transition-all">
+                  <span>Перейти</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <button type="button" onclick="copyToClipboard('${escapeJs(lesson.link)}')" class="flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Копіювати</span>
+                </button>
+                ${adminBtns}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      lucide.createIcons();
+    }
 
-        function updateDateTime() {
-            const now = new Date();
-            document.getElementById('live-datetime').innerText =
-                now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + ' — ' + now.toLocaleTimeString('uk-UA');
-        }
+    function renderLinks() {
+      const grid = document.getElementById('links-grid');
+      const canEdit = hasAdminRights();
+      grid.innerHTML = servicesData.map((s, idx) => `
+        <div class="bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-all">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl shrink-0">${escapeHtml(s.icon)}</div>
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base">${escapeHtml(s.name)}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(s.desc)}</p>
+              </div>
+            </div>
+            ${canEdit ? `<div class="flex gap-1"><button onclick="editService(${idx})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">✏️</button><button onclick="deleteService(${idx})" class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer">🗑️</button></div>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold accent-solid text-white">Відкрити <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+            <button type="button" onclick="copyToClipboard('${escapeJs(s.link)}')" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 cursor-pointer"><i data-lucide="copy" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
 
-        function updateWeekBadge() {
-            const d = new Date();
-            const startOfYear = new Date(d.getFullYear(), 0, 1);
-            const weekNumber = Math.ceil((((d - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-            const cfg = SEASON_CONFIGS[currentSeason] || SEASON_CONFIGS.normal;
-            document.getElementById('week-badge').innerText = (weekNumber % 2 === 0) ? `${cfg.weekNumPrefix}Чисельник` : `${cfg.weekDenPrefix}Знаменник`;
-        }
+    function renderTeachers() {
+      const grid = document.getElementById('teachers-grid');
+      if (!teachersData.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white/75 dark:bg-slate-900/75 rounded-3xl p-8 text-center text-sm text-slate-500">Список викладачів поки порожній.</div>`;
+        return;
+      }
+      grid.innerHTML = teachersData.map(t => {
+        const subj = Array.isArray(t.subjects) ? t.subjects.join(', ') : (t.subject || '');
+        return `
+          <div class="bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass rounded-3xl p-5">
+            <div class="font-extrabold text-sm">${escapeHtml(`${t.lastname || ''} ${t.firstname || ''} ${t.middlename || ''}`.trim())}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(t.position || '')}${t.department ? ` • ${escapeHtml(t.department)}` : ''}</div>
+            ${subj ? `<div class="mt-2 inline-block px-2.5 py-1 rounded-xl text-[11px] font-bold accent-soft-bg">${escapeHtml(subj)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
 
-        function renderTabs() {
-            const container = document.getElementById('days-tabs');
-            const frag = document.createDocumentFragment();
-            for (let day = 1; day <= 5; day++) {
-                const btn = document.createElement('button');
-                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${currentDay === day ? 'btn-primary-season' : 'text-slate-600 hover:bg-slate-200/60'}`;
-                btn.innerText = daysNames[day];
-                btn.onclick = () => { currentDay = day; renderTabs(); renderSchedule(); };
-                frag.appendChild(btn);
-            }
-            container.replaceChildren(frag);
-        }
+    // --- CRUD ---
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = 'Додати пару';
+      document.getElementById('edit-index').value = '';
+      document.getElementById('lesson-day').value = currentDay;
+      ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+    function editLesson(day, idx) {
+      const l = scheduleData[day]?.[idx];
+      if (!l) return;
+      document.getElementById('modal-title').textContent = 'Редагувати пару';
+      document.getElementById('edit-index').value = idx;
+      document.getElementById('lesson-day').value = day;
+      document.getElementById('lesson-time').value = l.time;
+      document.getElementById('lesson-type').value = l.type;
+      document.getElementById('lesson-name').value = l.name;
+      document.getElementById('lesson-teacher').value = l.teacher;
+      document.getElementById('lesson-room').value = l.room;
+      document.getElementById('lesson-link').value = l.link;
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+    function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
+    function toggleLessonHidden(day, idx) {
+      if (!hasAdminRights() || !scheduleData[day]?.[idx]) return;
+      scheduleData[day][idx].hidden = !scheduleData[day][idx].hidden;
+      saveCloudData(); renderSchedule();
+    }
+    function deleteLesson(day, idx) {
+      const l = scheduleData[day]?.[idx];
+      if (!l) return;
+      confirmCallback = async () => { scheduleData[day].splice(idx, 1); renderSchedule(); await saveCloudData(); showToast('Пару видалено'); };
+      document.getElementById('confirm-text').textContent = `Видалити пару «${l.name}»?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    document.getElementById('lesson-form').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!hasAdminRights()) return;
+      const day = document.getElementById('lesson-day').value;
+      const idx = document.getElementById('edit-index').value;
+      const obj = {
+        time: document.getElementById('lesson-time').value, type: document.getElementById('lesson-type').value,
+        name: document.getElementById('lesson-name').value, teacher: document.getElementById('lesson-teacher').value,
+        room: document.getElementById('lesson-room').value, link: document.getElementById('lesson-link').value,
+        hidden: idx !== '' ? Boolean(scheduleData[day]?.[idx]?.hidden) : false
+      };
+      if (!scheduleData[day]) scheduleData[day] = [];
+      if (idx !== '') scheduleData[day][idx] = obj; else scheduleData[day].push(obj);
+      closeAddModal();
+      currentDay = Number(day);
+      renderSchedule();
+      await saveCloudData();
+      showToast('Пару збережено');
+    };
 
-        function toggleLessonHidden(day, index) {
-            if (!hasAdminRights()) return;
-            const lesson = (scheduleData[day] || [])[index];
-            if (!lesson) return;
-            lesson.hidden = !lesson.hidden;
-            saveCloudData();
-            renderSchedule();
-        }
+    function openServiceModal() {
+      document.getElementById('service-modal-title').textContent = 'Додати сервіс';
+      document.getElementById('service-edit-index').value = '';
+      ['service-name', 'service-desc', 'service-link'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('service-icon').value = '🎓';
+      document.getElementById('service-modal').classList.remove('hidden');
+    }
+    function editService(idx) {
+      const s = servicesData[idx];
+      if (!s) return;
+      document.getElementById('service-modal-title').textContent = 'Редагувати сервіс';
+      document.getElementById('service-edit-index').value = idx;
+      document.getElementById('service-name').value = s.name;
+      document.getElementById('service-desc').value = s.desc;
+      document.getElementById('service-icon').value = s.icon;
+      document.getElementById('service-link').value = s.link;
+      document.getElementById('service-modal').classList.remove('hidden');
+    }
+    function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
+    function deleteService(idx) {
+      const s = servicesData[idx];
+      if (!s) return;
+      confirmCallback = async () => { servicesData.splice(idx, 1); renderLinks(); await saveCloudData(); showToast('Сервіс видалено'); };
+      document.getElementById('confirm-text').textContent = `Видалити сервіс «${s.name}»?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    document.getElementById('service-form').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!hasAdminRights()) return;
+      const idx = document.getElementById('service-edit-index').value;
+      const obj = {
+        name: document.getElementById('service-name').value, desc: document.getElementById('service-desc').value,
+        icon: document.getElementById('service-icon').value, link: document.getElementById('service-link').value
+      };
+      if (idx !== '') servicesData[idx] = obj; else servicesData.push(obj);
+      closeServiceModal();
+      renderLinks();
+      await saveCloudData();
+      showToast('Сервіс збережено');
+    };
 
-        function renderSchedule() {
-            const container = document.getElementById('schedule-container');
-            if (!cloudDataLoaded) { container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Завантаження розкладу...</div>`; return; }
-            if (cloudDataLoadError) { container.innerHTML = `<div class="text-center py-10 text-rose-500 font-medium text-sm">Не вдалося завантажити розклад.</div>`; return; }
-            const dayLessons = scheduleData[currentDay] || [];
-            const canEdit = hasAdminRights();
-            const entries = dayLessons.map((lesson, index) => ({ lesson, index })).filter(({ lesson }) => canEdit || !lesson.hidden);
-            if (!entries.length) { container.innerHTML = `<div class="text-center py-10 text-slate-400 font-medium text-sm">Сьогодні пар немає 🎉</div>`; return; }
-            const frag = document.createDocumentFragment();
-            entries.forEach(({ lesson, index }) => {
-                const isHidden = Boolean(lesson.hidden);
-                const adminButtons = canEdit ? `
-                    <button onclick="checkAdminAndDo(() => toggleLessonHidden(${currentDay}, ${index}))" class="px-2.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer ${isHidden ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">${isHidden ? '👁️ Показати' : '🙈 Сховати'}</button>
-                    <button onclick="checkAdminAndDo(() => editLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer rounded-lg hover:bg-slate-100">✏️</button>
-                    <button onclick="checkAdminAndDo(() => deleteLesson(${currentDay}, ${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold">🗑️</button>
-                ` : '';
-                const card = document.createElement('div');
-                card.className = `flex flex-col p-4 rounded-2xl border transition-all ${isHidden ? 'border-amber-300 bg-amber-50/40 opacity-80' : 'border-slate-100 bg-white/60 hover:bg-blue-50/20 hover:border-blue-200/60'}`;
-                card.innerHTML = `
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 w-full">
-                        <div class="flex items-start space-x-3.5">
-                            <div class="bg-blue-50 text-blue-700 font-extrabold px-3 py-2 rounded-xl text-xs shrink-0 border border-blue-100/60">${escapeHtml(lesson.time)}</div>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h4 class="text-sm font-bold text-slate-900">${escapeHtml(lesson.name)}</h4>
-                                    ${isHidden ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Приховано</span>` : ''}
-                                </div>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    Викладач: <span class="font-semibold text-slate-700">${escapeHtml(lesson.teacher)}</span> • Аудиторія: <span class="font-semibold text-slate-700">${escapeHtml(lesson.room)}</span>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-wrap">
-                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg mr-0.5">${escapeHtml(lesson.type)}</span>
-                            <button type="button" onclick="copyLink(this, '${escapeJs(lesson.link)}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200/60 cursor-pointer" title="Копіювати посилання">📋</button>
-                            <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" class="btn-primary-season px-3.5 py-1.5 text-xs font-bold rounded-xl">Підключитись</a>
-                            ${adminButtons}
-                        </div>
-                    </div>
-                `;
-                frag.appendChild(card);
-            });
-            container.replaceChildren(frag);
-        }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
+    document.getElementById('confirm-yes-btn').onclick = async () => {
+      if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); }
+    };
 
-        function renderServices() {
-            const container = document.getElementById('services-container');
-            const canEdit = hasAdminRights();
-            const frag = document.createDocumentFragment();
-            servicesData.forEach((service, index) => {
-                const adminButtons = canEdit ? `
-                    <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                        <button onclick="checkAdminAndDo(() => editService(${index}))" class="p-1.5 text-slate-400 hover:text-indigo-600 cursor-pointer rounded-lg hover:bg-indigo-50">✏️</button>
-                        <button onclick="checkAdminAndDo(() => deleteService(${index}))" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer rounded-lg hover:bg-rose-50 font-bold text-sm">🗑️</button>
-                    </div>
-                ` : '';
-                const card = document.createElement('div');
-                card.className = "p-3.5 rounded-2xl border border-slate-200/80 bg-white/70 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all flex items-center justify-between group";
-                card.innerHTML = `
-                    <a href="${escapeHtml(service.link)}" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 overflow-hidden flex-grow">
-                        <span class="text-2xl p-2 bg-indigo-50 rounded-xl shrink-0">${escapeHtml(service.icon)}</span>
-                        <div class="truncate">
-                            <h4 class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">${escapeHtml(service.name)}</h4>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(service.desc)}</p>
-                        </div>
-                    </a>
-                    ${adminButtons}
-                `;
-                frag.appendChild(card);
-            });
-            container.replaceChildren(frag);
-        }
+    // --- ІНІЦІАЛІЗАЦІЯ ---
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('tl_theme') === 'dark') document.documentElement.classList.add('dark');
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      });
 
-        function renderTeachers() {
-            const container = document.getElementById('teachers-container');
-            if (!container) return;
-            const frag = document.createDocumentFragment();
-            teachersData.forEach(t => {
-                const card = document.createElement('div');
-                card.className = "p-3 rounded-2xl border border-slate-200/70 bg-white/70";
-                const subj = Array.isArray(t.subjects) ? t.subjects.join(', ') : (t.subject || '');
-                card.innerHTML = `
-                    <div class="text-xs font-bold text-slate-900">${escapeHtml(`${t.lastname || ''} ${t.firstname || ''}`.trim())}</div>
-                    <div class="text-[11px] text-slate-500">${escapeHtml(t.position || '')}${t.department ? ` • ${escapeHtml(t.department)}` : ''}</div>
-                    ${subj ? `<div class="text-[11px] text-indigo-700 font-medium mt-1">${escapeHtml(subj)}</div>` : ''}
-                `;
-                frag.appendChild(card);
-            });
-            container.replaceChildren(frag);
-        }
+      const d = new Date();
+      const start = new Date(d.getFullYear(), 0, 1);
+      const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
+      currentWeek = weekNum % 2 === 0 ? 'numerator' : 'denominator';
 
-        function openAddModal() {
-            document.getElementById('modal-title').innerText = "Додати пару";
-            document.getElementById('edit-index').value = "";
-            document.getElementById('lesson-day').value = currentDay;
-            ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link'].forEach(id => { document.getElementById(id).value = ""; });
-            document.getElementById('lesson-modal').classList.remove('hidden');
-        }
-        function editLesson(day, index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const lesson = scheduleData[day]?.[index];
-            if (!lesson) return;
-            document.getElementById('modal-title').innerText = "Редагувати пару";
-            document.getElementById('edit-index').value = index;
-            document.getElementById('lesson-day').value = day;
-            document.getElementById('lesson-time').value = lesson.time;
-            document.getElementById('lesson-type').value = lesson.type;
-            document.getElementById('lesson-name').value = lesson.name;
-            document.getElementById('lesson-teacher').value = lesson.teacher;
-            document.getElementById('lesson-room').value = lesson.room;
-            document.getElementById('lesson-link').value = lesson.link;
-            document.getElementById('lesson-modal').classList.remove('hidden');
-        }
-        function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
+      document.querySelectorAll('.week-btn').forEach(btn => {
+        btn.addEventListener('click', () => { currentWeek = btn.dataset.week; renderDateAndWeek(); renderSchedule(); });
+      });
+      document.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); });
+      });
+      document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => { currentTab = btn.dataset.tab; renderTabsState(); });
+      });
 
-        function deleteLesson(day, index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const lesson = scheduleData[day]?.[index];
-            if (!lesson) return;
-            openConfirmModal(`Видалити пару «${lesson.name}»?`, async function() {
-                scheduleData[day].splice(index, 1);
-                renderSchedule();
-                await saveCloudData();
-            });
-        }
-
-        document.getElementById('lesson-form').onsubmit = function(e) {
-            e.preventDefault();
-            if (!hasAdminRights()) return;
-            const day = document.getElementById('lesson-day').value;
-            const editIndex = document.getElementById('edit-index').value;
-            const existingHidden = (editIndex !== "" && scheduleData[day]?.[editIndex]) ? Boolean(scheduleData[day][editIndex].hidden) : false;
-            const newLesson = {
-                time: document.getElementById('lesson-time').value, type: document.getElementById('lesson-type').value,
-                name: document.getElementById('lesson-name').value, teacher: document.getElementById('lesson-teacher').value,
-                room: document.getElementById('lesson-room').value, link: document.getElementById('lesson-link').value,
-                hidden: existingHidden
-            };
-            if (!scheduleData[day]) scheduleData[day] = [];
-            if (editIndex !== "") scheduleData[day][editIndex] = newLesson;
-            else scheduleData[day].push(newLesson);
-            saveCloudData();
-            closeAddModal();
-            currentDay = parseInt(day, 10);
-            renderTabs();
-            renderSchedule();
-        };
-
-        function openServiceModal() {
-            document.getElementById('service-modal-title').innerText = "Додати сервіс";
-            document.getElementById('service-edit-index').value = "";
-            ['service-name', 'service-desc', 'service-link'].forEach(id => { document.getElementById(id).value = ""; });
-            document.getElementById('service-icon').value = "🎓";
-            document.getElementById('service-modal').classList.remove('hidden');
-        }
-        function editService(index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const s = servicesData[index];
-            if (!s) return;
-            document.getElementById('service-modal-title').innerText = "Редагувати сервіс";
-            document.getElementById('service-edit-index').value = index;
-            document.getElementById('service-name').value = s.name;
-            document.getElementById('service-desc').value = s.desc;
-            document.getElementById('service-icon').value = s.icon;
-            document.getElementById('service-link').value = s.link;
-            document.getElementById('service-modal').classList.remove('hidden');
-        }
-        function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
-
-        function deleteService(index) {
-            if (!hasAdminRights()) { openAuthModal(); return; }
-            const service = servicesData[index];
-            if (!service) return;
-            openConfirmModal(`Видалити сервіс «${service.name}»?`, async function() {
-                servicesData.splice(index, 1);
-                renderServices();
-                await saveCloudData();
-            });
-        }
-
-        document.getElementById('service-form').onsubmit = function(e) {
-            e.preventDefault();
-            if (!hasAdminRights()) return;
-            const editIndex = document.getElementById('service-edit-index').value;
-            const newService = {
-                name: document.getElementById('service-name').value, desc: document.getElementById('service-desc').value,
-                icon: document.getElementById('service-icon').value, link: document.getElementById('service-link').value
-            };
-            if (editIndex !== "") servicesData[editIndex] = newService;
-            else servicesData.push(newService);
-            saveCloudData();
-            closeServiceModal();
-            renderServices();
-        };
-
-        function renderAll() {
-            updateUserUI();
-            applySeasonUI();
-            renderTabs();
-            renderSchedule();
-            renderServices();
-            renderTeachers();
-        }
-
-        updateDateTime();
-        updateNewYearCountdown();
-        renderAll();
-        showFuflykOnEnter();
-        loadCloudData();
-        initializeAdminAuth();
-
-        setInterval(updateDateTime, 1000);
-        setInterval(updateNewYearCountdown, 1000);
-        setInterval(renderSchedule, 30000);
-    </script>
+      renderDateAndWeek();
+      applySeasonUI();
+      restoreAdminSession();
+      loadCloudData();
+      setInterval(updateNewYearCountdown, 1000);
+      setInterval(renderSchedule, 30000);
+    });
+  </script>
 </body>
 </html>
