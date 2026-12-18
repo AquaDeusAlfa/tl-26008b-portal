@@ -227,31 +227,19 @@
       <div class="p-4 sm:p-5">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
-          <!-- Left: Group Identity & Mascot Фуфлик -->
+          <!-- Left: Group Identity -->
           <div class="flex items-center gap-3.5 sm:gap-4">
-            <button type="button" onclick="cycleFuflykTip()" class="relative shrink-0 group cursor-pointer" title="Натисни на Фуфлика!">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Фуфлик">
-                  <rect x="10" y="16" width="44" height="34" rx="12" fill="white" fill-opacity="0.95"/>
-                  <path d="M16 20C16 14 23 10 32 10C41 10 48 14 48 20H16Z" fill="#fbbf24"/>
-                  <rect x="26" y="12" width="12" height="5" rx="2.5" fill="#d97706"/>
-                  <circle cx="24" cy="31" r="3.5" fill="#1e293b"/>
-                  <circle cx="40" cy="31" r="3.5" fill="#1e293b"/>
-                  <circle cx="25.2" cy="29.8" r="1.2" fill="white"/>
-                  <circle cx="41.2" cy="29.8" r="1.2" fill="white"/>
-                  <ellipse cx="18" cy="36" rx="3" ry="1.8" fill="#fda4af" fill-opacity="0.8"/>
-                  <ellipse cx="46" cy="36" rx="3" ry="1.8" fill="#fda4af" fill-opacity="0.8"/>
-                  <path d="M27 37.5C28.5 40 35.5 40 37 37.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-                  <rect x="26" y="43" width="12" height="6" rx="2" fill="#10b981"/>
-                </svg>
+            <div class="relative shrink-0">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-white">
+                <i data-lucide="smartphone" class="w-7 h-7 sm:w-8 sm:h-8"></i>
               </div>
               <span id="season-dot-badge" class="absolute -bottom-1 -right-1 text-sm leading-none bg-white dark:bg-slate-900 rounded-full p-0.5 shadow">🎄</span>
-            </button>
+            </div>
 
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-0.5">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">
-                  <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
                   ТЛ-26008Б • НУБіП України
                 </span>
                 <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
@@ -261,29 +249,25 @@
                   ✈️ TG Mini App
                 </span>
               </div>
-              <h1 id="hero-greeting" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                Привіт! Фуфлик тримає твій маршрут ❄️
+              <h1 id="hero-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Розклад занять ТЛ-26008Б
               </h1>
               <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                Завантаження дати...
+                Завантаження дати та часу...
               </p>
             </div>
           </div>
 
           <!-- Right: Controls -->
           <div class="flex items-center justify-between md:justify-end gap-2 flex-wrap pt-2 md:pt-0 border-t border-slate-200/60 dark:border-slate-800 md:border-none">
-            <!-- Week Switcher -->
-            <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
-              <button data-week="numerator" class="week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-                Чисельник
-              </button>
-              <button data-week="denominator" class="week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-                Знаменник
-              </button>
+            <!-- Current Week Badge (Auto / Admin Controlled) -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold">
+              <i data-lucide="calendar-range" class="w-3.5 h-3.5 accent-text"></i>
+              <span id="week-badge-header">Чисельник</span>
             </div>
 
-            <!-- Settings (Season + Particles) -->
-            <button type="button" onclick="openSettingsModal()" aria-label="Налаштування теми" title="Тема та сезон" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
+            <!-- Settings (Particles only) -->
+            <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="palette" class="w-4 h-4"></i>
             </button>
 
@@ -423,32 +407,6 @@
               <div id="mini-next-class" class="text-sm font-bold text-slate-800 dark:text-slate-100">Завантаження...</div>
             </div>
           </div>
-
-          <!-- Mascot Tip Card -->
-          <div class="relative overflow-hidden accent-bg text-white rounded-3xl p-5 shadow-lg">
-            <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-            <div class="flex items-start gap-3">
-              <div id="mascot-tip-icon" class="shrink-0 w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-lg">📦</div>
-              <div>
-                <h3 class="font-extrabold text-sm">Фуфлик радить</h3>
-                <p id="mascot-tip-text" class="text-xs sm:text-sm text-white/90 mt-1.5 leading-relaxed">
-                  Оптимізуй свій день як маршрут доставки: 15 хвилин підготовки економлять годину перед модулем!
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Legend Card -->
-          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Типи занять та платформи</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">Лекція</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Практика</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">Лабораторна</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">🎥 Zoom</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">📹 Google Meet</span>
-            </div>
-          </div>
         </aside>
       </div>
     </section>
@@ -476,13 +434,6 @@
       </div>
       <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
-
-    <!-- Footer -->
-    <footer class="mt-10 pt-5 border-t border-slate-200/60 dark:border-slate-800/60 text-center">
-      <p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
-        <span class="accent-text font-bold">#іванчиксотка</span> • ТЛ-26008Б Portal • НУБіП України
-      </p>
-    </footer>
   </div>
 
   <!-- Mobile Bottom Navigation -->
@@ -503,23 +454,16 @@
     </div>
   </nav>
 
-  <!-- MODAL: Settings (Seasons & Particles) -->
+  <!-- MODAL: Settings (Particles only) -->
   <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-lg font-extrabold flex items-center gap-2">🎨 Оформлення порталу</h3>
         <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
       </div>
-      <div>
-        <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2.5">Обери сезонну тему (для себе локально):</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button type="button" data-season="winter" onclick="previewSeason('winter')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
-          <button type="button" data-season="spring" onclick="previewSeason('spring')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
-          <button type="button" data-season="summer" onclick="previewSeason('summer')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
-          <button type="button" data-season="autumn" onclick="previewSeason('autumn')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
-          <button type="button" data-season="normal" onclick="previewSeason('normal')" class="season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border cursor-pointer col-span-2 sm:col-span-2">📚 Звичайний</button>
-        </div>
-      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Сезонна тема керується глобально з адмін-панелі. Тут можна лише увімкнути або вимкнути анімовані стилі/частинки.
+      </p>
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
         <div>
           <div class="text-xs font-extrabold">❄️ Анімовані частинки</div>
@@ -558,6 +502,21 @@
         <h3 class="text-lg font-extrabold">🛡️ Адмін-панель порталу</h3>
         <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
       </div>
+
+      <!-- Керування тижнем (Чисельник / Знаменник) -->
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
+        <div class="flex justify-between items-center">
+          <h4 class="text-xs font-extrabold">📅 Тип тижня (Чисельник / Знаменник)</h4>
+          <span id="admin-week-mode-label" class="text-[11px] font-bold accent-text">Авто</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-week-mode="auto" onclick="adminSetWeekMode('auto')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🔄 Авто (по даті)</button>
+          <button type="button" data-week-mode="numerator" onclick="adminSetWeekMode('numerator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Чисельник</button>
+          <button type="button" data-week-mode="denominator" onclick="adminSetWeekMode('denominator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Знаменник</button>
+        </div>
+      </div>
+
+      <!-- Глобальний сезон -->
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
         <div class="flex justify-between items-center">
           <h4 class="text-xs font-extrabold">🌍 Глобальний сезон для всіх</h4>
@@ -571,6 +530,7 @@
           <button type="button" onclick="adminSetSeason('normal')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">📚 Звичайний</button>
         </div>
       </div>
+
       <div id="admin-users-list" class="space-y-2"></div>
       <div class="flex justify-end">
         <button type="button" onclick="closeAdminPanel()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
@@ -589,8 +549,20 @@
         </select>
         <div class="grid grid-cols-2 gap-2.5">
           <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <input type="text" id="lesson-type" placeholder="Лекція / Практика" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <select id="lesson-type" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="Лекція">Лекція</option>
+            <option value="Практика">Практика</option>
+            <option value="Лабораторна">Лабораторна</option>
+            <option value="Семінар">Семінар</option>
+          </select>
         </div>
+        <select id="lesson-platform" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <option value="auto">Платформа: Автоматично за посиланням</option>
+          <option value="Zoom">Zoom</option>
+          <option value="Google Meet">Google Meet</option>
+          <option value="MS Teams">MS Teams</option>
+          <option value="Очно">Очно (в аудиторії)</option>
+        </select>
         <input type="text" id="lesson-name" placeholder="Назва предмету" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
         <div class="grid grid-cols-2 gap-2.5">
           <input type="text" id="lesson-teacher" placeholder="Викладач" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
@@ -648,15 +620,28 @@
 
     // --- СЕЗОНИ ---
     const SEASON_META = {
-      winter: { label: "❄️ Зима", badge: "🎄", greeting: "Привіт! Фуфлик тримає зимовий маршрут ❄️", tipIcon: "🎄" },
-      spring: { label: "🌸 Весна", badge: "🌸", greeting: "Привіт! Весняний настрій у ТЛ-26008Б 🌸", tipIcon: "🌱" },
-      summer: { label: "☀️ Літо", badge: "☀️", greeting: "Привіт! Світлий літній маршрут ☀️", tipIcon: "🌊" },
-      autumn: { label: "🍂 Осінь", badge: "🍁", greeting: "Привіт! Затишний осінній маршрут 🍂", tipIcon: "☕" },
-      normal: { label: "📚 Звичайний", badge: "🚛", greeting: "Привіт! Фуфлик тримає твій маршрут 🚛", tipIcon: "📦" }
+      winter: { label: "❄️ Зима", badge: "🎄" },
+      spring: { label: "🌸 Весна", badge: "🌸" },
+      summer: { label: "☀️ Літо", badge: "☀️" },
+      autumn: { label: "🍂 Осінь", badge: "🍁" },
+      normal: { label: "📚 Звичайний", badge: "📱" }
     };
 
-    let currentSeason = localStorage.getItem('tl_local_season') || 'winter';
+    let currentSeason = 'winter';
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
+    let weekMode = 'auto'; // 'auto' | 'numerator' | 'denominator'
+
+    function getAutoWeekType() {
+      const d = new Date();
+      const start = new Date(d.getFullYear(), 0, 1);
+      const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
+      return weekNum % 2 === 0 ? 'numerator' : 'denominator';
+    }
+
+    function getActiveWeekType() {
+      if (weekMode === 'numerator' || weekMode === 'denominator') return weekMode;
+      return getAutoWeekType();
+    }
 
     function populateFallingLayer(layerId, icons, count) {
       const layer = document.getElementById(layerId);
@@ -685,17 +670,8 @@
       document.body.classList.toggle('particles-active', particlesEnabled);
 
       document.getElementById('season-dot-badge').textContent = meta.badge;
-      document.getElementById('hero-greeting').textContent = meta.greeting;
-      document.getElementById('mascot-tip-icon').textContent = meta.tipIcon;
       const adminLabel = document.getElementById('admin-current-season-label');
       if (adminLabel) adminLabel.textContent = `Активний: ${meta.label}`;
-
-      document.querySelectorAll('.season-btn').forEach(btn => {
-        const active = btn.dataset.season === currentSeason;
-        btn.className = active
-          ? "season-btn px-3 py-2.5 rounded-2xl text-xs font-extrabold border accent-solid text-white border-transparent cursor-pointer"
-          : "season-btn px-3 py-2.5 rounded-2xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 cursor-pointer";
-      });
 
       const pBtn = document.getElementById('particles-toggle-btn');
       if (pBtn) {
@@ -706,15 +682,9 @@
       }
 
       updateNewYearCountdown();
+      renderDateAndWeek();
       renderTabsState();
       renderSchedule();
-    }
-
-    function previewSeason(season) {
-      currentSeason = season;
-      localStorage.setItem('tl_local_season', season);
-      applySeasonUI();
-      showToast(`Тема: ${(SEASON_META[season] || SEASON_META.normal).label}`);
     }
 
     function toggleParticles() {
@@ -726,10 +696,19 @@
     async function adminSetSeason(season) {
       if (!hasAdminRights() || !SEASON_META[season]) return;
       currentSeason = season;
-      localStorage.setItem('tl_local_season', season);
       applySeasonUI();
       await saveCloudData();
       showToast(`Сезон збережено для всіх: ${SEASON_META[season].label}`);
+    }
+
+    async function adminSetWeekMode(mode) {
+      if (!hasAdminRights()) return;
+      weekMode = mode;
+      renderDateAndWeek();
+      renderSchedule();
+      await saveCloudData();
+      const label = mode === 'auto' ? 'Авто (по даті)' : (mode === 'numerator' ? 'Чисельник' : 'Знаменник');
+      showToast(`Тиждень: ${label}`);
     }
 
     function updateNewYearCountdown() {
@@ -750,7 +729,13 @@
     }
 
     // --- РОЗПІЗНАВАННЯ ПЛАТФОРМИ (ZOOM / GOOGLE MEET / ОЧНО) ---
-    function detectPlatform(link, room) {
+    function detectPlatform(link, room, manualPlatform = 'auto') {
+      if (manualPlatform && manualPlatform !== 'auto') {
+        if (manualPlatform === 'Zoom') return { label: 'Zoom', isOnline: true, icon: 'video', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' };
+        if (manualPlatform === 'Google Meet') return { label: 'Google Meet', isOnline: true, icon: 'video', badgeClass: 'bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300' };
+        if (manualPlatform === 'MS Teams') return { label: 'MS Teams', isOnline: true, icon: 'video', badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' };
+        if (manualPlatform === 'Очно') return { label: 'Очно', isOnline: false, icon: 'map-pin', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' };
+      }
       const url = String(link || '').toLowerCase();
       const r = String(room || '').toLowerCase();
       if (url.includes('zoom.us') || r.includes('zoom')) {
@@ -766,20 +751,6 @@
         return { label: room || 'Онлайн', isOnline: true, icon: 'globe', badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' };
       }
       return { label: room || 'Очно', isOnline: false, icon: 'map-pin', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' };
-    }
-
-    // --- ДОПОМІЖНІ ФУНКЦІЇ ---
-    const mascotTips = [
-      "Оптимізуй свій день як маршрут доставки: 15 хвилин підготовки до пари економлять годину перед модулем!",
-      "Не забудь перевірити тиждень (Чисельник / Знаменник) перед першою парою!",
-      "Натискай «Копіювати посилання», щоб швидко перекинути пару одногрупнику в Telegram.",
-      "Фуфлик нагадує: ковток води між парами додає +10 до продуктивності!"
-    ];
-    let tipIdx = 0;
-    function cycleFuflykTip() {
-      tipIdx = (tipIdx + 1) % mascotTips.length;
-      document.getElementById('mascot-tip-text').textContent = mascotTips[tipIdx];
-      showToast('Фуфлик дав нову пораду 🚛');
     }
 
     function escapeHtml(str) {
@@ -847,7 +818,6 @@
     const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
     let currentDay = new Date().getDay();
     if (currentDay === 0 || currentDay === 6) currentDay = 1;
-    let currentWeek = 'numerator';
     let currentTab = 'schedule';
     let scheduleData = {};
     let servicesData = [
@@ -920,7 +890,7 @@
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
     function openSettingsModal() { document.getElementById('settings-modal').classList.remove('hidden'); }
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-    function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); }
+    function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); renderDateAndWeek(); }
     function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
     function logoutUser() { currentUser = null; localStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
 
@@ -970,7 +940,10 @@
           scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
           if (Array.isArray(data.services)) servicesData = data.services;
           if (Array.isArray(data.teachers)) teachersData = data.teachers;
-          if (!localStorage.getItem('tl_local_season') && data.siteSeason && SEASON_META[data.siteSeason]) {
+          if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') {
+            weekMode = data.weekMode;
+          }
+          if (data.siteSeason && SEASON_META[data.siteSeason]) {
             currentSeason = data.siteSeason;
           }
           attendanceData = data.attendance || {};
@@ -996,24 +969,33 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             schedule: scheduleData, services: servicesData, teachers: teachersData,
-            siteSeason: currentSeason, attendance: attendanceData, attendanceWeekId: storedWeekId
+            siteSeason: currentSeason, weekMode, attendance: attendanceData, attendanceWeekId: storedWeekId
           })
         });
       } catch (_) { showToast('Помилка збереження в Firebase'); }
     }
 
-    // --- РЕНДЕР ---
+    // --- РЕНДЕР ДАТИ, ЧАСУ ТА ТИЖНЯ ---
     function renderDateAndWeek() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
-      const wLabel = currentWeek === 'numerator' ? 'Чисельник' : 'Знаменник';
-      document.getElementById('current-date-label').textContent = `${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)} • ${wLabel}`;
+      const timeStr = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const activeWeek = getActiveWeekType();
+      const wLabel = activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник';
 
-      document.querySelectorAll('.week-btn').forEach(btn => {
-        const active = btn.dataset.week === currentWeek;
+      document.getElementById('current-date-label').textContent =
+        `${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)} • ${timeStr}`;
+      document.getElementById('week-badge-header').textContent = wLabel;
+
+      const modeLabel = document.getElementById('admin-week-mode-label');
+      if (modeLabel) {
+        modeLabel.textContent = weekMode === 'auto' ? `Авто (${wLabel})` : `Вручну: ${wLabel}`;
+      }
+      document.querySelectorAll('.week-mode-btn').forEach(btn => {
+        const active = btn.dataset.weekMode === weekMode;
         btn.className = active
-          ? "week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-700 accent-text shadow-sm"
-          : "week-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-500 dark:text-slate-400";
+          ? "week-mode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold accent-solid text-white cursor-pointer"
+          : "week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer";
       });
     }
 
@@ -1039,6 +1021,7 @@
     function renderSchedule() {
       const list = document.getElementById('schedule-list');
       const canEdit = hasAdminRights();
+      const activeWeek = getActiveWeekType();
 
       document.querySelectorAll('.day-pill').forEach(btn => {
         const active = Number(btn.dataset.day) === currentDay;
@@ -1049,7 +1032,7 @@
 
       document.getElementById('selected-day-title').innerHTML = `
         ${daysNames[currentDay]}
-        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-soft-bg">${currentWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}</span>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-soft-bg">${activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}</span>
       `;
 
       if (!cloudLoaded) {
@@ -1064,7 +1047,7 @@
       document.getElementById('stat-total').textContent = entries.length;
 
       let onlineCount = 0;
-      entries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room).isOnline) onlineCount++; });
+      entries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room, lesson.platform).isOnline) onlineCount++; });
       document.getElementById('stat-online').textContent = onlineCount;
       document.getElementById('stat-offline').textContent = Math.max(0, entries.length - onlineCount);
 
@@ -1078,13 +1061,13 @@
           <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl rounded-3xl p-10 text-center border border-white/60 dark:border-slate-800">
             <div class="text-4xl mb-2">🛋️</div>
             <h3 class="font-extrabold text-lg">Сьогодні пар немає!</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Фуфлик каже, що можна відпочити.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Можна відпочити або зайнятися своїми справами.</p>
           </div>`;
         return;
       }
 
       list.innerHTML = entries.map(({ lesson, idx }, i) => {
-        const plat = detectPlatform(lesson.link, lesson.room);
+        const plat = detectPlatform(lesson.link, lesson.room, lesson.platform);
         const status = getLessonStatus(currentDay, lesson.time);
         const isLive = status === 'live';
         const isHidden = Boolean(lesson.hidden);
@@ -1184,7 +1167,9 @@
       document.getElementById('modal-title').textContent = 'Додати пару';
       document.getElementById('edit-index').value = '';
       document.getElementById('lesson-day').value = currentDay;
-      ['lesson-time', 'lesson-type', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('lesson-type').value = 'Лекція';
+      document.getElementById('lesson-platform').value = 'auto';
+      ['lesson-time', 'lesson-name', 'lesson-teacher', 'lesson-room', 'lesson-link'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('lesson-modal').classList.remove('hidden');
     }
     function editLesson(day, idx) {
@@ -1194,7 +1179,8 @@
       document.getElementById('edit-index').value = idx;
       document.getElementById('lesson-day').value = day;
       document.getElementById('lesson-time').value = l.time;
-      document.getElementById('lesson-type').value = l.type;
+      document.getElementById('lesson-type').value = l.type || 'Лекція';
+      document.getElementById('lesson-platform').value = l.platform || 'auto';
       document.getElementById('lesson-name').value = l.name;
       document.getElementById('lesson-teacher').value = l.teacher;
       document.getElementById('lesson-room').value = l.room;
@@ -1220,9 +1206,13 @@
       const day = document.getElementById('lesson-day').value;
       const idx = document.getElementById('edit-index').value;
       const obj = {
-        time: document.getElementById('lesson-time').value, type: document.getElementById('lesson-type').value,
-        name: document.getElementById('lesson-name').value, teacher: document.getElementById('lesson-teacher').value,
-        room: document.getElementById('lesson-room').value, link: document.getElementById('lesson-link').value,
+        time: document.getElementById('lesson-time').value,
+        type: document.getElementById('lesson-type').value,
+        platform: document.getElementById('lesson-platform').value,
+        name: document.getElementById('lesson-name').value,
+        teacher: document.getElementById('lesson-teacher').value,
+        room: document.getElementById('lesson-room').value,
+        link: document.getElementById('lesson-link').value,
         hidden: idx !== '' ? Boolean(scheduleData[day]?.[idx]?.hidden) : false
       };
       if (!scheduleData[day]) scheduleData[day] = [];
@@ -1288,14 +1278,6 @@
         localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
       });
 
-      const d = new Date();
-      const start = new Date(d.getFullYear(), 0, 1);
-      const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
-      currentWeek = weekNum % 2 === 0 ? 'numerator' : 'denominator';
-
-      document.querySelectorAll('.week-btn').forEach(btn => {
-        btn.addEventListener('click', () => { currentWeek = btn.dataset.week; renderDateAndWeek(); renderSchedule(); });
-      });
       document.querySelectorAll('.day-pill').forEach(btn => {
         btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); });
       });
@@ -1307,7 +1289,10 @@
       applySeasonUI();
       restoreAdminSession();
       loadCloudData();
-      setInterval(updateNewYearCountdown, 1000);
+      setInterval(() => {
+        renderDateAndWeek();
+        updateNewYearCountdown();
+      }, 1000);
       setInterval(renderSchedule, 30000);
     });
   </script>
