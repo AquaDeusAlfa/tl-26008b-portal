@@ -215,7 +215,7 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-24 lg:pb-10 overflow-x-hidden">
+<body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-10 overflow-x-hidden">
 
   <!-- Seasonal Falling Particles -->
   <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
@@ -236,7 +236,7 @@
   </div>
 
   <!-- Main Container -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 relative z-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 relative z-10">
 
     <!-- Top Header -->
     <header class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl overflow-hidden mb-5">
@@ -398,22 +398,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Desktop Navigation Tabs -->
-        <nav class="hidden lg:flex items-center gap-2 mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/80">
-          <button data-tab="schedule" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
-            <i data-lucide="calendar-days" class="w-4 h-4"></i>
-            Розклад
-          </button>
-          <button data-tab="links" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
-            <i data-lucide="link-2" class="w-4 h-4"></i>
-            Посилання
-          </button>
-          <button data-tab="teachers" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer">
-            <i data-lucide="users" class="w-4 h-4"></i>
-            Викладачі
-          </button>
-        </nav>
       </div>
     </header>
 
@@ -434,157 +418,52 @@
       </div>
     </div>
 
-    <!-- TAB 1: SCHEDULE VIEW -->
-    <section id="tab-schedule" class="tab-content block">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-
-        <!-- Main Column: Day Selector & Classes -->
-        <div class="lg:col-span-8 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <!-- Day Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-1">
-              <button data-day="1" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
-                <span class="text-[11px] font-semibold uppercase opacity-75">Пн</span>
-                <span class="text-sm font-extrabold mt-0.5">Понед.</span>
-              </button>
-              <button data-day="2" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
-                <span class="text-[11px] font-semibold uppercase opacity-75">Вт</span>
-                <span class="text-sm font-extrabold mt-0.5">Вівт.</span>
-              </button>
-              <button data-day="3" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
-                <span class="text-[11px] font-semibold uppercase opacity-75">Ср</span>
-                <span class="text-sm font-extrabold mt-0.5">Середа</span>
-              </button>
-              <button data-day="4" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
-                <span class="text-[11px] font-semibold uppercase opacity-75">Чт</span>
-                <span class="text-sm font-extrabold mt-0.5">Четвер</span>
-              </button>
-              <button data-day="5" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
-                <span class="text-[11px] font-semibold uppercase opacity-75">Пт</span>
-                <span class="text-sm font-extrabold mt-0.5">П'ятн.</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Summary Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <h2 id="selected-day-title" class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              Середа
-            </h2>
-            <div class="flex items-center gap-2">
-              <span id="day-class-count" class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">0 пар</span>
-              <button id="add-lesson-btn" type="button" onclick="checkAdminAndDo(openAddModal)" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                Додати пару
-              </button>
-            </div>
-          </div>
-
-          <!-- Class Cards -->
-          <div id="schedule-list" class="space-y-3.5"></div>
-        </div>
-
-        <!-- Side Panel -->
-        <aside class="lg:col-span-4 space-y-4">
-          <!-- Day Stats Card -->
-          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Огляд дня</h3>
-              <i data-lucide="bar-chart-3" class="w-4 h-4 accent-text"></i>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="p-3 rounded-2xl accent-soft-bg text-center">
-                <div id="stat-total" class="text-xl sm:text-2xl font-extrabold">0</div>
-                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Всього</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-center">
-                <div id="stat-online" class="text-xl sm:text-2xl font-extrabold">0</div>
-                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Онлайн</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-center">
-                <div id="stat-offline" class="text-xl sm:text-2xl font-extrabold">0</div>
-                <div class="text-[11px] font-semibold opacity-80 mt-0.5">Очно</div>
-              </div>
-            </div>
-            <div class="mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-800">
-              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
-                Найближчий орієнтир
-              </div>
-              <div id="mini-next-class" class="text-sm font-bold text-slate-800 dark:text-slate-100">Завантаження...</div>
-            </div>
-          </div>
-
-          <!-- Quick Services Panel -->
-          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5">
-            <div class="flex items-center justify-between mb-3.5">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Швидкі сервіси</h3>
-              <button type="button" onclick="switchTab('links')" class="text-xs font-bold accent-text hover:underline cursor-pointer">Всі →</button>
-            </div>
-            <div id="quick-services-grid" class="grid grid-cols-2 gap-2.5">
-              <div class="col-span-2 text-xs text-slate-400 text-center py-2">Завантаження сервісів...</div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 2: LINKS / SERVICES VIEW -->
-    <section id="tab-links" class="tab-content hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="switchTab('schedule')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>До розкладу</span>
+    <!-- SCHEDULE VIEW (Only main screen) -->
+    <section id="tab-schedule" class="space-y-4">
+      <!-- Day Selector -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-1">
+          <button data-day="1" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+            <span class="text-[11px] font-semibold uppercase opacity-75">Пн</span>
+            <span class="text-sm font-extrabold mt-0.5">Понед.</span>
           </button>
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Швидкі посилання групи</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Сервіси НУБіП, чати та корисні ресурси.</p>
-          </div>
-        </div>
-        <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold accent-solid text-white cursor-pointer self-start">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          Додати сервіс
-        </button>
-      </div>
-      <div id="links-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- TAB 3: TEACHERS VIEW -->
-    <section id="tab-teachers" class="tab-content hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="switchTab('schedule')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>До розкладу</span>
+          <button data-day="2" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+            <span class="text-[11px] font-semibold uppercase opacity-75">Вт</span>
+            <span class="text-sm font-extrabold mt-0.5">Вівт.</span>
           </button>
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Викладачі • ТЛ-26008Б</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Кафедри, аудиторії та дисципліни (синхронізується з Firebase).</p>
-          </div>
+          <button data-day="3" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+            <span class="text-[11px] font-semibold uppercase opacity-75">Ср</span>
+            <span class="text-sm font-extrabold mt-0.5">Середа</span>
+          </button>
+          <button data-day="4" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+            <span class="text-[11px] font-semibold uppercase opacity-75">Чт</span>
+            <span class="text-sm font-extrabold mt-0.5">Четвер</span>
+          </button>
+          <button data-day="5" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
+            <span class="text-[11px] font-semibold uppercase opacity-75">Пт</span>
+            <span class="text-sm font-extrabold mt-0.5">П'ятн.</span>
+          </button>
         </div>
       </div>
-      <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Summary Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 id="selected-day-title" class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          Середа
+        </h2>
+        <div class="flex items-center gap-2">
+          <span id="day-class-count" class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">0 пар</span>
+          <button id="add-lesson-btn" type="button" onclick="checkAdminAndDo(openAddModal)" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            Додати пару
+          </button>
+        </div>
+      </div>
+
+      <!-- Class Cards -->
+      <div id="schedule-list" class="space-y-3.5"></div>
     </section>
   </div>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-3 pt-2 pointer-events-none">
-    <div class="pointer-events-auto max-w-md mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-3xl p-1.5 flex items-center justify-around">
-      <button data-tab="schedule" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
-        <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span class="text-[11px] font-bold">Розклад</span>
-      </button>
-      <button data-tab="links" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
-        <i data-lucide="link-2" class="w-5 h-5"></i>
-        <span class="text-[11px] font-bold">Посилання</span>
-      </button>
-      <button data-tab="teachers" class="mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer">
-        <i data-lucide="users" class="w-5 h-5"></i>
-        <span class="text-[11px] font-bold">Викладачі</span>
-      </button>
-    </div>
-  </nav>
 
   <!-- MODAL: Settings (Particles only) -->
   <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
@@ -616,7 +495,7 @@
       <div class="text-center mb-5 pt-2">
         <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
         <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад і посилання відкриті всім.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад відкритий всім.</p>
       </div>
       <form id="login-form" class="space-y-3">
         <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
@@ -629,10 +508,25 @@
 
   <!-- MODAL: Admin Panel -->
   <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-lg font-extrabold">🛡️ Адмін-панель порталу</h3>
         <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
+      </div>
+
+      <!-- Керування викладачами (тільки адмін, без списку на головній) -->
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-extrabold">👩‍🏫 Керування викладачами (тільки адмін)</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Приховані викладачі видно лише тобі. На головному екрані списку немає.</p>
+          </div>
+          <button type="button" onclick="openTeacherModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white cursor-pointer">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            Додати викладача
+          </button>
+        </div>
+        <div id="admin-teachers-list" class="space-y-2"></div>
       </div>
 
       <!-- Керування тижнем (Чисельник / Знаменник) -->
@@ -676,6 +570,32 @@
       <div class="flex justify-end">
         <button type="button" onclick="closeAdminPanel()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Teacher -->
+  <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <h3 id="teacher-modal-title" class="text-lg font-extrabold mb-4">Додати викладача</h3>
+      <form id="teacher-form" class="space-y-3">
+        <input type="hidden" id="teacher-edit-index">
+        <div class="grid grid-cols-3 gap-2">
+          <input type="text" id="teacher-lastname" placeholder="Прізвище" required class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <input type="text" id="teacher-firstname" placeholder="Ім'я" class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <input type="text" id="teacher-middlename" placeholder="По батькові" class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        </div>
+        <input type="text" id="teacher-position" placeholder="Посада / звання (напр. Доцент)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="teacher-department" placeholder="Кафедра / аудиторія (напр. 202 к.11)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="teacher-subjects" placeholder="Дисципліни (через кому)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+          <input type="checkbox" id="teacher-hidden" class="rounded accent-rose-600 w-4 h-4">
+          <span class="text-xs font-bold">🙈 Приховати викладача (бачитимеш тільки ти)</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTeacherModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -739,26 +659,8 @@
     </div>
   </div>
 
-  <!-- MODAL: Add / Edit Service -->
-  <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
-      <h3 id="service-modal-title" class="text-lg font-extrabold mb-4">Додати сервіс</h3>
-      <form id="service-form" class="space-y-3">
-        <input type="hidden" id="service-edit-index">
-        <input type="text" id="service-name" placeholder="Назва сервісу" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="text" id="service-desc" placeholder="Опис" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="text" id="service-icon" placeholder="🎓" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="url" id="service-link" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
-          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- MODAL: Confirm -->
-  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[80] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <h3 class="text-lg font-extrabold mb-2">🗑️ Підтвердження</h3>
       <p id="confirm-text" class="text-xs text-slate-500 dark:text-slate-400 mb-5">Видалити цей елемент?</p>
@@ -850,7 +752,6 @@
 
       updateNewYearCountdown();
       renderDateAndWeek();
-      renderTabsState();
       renderSchedule();
     }
 
@@ -993,7 +894,6 @@
     const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
     let currentDay = new Date().getDay();
     if (currentDay === 0 || currentDay === 6) currentDay = 1;
-    let currentTab = 'schedule';
     let scheduleData = {};
     let servicesData = [];
     let teachersData = [];
@@ -1049,9 +949,10 @@
       document.getElementById('admin-panel-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('logout-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
+      if (isAdmin && !document.getElementById('admin-modal').classList.contains('hidden')) {
+        renderAdminTeachersList();
+      }
       renderSchedule();
-      renderLinks();
     }
 
     function checkAdminAndDo(cb) { if (!hasAdminRights()) { pendingAction = cb; openAuthModal(); return; } cb(); }
@@ -1059,7 +960,14 @@
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
     function openSettingsModal() { document.getElementById('settings-modal').classList.remove('hidden'); }
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-    function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); renderDateAndWeek(); }
+    function openAdminPanel() {
+      if (!hasAdminRights()) return;
+      document.getElementById('admin-modal').classList.remove('hidden');
+      loadAdminsList();
+      renderAdminTeachersList();
+      renderDateAndWeek();
+      lucide.createIcons();
+    }
     function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
     function logoutUser() { currentUser = null; localStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
 
@@ -1138,8 +1046,7 @@
       }
       cloudLoaded = true;
       applySeasonUI();
-      renderLinks();
-      renderTeachers();
+      if (hasAdminRights()) renderAdminTeachersList();
     }
 
     async function saveCloudData() {
@@ -1185,35 +1092,6 @@
       });
     }
 
-    function switchTab(tabName) {
-      currentTab = tabName;
-      renderTabsState();
-      if (tabName === 'schedule') renderSchedule();
-      if (tabName === 'links') renderLinks();
-      if (tabName === 'teachers') renderTeachers();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderTabsState() {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${currentTab}`)?.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const active = btn.dataset.tab === currentTab;
-        btn.className = active
-          ? "nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer accent-solid text-white shadow-md"
-          : "nav-tab flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
-      });
-
-      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
-        const active = btn.dataset.tab === currentTab;
-        btn.className = active
-          ? "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer accent-soft-bg"
-          : "mobile-nav-tab flex-1 flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all cursor-pointer text-slate-500 dark:text-slate-400";
-      });
-      lucide.createIcons();
-    }
-
     function renderSchedule() {
       const list = document.getElementById('schedule-list');
       const canEdit = hasAdminRights();
@@ -1243,27 +1121,13 @@
         return { lesson, idx, lWeek, matchesWeek };
       });
 
-      // Для звичайних користувачів показуємо лише не приховані пари поточного тижня (або "завжди")
-      // Для адміна показуємо всі пари, але ті, що не з поточного тижня, позначаємо бейджем і приглушуємо
       const entries = allEntries.filter(({ lesson, matchesWeek }) => {
         if (canEdit) return true;
         return !lesson.hidden && matchesWeek;
       });
 
       const activeEntries = entries.filter(({ lesson, matchesWeek }) => !lesson.hidden && matchesWeek);
-
       document.getElementById('day-class-count').textContent = getPluralPairs(activeEntries.length);
-      document.getElementById('stat-total').textContent = activeEntries.length;
-
-      let onlineCount = 0;
-      activeEntries.forEach(({ lesson }) => { if (detectPlatform(lesson.link, lesson.room, lesson.platform).isOnline) onlineCount++; });
-      document.getElementById('stat-online').textContent = onlineCount;
-      document.getElementById('stat-offline').textContent = Math.max(0, activeEntries.length - onlineCount);
-
-      const nextLesson = activeEntries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'live')?.lesson
-        || activeEntries.find(({ lesson }) => getLessonStatus(currentDay, lesson.time) === 'upcoming')?.lesson
-        || activeEntries[0]?.lesson;
-      document.getElementById('mini-next-class').textContent = nextLesson ? `${nextLesson.name} • ${nextLesson.time}` : 'Сьогодні пар немає 🎉';
 
       if (!entries.length) {
         list.innerHTML = `
@@ -1345,73 +1209,114 @@
       lucide.createIcons();
     }
 
-    function renderLinks() {
-      const grid = document.getElementById('links-grid');
-      const quickGrid = document.getElementById('quick-services-grid');
-      const canEdit = hasAdminRights();
-
-      if (!cloudLoaded) {
-        if (quickGrid) quickGrid.innerHTML = `<div class="col-span-2 text-xs text-slate-400 text-center py-2">Завантаження сервісів...</div>`;
-        grid.innerHTML = `<div class="col-span-full bg-white/75 dark:bg-slate-900/75 rounded-3xl p-8 text-center text-sm text-slate-400">Завантаження сервісів з Firebase...</div>`;
-        return;
-      }
-
-      if (quickGrid) {
-        if (!servicesData.length) {
-          quickGrid.innerHTML = `<div class="col-span-2 text-xs text-slate-400 text-center py-2">Сервісів немає</div>`;
-        } else {
-          quickGrid.innerHTML = servicesData.slice(0, 4).map(s => `
-            <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 transition-all">
-              <span class="text-lg shrink-0">${escapeHtml(s.icon || '🔗')}</span>
-              <span class="text-xs font-bold truncate">${escapeHtml(s.name || '')}</span>
-            </a>
-          `).join('');
-        }
-      }
-
-      if (!servicesData.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white/75 dark:bg-slate-900/75 rounded-3xl p-8 text-center text-sm text-slate-500">Список сервісів порожній.</div>`;
-        return;
-      }
-
-      grid.innerHTML = servicesData.map((s, idx) => `
-        <div class="bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-all">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-11 h-11 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl shrink-0">${escapeHtml(s.icon || '🔗')}</div>
-              <div>
-                <h3 class="font-extrabold text-sm sm:text-base">${escapeHtml(s.name || '')}</h3>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(s.desc || '')}</p>
-              </div>
-            </div>
-            ${canEdit ? `<div class="flex gap-1"><button onclick="editService(${idx})" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">✏️</button><button onclick="deleteService(${idx})" class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer">🗑️</button></div>` : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold accent-solid text-white">Відкрити <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-            <button type="button" onclick="copyToClipboard('${escapeJs(s.link)}')" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 cursor-pointer"><i data-lucide="copy" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function renderTeachers() {
-      const grid = document.getElementById('teachers-grid');
+    // --- ВИКЛАДАЧІ (ТІЛЬКИ В АДМІН-ПАНЕЛІ) ---
+    function renderAdminTeachersList() {
+      const box = document.getElementById('admin-teachers-list');
+      if (!box || !hasAdminRights()) return;
       if (!teachersData.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white/75 dark:bg-slate-900/75 rounded-3xl p-8 text-center text-sm text-slate-500">Список викладачів поки порожній.</div>`;
+        box.innerHTML = `<div class="text-xs text-slate-400 text-center py-3">Викладачів ще немає. Натисни «Додати викладача».</div>`;
         return;
       }
-      grid.innerHTML = teachersData.map(t => {
+      box.innerHTML = teachersData.map((t, idx) => {
+        const fullName = `${t.lastname || ''} ${t.firstname || ''} ${t.middlename || ''}`.trim() || 'Без імені';
         const subj = Array.isArray(t.subjects) ? t.subjects.join(', ') : (t.subject || '');
+        const isHidden = Boolean(t.hidden);
         return `
-          <div class="bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass rounded-3xl p-5">
-            <div class="font-extrabold text-sm">${escapeHtml(`${t.lastname || ''} ${t.firstname || ''} ${t.middlename || ''}`.trim())}</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(t.position || '')}${t.department ? ` • ${escapeHtml(t.department)}` : ''}</div>
-            ${subj ? `<div class="mt-2 inline-block px-2.5 py-1 rounded-xl text-[11px] font-bold accent-soft-bg">${escapeHtml(subj)}</div>` : ''}
+          <div class="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70 ${isHidden ? 'opacity-65' : ''}">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold">${escapeHtml(fullName)}</span>
+                ${isHidden ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Приховано (тільки адмін)</span>` : ''}
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(t.position || '')}${t.department ? ` • ${escapeHtml(t.department)}` : ''}</div>
+              ${subj ? `<div class="text-[11px] accent-text font-semibold mt-0.5">${escapeHtml(subj)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleTeacherHidden(${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer" title="${isHidden ? 'Показати' : 'Приховати'}">${isHidden ? '👁️' : '🙈'}</button>
+              <button type="button" onclick="editTeacher(${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer" title="Редагувати">✏️</button>
+              <button type="button" onclick="deleteTeacher(${idx})" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer" title="Видалити">🗑️</button>
+            </div>
           </div>
         `;
       }).join('');
     }
+
+    function openTeacherModal() {
+      if (!hasAdminRights()) return;
+      document.getElementById('teacher-modal-title').textContent = 'Додати викладача';
+      document.getElementById('teacher-edit-index').value = '';
+      ['teacher-lastname', 'teacher-firstname', 'teacher-middlename', 'teacher-position', 'teacher-department', 'teacher-subjects'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('teacher-hidden').checked = false;
+      document.getElementById('teacher-modal').classList.remove('hidden');
+    }
+
+    function editTeacher(idx) {
+      if (!hasAdminRights()) return;
+      const t = teachersData[idx];
+      if (!t) return;
+      document.getElementById('teacher-modal-title').textContent = 'Редагувати викладача';
+      document.getElementById('teacher-edit-index').value = idx;
+      document.getElementById('teacher-lastname').value = t.lastname || '';
+      document.getElementById('teacher-firstname').value = t.firstname || '';
+      document.getElementById('teacher-middlename').value = t.middlename || '';
+      document.getElementById('teacher-position').value = t.position || '';
+      document.getElementById('teacher-department').value = t.department || '';
+      document.getElementById('teacher-subjects').value = Array.isArray(t.subjects) ? t.subjects.join(', ') : (t.subject || '');
+      document.getElementById('teacher-hidden').checked = Boolean(t.hidden);
+      document.getElementById('teacher-modal').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    function toggleTeacherHidden(idx) {
+      if (!hasAdminRights() || !teachersData[idx]) return;
+      teachersData[idx].hidden = !teachersData[idx].hidden;
+      renderAdminTeachersList();
+      saveCloudData();
+      showToast(teachersData[idx].hidden ? 'Викладача приховано від усіх' : 'Викладача знову відкрито');
+    }
+
+    function deleteTeacher(idx) {
+      if (!hasAdminRights()) return;
+      const t = teachersData[idx];
+      if (!t) return;
+      const name = `${t.lastname || ''} ${t.firstname || ''}`.trim() || 'цього викладача';
+      confirmCallback = async () => {
+        teachersData.splice(idx, 1);
+        renderAdminTeachersList();
+        await saveCloudData();
+        showToast('Викладача видалено');
+      };
+      document.getElementById('confirm-text').textContent = `Видалити викладача «${name}»?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('teacher-form').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!hasAdminRights()) return;
+      const idx = document.getElementById('teacher-edit-index').value;
+      const subjectsRaw = document.getElementById('teacher-subjects').value;
+      const subjects = subjectsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const obj = {
+        lastname: document.getElementById('teacher-lastname').value.trim(),
+        firstname: document.getElementById('teacher-firstname').value.trim(),
+        middlename: document.getElementById('teacher-middlename').value.trim(),
+        position: document.getElementById('teacher-position').value.trim(),
+        department: document.getElementById('teacher-department').value.trim(),
+        subjects,
+        hidden: document.getElementById('teacher-hidden').checked
+      };
+      if (idx !== '') teachersData[Number(idx)] = obj;
+      else teachersData.push(obj);
+      closeTeacherModal();
+      renderAdminTeachersList();
+      await saveCloudData();
+      showToast('Викладача збережено');
+    };
 
     // --- АВАТАРКА ПАРИ (Стиснення та прев'ю) ---
     function updateLessonImagePreview(dataUrl) {
@@ -1526,47 +1431,6 @@
       showToast('Пару збережено');
     };
 
-    function openServiceModal() {
-      document.getElementById('service-modal-title').textContent = 'Додати сервіс';
-      document.getElementById('service-edit-index').value = '';
-      ['service-name', 'service-desc', 'service-link'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('service-icon').value = '🎓';
-      document.getElementById('service-modal').classList.remove('hidden');
-    }
-    function editService(idx) {
-      const s = servicesData[idx];
-      if (!s) return;
-      document.getElementById('service-modal-title').textContent = 'Редагувати сервіс';
-      document.getElementById('service-edit-index').value = idx;
-      document.getElementById('service-name').value = s.name;
-      document.getElementById('service-desc').value = s.desc;
-      document.getElementById('service-icon').value = s.icon;
-      document.getElementById('service-link').value = s.link;
-      document.getElementById('service-modal').classList.remove('hidden');
-    }
-    function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
-    function deleteService(idx) {
-      const s = servicesData[idx];
-      if (!s) return;
-      confirmCallback = async () => { servicesData.splice(idx, 1); renderLinks(); await saveCloudData(); showToast('Сервіс видалено'); };
-      document.getElementById('confirm-text').textContent = `Видалити сервіс «${s.name}»?`;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-    document.getElementById('service-form').onsubmit = async (e) => {
-      e.preventDefault();
-      if (!hasAdminRights()) return;
-      const idx = document.getElementById('service-edit-index').value;
-      const obj = {
-        name: document.getElementById('service-name').value, desc: document.getElementById('service-desc').value,
-        icon: document.getElementById('service-icon').value, link: document.getElementById('service-link').value
-      };
-      if (idx !== '') servicesData[idx] = obj; else servicesData.push(obj);
-      closeServiceModal();
-      renderLinks();
-      await saveCloudData();
-      showToast('Сервіс збережено');
-    };
-
     function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
     document.getElementById('confirm-yes-btn').onclick = async () => {
       if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); }
@@ -1582,14 +1446,12 @@
       document.querySelectorAll('.day-pill').forEach(btn => {
         btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); });
       });
-      document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
 
       renderDateAndWeek();
       applySeasonUI();
       restoreAdminSession();
       loadCloudData();
+      lucide.createIcons();
       setInterval(() => {
         renderDateAndWeek();
         updateNewYearCountdown();
