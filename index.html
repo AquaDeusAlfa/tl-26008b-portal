@@ -212,7 +212,28 @@
     }
     .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
 
-    /* === АНІМОВАНИЙ ГОРОБЧИК === */
+    /* === ГІЛКА ТА АНІМОВАНИЙ ГОРОБЧИК === */
+    #sparrow-branch {
+      position: fixed;
+      right: -8px;
+      top: 58%;
+      width: 168px;
+      height: 92px;
+      pointer-events: none;
+      z-index: 42;
+      opacity: 0.92;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.18));
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    @media (max-width: 639px) {
+      #sparrow-branch {
+        width: 108px;
+        height: 62px;
+        right: -12px;
+        top: 66%;
+      }
+    }
+
     #sparrow-layer {
       position: fixed;
       inset: 0;
@@ -224,43 +245,60 @@
       position: fixed;
       left: 0;
       top: 0;
-      width: 64px;
-      height: 54px;
+      width: 66px;
+      height: 56px;
       transform: translate3d(-120px, -120px, 0);
       will-change: transform;
       filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22));
-      transition: filter 0.25s ease;
     }
     #sparrow-body {
-      width: 64px;
-      height: 54px;
-      transform-origin: 50% 60%;
+      width: 66px;
+      height: 56px;
+      transform-origin: 50% 62%;
     }
     .sparrow-wing-flap {
       transform-box: fill-box;
       transform-origin: 42% 72%;
-      animation: sparrowWingFlap 0.24s ease-in-out infinite alternate;
+      animation: sparrowWingFlap 0.16s ease-in-out infinite alternate;
+    }
+    .sparrow-glide .sparrow-wing-flap {
+      animation: sparrowGlideWing 0.65s ease-in-out infinite alternate;
     }
     @keyframes sparrowWingFlap {
-      0% { transform: rotate(-28deg) translateY(1px); }
-      100% { transform: rotate(34deg) translateY(-2px); }
+      0% { transform: rotate(-38deg) translateY(2px); }
+      100% { transform: rotate(44deg) translateY(-3px); }
+    }
+    @keyframes sparrowGlideWing {
+      0% { transform: rotate(-8deg); }
+      100% { transform: rotate(6deg); }
     }
     .sparrow-perched .sparrow-wing-flap {
       animation: none;
       transform: rotate(0deg);
     }
+    .sparrow-tail {
+      transform-box: fill-box;
+      transform-origin: 90% 45%;
+      animation: tailBob 1.9s ease-in-out infinite;
+    }
+    @keyframes tailBob {
+      0%, 100% { transform: rotate(0deg); }
+      70% { transform: rotate(0deg); }
+      85% { transform: rotate(-10deg); }
+    }
+
     #sparrow-bubble {
       position: fixed;
-      max-width: 220px;
+      max-width: 228px;
       padding: 8px 12px;
       border-radius: 16px;
       font-size: 12px;
-      font-weight: 700;
-      line-height: 1.3;
-      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      line-height: 1.25;
+      background: rgba(255, 255, 255, 0.97);
       color: #0f172a;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
       opacity: 0;
       transform: translate3d(0, 6px, 0) scale(0.95);
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -268,7 +306,7 @@
       z-index: 46;
     }
     .dark #sparrow-bubble {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       color: #f8fafc;
       border-color: rgba(100, 116, 139, 0.4);
     }
@@ -276,6 +314,7 @@
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
+    body.sparrow-disabled #sparrow-branch,
     body.sparrow-disabled #sparrow-layer,
     body.sparrow-disabled #sparrow-bubble {
       display: none !important;
@@ -296,21 +335,35 @@
   <div class="blob blob-2 w-64 h-64 md:w-80 md:h-80 top-1/3 -right-24"></div>
   <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
 
+  <!-- Side Branch for Sparrow Perching -->
+  <div id="sparrow-branch" aria-hidden="true">
+    <svg viewBox="0 0 220 120" class="w-full h-full overflow-visible">
+      <path d="M224 72 C175 68, 132 58, 86 44 C64 38, 42 36, 16 42" fill="none" stroke="#6b3f26" stroke-width="11" stroke-linecap="round"/>
+      <path d="M138 61 C124 44, 114 31, 102 20" fill="none" stroke="#5a341e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M168 68 C178 82, 188 94, 200 103" fill="none" stroke="#5a341e" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse id="branch-leaf-1" cx="98" cy="18" rx="13" ry="7" transform="rotate(-28 98 18)" fill="#16a34a"/>
+      <ellipse id="branch-leaf-2" cx="122" cy="36" rx="11" ry="6" transform="rotate(14 122 36)" fill="#22c55e"/>
+      <ellipse id="branch-leaf-3" cx="42" cy="39" rx="12" ry="6.5" transform="rotate(-10 42 39)" fill="#15803d"/>
+      <circle id="branch-snow-cap" cx="124" cy="54" r="7" fill="#f8fafc" opacity="0.9"/>
+    </svg>
+  </div>
+
   <!-- Animated Sparrow Mascot -->
   <div id="sparrow-layer" aria-hidden="true">
     <div id="sparrow-actor">
       <div id="sparrow-body">
-        <!-- Custom SVG Sparrow inspired by user's reference sheet -->
         <svg viewBox="0 0 96 80" class="w-full h-full overflow-visible">
           <!-- Tail -->
-          <path d="M24 47 L6 56 L11 63 L28 54 Z" fill="#8b4d2b"/>
-          <path d="M26 50 L10 62 L18 66 L31 55 Z" fill="#6f3b1f"/>
+          <g class="sparrow-tail">
+            <path d="M24 47 L6 56 L11 63 L28 54 Z" fill="#8b4d2b"/>
+            <path d="M26 50 L10 62 L18 66 L31 55 Z" fill="#6f3b1f"/>
+          </g>
           <!-- Feet -->
           <path d="M43 60 L41 69 M41 69 L37 71 M41 69 L44 72 M54 60 L54 69 M54 69 L50 71 M54 69 L58 71" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none"/>
           <!-- Body -->
           <ellipse cx="47" cy="46" rx="22" ry="17" fill="#eab88c"/>
           <path d="M35 33 C45 27, 61 29, 67 41 C58 38, 45 38, 35 33 Z" fill="#8b4d2b"/>
-          <!-- Subtle chest speckles -->
+          <!-- Chest speckles -->
           <circle cx="53" cy="51" r="1.3" fill="#b46f43" opacity="0.65"/>
           <circle cx="59" cy="48" r="1.2" fill="#b46f43" opacity="0.55"/>
           <circle cx="48" cy="55" r="1.2" fill="#b46f43" opacity="0.55"/>
@@ -324,7 +377,7 @@
           <circle cx="66.8" cy="30.2" r="1.9" fill="#ffffff"/>
           <!-- Rosy cheek -->
           <circle cx="61" cy="40" r="2.7" fill="#fb7185" opacity="0.45"/>
-          <!-- Wing (animated) -->
+          <!-- Wing -->
           <g class="sparrow-wing-flap">
             <path d="M31 44 C32 32, 50 30, 56 41 C52 50, 39 53, 31 44 Z" fill="#9c5832"/>
             <path d="M36 44 C41 39, 49 39, 53 43" stroke="#d99b66" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
@@ -333,7 +386,7 @@
       </div>
     </div>
   </div>
-  <div id="sparrow-bubble">Заходь на пару, скоро почнеться!</div>
+  <div id="sparrow-bubble">Ну, заходь</div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
@@ -475,24 +528,20 @@
 
           <!-- Right: Controls -->
           <div class="flex items-center justify-between md:justify-end gap-2 flex-wrap pt-2 md:pt-0 border-t border-slate-200/60 dark:border-slate-800 md:border-none">
-            <!-- Current Week Badge (Auto / Admin Controlled) -->
             <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold">
               <i data-lucide="calendar-range" class="w-3.5 h-3.5 accent-text"></i>
               <span id="week-badge-header">Чисельник</span>
             </div>
 
-            <!-- Settings (Particles & Sparrow) -->
             <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="palette" class="w-4 h-4"></i>
             </button>
 
-            <!-- Light/Dark Theme Toggle -->
             <button id="theme-toggle" type="button" aria-label="Перемкнути тему" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
               <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
             </button>
 
-            <!-- Admin Buttons -->
             <button id="admin-entry-btn" type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold accent-bg text-white shadow-sm hover:opacity-95 transition-all cursor-pointer">
               <i data-lucide="shield" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Адмін</span>
@@ -526,9 +575,8 @@
       </div>
     </div>
 
-    <!-- SCHEDULE VIEW (Only main screen) -->
+    <!-- SCHEDULE VIEW -->
     <section id="tab-schedule" class="space-y-4">
-      <!-- Day Selector -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-1">
           <button data-day="1" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer">
@@ -554,7 +602,6 @@
         </div>
       </div>
 
-      <!-- Summary Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 id="selected-day-title" class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
           Середа
@@ -568,12 +615,11 @@
         </div>
       </div>
 
-      <!-- Class Cards -->
       <div id="schedule-list" class="space-y-3.5"></div>
     </section>
   </div>
 
-  <!-- MODAL: Settings (Particles & Sparrow) -->
+  <!-- MODAL: Settings -->
   <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -592,8 +638,8 @@
       </div>
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-extrabold">🐦 Горобчик-нагадувач</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">Літає по екрану й сідає на кнопку пари</div>
+          <div class="text-xs font-extrabold">🐦 Горобчик на гілці</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Літає, сідає на гілку або на кнопку пари</div>
         </div>
         <button id="sparrow-toggle-btn" type="button" onclick="toggleSparrow()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
       </div>
@@ -629,7 +675,6 @@
         <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
       </div>
 
-      <!-- Керування викладачами (тільки адмін, без списку на головній) -->
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -644,7 +689,6 @@
         <div id="admin-teachers-list" class="space-y-2"></div>
       </div>
 
-      <!-- Керування тижнем (Чисельник / Знаменник) -->
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
         <div class="flex justify-between items-center">
           <h4 class="text-xs font-extrabold">📅 Тип тижня (Чисельник / Знаменник)</h4>
@@ -666,7 +710,6 @@
         </div>
       </div>
 
-      <!-- Глобальний сезон -->
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
         <div class="flex justify-between items-center">
           <h4 class="text-xs font-extrabold">🌍 Глобальний сезон для всіх</h4>
@@ -753,7 +796,6 @@
         </div>
         <input type="url" id="lesson-link" placeholder="https://zoom.us/... або https://meet.google.com/..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
 
-        <!-- Аватарка / Фото пари (тільки адмін) -->
         <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-600 dark:text-slate-300">🖼️ Аватарка пари (необов'язково)</span>
@@ -798,7 +840,6 @@
     if (tgWebApp) { try { tgWebApp.ready(); tgWebApp.expand(); } catch (_) {} }
     if (tgUser?.id) document.getElementById('tg-badge')?.classList.remove('hidden');
 
-    // --- СЕЗОНИ ---
     const SEASON_META = {
       winter: { label: "❄️ Зима", badge: "🎄" },
       spring: { label: "🌸 Весна", badge: "🌸" },
@@ -847,12 +888,36 @@
     populateFallingLayer('spring-leaves-layer', ['🌸', '🌿', '🍃'], 16);
     populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 18);
 
+    function applyBranchSeason() {
+      const snowCap = document.getElementById('branch-snow-cap');
+      const leaves = [
+        document.getElementById('branch-leaf-1'),
+        document.getElementById('branch-leaf-2'),
+        document.getElementById('branch-leaf-3')
+      ];
+      if (!snowCap) return;
+      if (currentSeason === 'winter') {
+        snowCap.setAttribute('opacity', '0.92');
+        leaves.forEach(l => l && l.setAttribute('fill', '#14532d'));
+      } else if (currentSeason === 'autumn') {
+        snowCap.setAttribute('opacity', '0');
+        leaves.forEach((l, i) => l && l.setAttribute('fill', i === 1 ? '#f59e0b' : '#ea580c'));
+      } else if (currentSeason === 'spring') {
+        snowCap.setAttribute('opacity', '0');
+        leaves.forEach((l, i) => l && l.setAttribute('fill', i === 0 ? '#f472b6' : '#4ade80'));
+      } else {
+        snowCap.setAttribute('opacity', '0');
+        leaves.forEach(l => l && l.setAttribute('fill', '#16a34a'));
+      }
+    }
+
     function applySeasonUI() {
       const meta = SEASON_META[currentSeason] || SEASON_META.normal;
       document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
       document.body.classList.add(`season-${currentSeason}`);
       document.body.classList.toggle('particles-active', particlesEnabled);
       document.body.classList.toggle('sparrow-disabled', !sparrowEnabled);
+      applyBranchSeason();
 
       const mainIcon = document.getElementById('header-main-icon');
       if (mainIcon) mainIcon.textContent = meta.badge;
@@ -1075,61 +1140,65 @@
     let pendingAction = null;
     let confirmCallback = null;
 
-    // --- КОНТРОЛЕР ГОРОБЧИКА ---
+    // --- КОНТРОЛЕР ГОРОБЧИКА (ПОЛІТ + ГІЛКА + ПОСАДКА НА КНОПКУ) ---
     const sparrowController = (() => {
       const actor = document.getElementById('sparrow-actor');
       const body = document.getElementById('sparrow-body');
       const bubble = document.getElementById('sparrow-bubble');
+      const branchEl = document.getElementById('sparrow-branch');
 
-      let x = -100;
-      let y = 110;
+      let x = -90;
+      let y = 140;
       let vx = 0;
       let vy = 0;
       let facing = 1;
-      let mode = 'intro'; // intro | orbit | perch
-      let introEndTime = performance.now() + 4500;
-      let orbitAngle = 0;
+      let state = 'fly_intro'; // fly_intro | perch_branch | perch_button
+      let stateUntil = performance.now() + 4600;
+      let flightPhase = 0;
       let targetLesson = null;
       let lastFrame = performance.now();
       let initialized = false;
 
+      function getBranchPerchAnchor() {
+        if (!branchEl) return { x: window.innerWidth - 135, y: window.innerHeight * 0.52 };
+        const r = branchEl.getBoundingClientRect();
+        return {
+          x: r.left + r.width * 0.34,
+          y: r.top + r.height * 0.14
+        };
+      }
+
+      function getButtonPerchAnchor() {
+        if (!targetLesson) return null;
+        const btn = document.querySelector(`.lesson-go-btn[data-day="${targetLesson.day}"][data-idx="${targetLesson.idx}"]`);
+        if (!btn) return null;
+        const rect = btn.getBoundingClientRect();
+        if (rect.bottom < -35 || rect.top > window.innerHeight + 35) return null;
+        return {
+          x: rect.left + rect.width * 0.5 - 33,
+          y: rect.top - 50,
+          centerX: rect.left + rect.width * 0.5,
+          topY: rect.top
+        };
+      }
+
       function resetIntro() {
-        const w = window.innerWidth || 390;
-        x = -70;
-        y = Math.min(180, window.innerHeight * 0.25);
-        vx = 180;
+        x = -80;
+        y = Math.min(200, window.innerHeight * 0.25);
+        vx = 240;
         vy = -30;
-        mode = 'intro';
-        introEndTime = performance.now() + 4200;
+        state = 'fly_intro';
+        stateUntil = performance.now() + 4600;
         initialized = true;
       }
 
       function syncTargetLesson() {
         const info = findSoonestLesson();
-        if (!info) {
-          targetLesson = null;
-          if (mode === 'perch') mode = 'orbit';
-          return;
-        }
         targetLesson = info;
-        if (currentDay !== info.day) {
+        if (info && currentDay !== info.day) {
           currentDay = info.day;
           renderSchedule();
         }
-      }
-
-      function getPerchAnchor() {
-        if (!targetLesson) return null;
-        const btn = document.querySelector(`.lesson-go-btn[data-day="${targetLesson.day}"][data-idx="${targetLesson.idx}"]`);
-        if (!btn) return null;
-        const rect = btn.getBoundingClientRect();
-        if (rect.bottom < -40 || rect.top > window.innerHeight + 40) return null;
-        return {
-          x: rect.left + rect.width * 0.5 - 32,
-          y: rect.top - 48,
-          centerX: rect.left + rect.width * 0.5,
-          topY: rect.top
-        };
       }
 
       function step(now) {
@@ -1146,78 +1215,82 @@
 
         const vw = window.innerWidth || 390;
         const vh = window.innerHeight || 700;
-        const cx = vw * 0.5;
-        const cy = Math.min(vh * 0.36, 300);
+        const btnAnchor = targetLesson ? getButtonPerchAnchor() : null;
+        const branchAnchor = getBranchPerchAnchor();
 
-        let goalX = x;
-        let goalY = y;
-        let isPerched = false;
-
-        if (targetLesson && now > introEndTime) {
-          const anchor = getPerchAnchor();
-          if (anchor) {
-            goalX = anchor.x;
-            goalY = anchor.y;
-            const dist = Math.hypot(goalX - x, goalY - y);
-            if (dist < 14) {
-              mode = 'perch';
-              isPerched = true;
-            }
-          } else {
-            mode = 'orbit';
+        // Пріоритет: якщо пара скоро почнеться або йде — летіти на кнопку «Перейти»
+        if (btnAnchor) {
+          const dist = Math.hypot(btnAnchor.x - x, btnAnchor.y - y);
+          if (dist < 16) {
+            state = 'perch_button';
+          } else if (state !== 'perch_button') {
+            state = 'fly_intro';
           }
-        } else if (now <= introEndTime) {
-          mode = 'intro';
-          orbitAngle += dt * 2.1;
-          const rx = Math.min(vw * 0.34, 240);
-          const ry = Math.min(vh * 0.16, 110);
-          goalX = cx + Math.cos(orbitAngle) * rx - 32;
-          goalY = cy + Math.sin(orbitAngle * 1.4) * ry;
-        } else {
-          mode = 'orbit';
-          orbitAngle += dt * 0.85;
-          const rx = Math.min(vw * 0.36, 280);
-          const ry = Math.min(vh * 0.18, 120);
-          goalX = cx + Math.cos(orbitAngle) * rx - 32;
-          goalY = Math.max(70, cy + Math.sin(orbitAngle * 1.2) * ry);
+        } else if (now > stateUntil) {
+          const bDist = Math.hypot(branchAnchor.x - x, branchAnchor.y - y);
+          state = bDist < 18 ? 'perch_branch' : 'fly_intro';
         }
 
-        if (isPerched) {
-          x += (goalX - x) * 0.25;
-          y += (goalY - y) * 0.25;
+        if (state === 'perch_button' && btnAnchor) {
+          x += (btnAnchor.x - x) * 0.25;
+          y += (btnAnchor.y - y) * 0.25;
           facing = 1;
+          body.classList.remove('sparrow-glide');
           body.classList.add('sparrow-perched');
-          body.style.transform = `scaleX(${facing}) translateY(${Math.sin(now * 0.008) * 1.5}px)`;
+          body.style.transform = `scaleX(${facing}) translateY(${Math.sin(now * 0.009) * 1.6}px)`;
 
-          const anchor = getPerchAnchor();
-          if (anchor) {
-            const msg = targetLesson.mode === 'live'
-              ? `Пара вже йде! Заходь на ${targetLesson.lesson.name}`
-              : `Заходь на пару, скоро почнеться (через ${targetLesson.diff} хв)!`;
-            bubble.textContent = msg;
-            const bw = Math.min(220, vw - 24);
-            const bx = Math.max(12, Math.min(vw - bw - 12, anchor.centerX - bw * 0.5));
-            const by = Math.max(12, anchor.topY - 94);
-            bubble.style.width = `${bw}px`;
-            bubble.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
-            bubble.classList.add('visible');
-          }
+          bubble.textContent = 'Ну, заходь';
+          const bw = Math.min(160, vw - 24);
+          const bx = Math.max(12, Math.min(vw - bw - 12, btnAnchor.centerX - bw * 0.5));
+          const by = Math.max(12, btnAnchor.topY - 82);
+          bubble.style.width = `${bw}px`;
+          bubble.style.textAlign = 'center';
+          bubble.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
+          bubble.classList.add('visible');
+        } else if (state === 'perch_branch') {
+          x += (branchAnchor.x - x) * 0.2;
+          y += (branchAnchor.y - y) * 0.2;
+          facing = -1; // дивиться вздовж гілки
+          body.classList.remove('sparrow-glide');
+          body.classList.add('sparrow-perched');
+          body.style.transform = `scaleX(${facing}) translateY(${Math.sin(now * 0.005) * 1.2}px)`;
+          bubble.classList.remove('visible');
         } else {
           bubble.classList.remove('visible');
           body.classList.remove('sparrow-perched');
 
+          flightPhase += dt * 2.4;
+          const isGliding = Math.sin(flightPhase * 1.9) > 0.65;
+          body.classList.toggle('sparrow-glide', isGliding);
+
+          let goalX;
+          let goalY;
+          if (btnAnchor) {
+            goalX = btnAnchor.x;
+            goalY = btnAnchor.y - Math.sin(Math.min(Math.PI, flightPhase)) * 42;
+          } else if (now > stateUntil - 1600) {
+            goalX = branchAnchor.x;
+            goalY = branchAnchor.y - 26;
+          } else {
+            const cx = vw * 0.5;
+            const cy = Math.min(vh * 0.34, 270);
+            goalX = cx + Math.cos(flightPhase * 0.9) * Math.min(vw * 0.34, 250) - 33;
+            goalY = Math.max(68, cy + Math.sin(flightPhase * 1.8) * 95);
+          }
+
           const dx = goalX - x;
           const dy = goalY - y;
-          const speed = mode === 'intro' ? 4.4 : 2.8;
-          vx = vx * 0.88 + dx * speed * dt;
-          vy = vy * 0.88 + dy * speed * dt;
+          const pull = btnAnchor ? 5.2 : 3.2;
+          vx = vx * 0.87 + dx * pull * dt;
+          vy = vy * 0.87 + dy * pull * dt;
 
+          const bob = isGliding ? 0 : Math.sin(now * 0.025) * 1.4;
           x += vx * dt * 6;
-          y += vy * dt * 6;
+          y += vy * dt * 6 + bob * 0.25;
 
-          if (Math.abs(vx) > 6) facing = vx >= 0 ? 1 : -1;
-          const tilt = Math.max(-18, Math.min(18, vy * 0.14));
-          body.style.transform = `scaleX(${facing}) rotate(${tilt * facing}deg)`;
+          if (Math.abs(vx) > 8) facing = vx >= 0 ? 1 : -1;
+          const bank = Math.max(-22, Math.min(22, vy * 0.16));
+          body.style.transform = `scaleX(${facing}) rotate(${bank * facing}deg)`;
         }
 
         actor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -1648,7 +1721,6 @@
       showToast('Викладача збережено');
     };
 
-    // --- АВАТАРКА ПАРИ (Стиснення та прев'ю) ---
     function updateLessonImagePreview(dataUrl) {
       const preview = document.getElementById('lesson-image-preview');
       const clearBtn = document.getElementById('lesson-image-clear');
