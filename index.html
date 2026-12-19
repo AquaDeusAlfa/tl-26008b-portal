@@ -212,6 +212,75 @@
     }
     .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
 
+    /* === АНІМОВАНИЙ ГОРОБЧИК === */
+    #sparrow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: visible;
+    }
+    #sparrow-actor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 54px;
+      transform: translate3d(-120px, -120px, 0);
+      will-change: transform;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22));
+      transition: filter 0.25s ease;
+    }
+    #sparrow-body {
+      width: 64px;
+      height: 54px;
+      transform-origin: 50% 60%;
+    }
+    .sparrow-wing-flap {
+      transform-box: fill-box;
+      transform-origin: 42% 72%;
+      animation: sparrowWingFlap 0.24s ease-in-out infinite alternate;
+    }
+    @keyframes sparrowWingFlap {
+      0% { transform: rotate(-28deg) translateY(1px); }
+      100% { transform: rotate(34deg) translateY(-2px); }
+    }
+    .sparrow-perched .sparrow-wing-flap {
+      animation: none;
+      transform: rotate(0deg);
+    }
+    #sparrow-bubble {
+      position: fixed;
+      max-width: 220px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+      z-index: 46;
+    }
+    .dark #sparrow-bubble {
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border-color: rgba(100, 116, 139, 0.4);
+    }
+    #sparrow-bubble.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    body.sparrow-disabled #sparrow-layer,
+    body.sparrow-disabled #sparrow-bubble {
+      display: none !important;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -226,6 +295,45 @@
   <div class="blob blob-1 w-72 h-72 md:w-96 md:h-96 -top-20 -left-20"></div>
   <div class="blob blob-2 w-64 h-64 md:w-80 md:h-80 top-1/3 -right-24"></div>
   <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
+
+  <!-- Animated Sparrow Mascot -->
+  <div id="sparrow-layer" aria-hidden="true">
+    <div id="sparrow-actor">
+      <div id="sparrow-body">
+        <!-- Custom SVG Sparrow inspired by user's reference sheet -->
+        <svg viewBox="0 0 96 80" class="w-full h-full overflow-visible">
+          <!-- Tail -->
+          <path d="M24 47 L6 56 L11 63 L28 54 Z" fill="#8b4d2b"/>
+          <path d="M26 50 L10 62 L18 66 L31 55 Z" fill="#6f3b1f"/>
+          <!-- Feet -->
+          <path d="M43 60 L41 69 M41 69 L37 71 M41 69 L44 72 M54 60 L54 69 M54 69 L50 71 M54 69 L58 71" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <!-- Body -->
+          <ellipse cx="47" cy="46" rx="22" ry="17" fill="#eab88c"/>
+          <path d="M35 33 C45 27, 61 29, 67 41 C58 38, 45 38, 35 33 Z" fill="#8b4d2b"/>
+          <!-- Subtle chest speckles -->
+          <circle cx="53" cy="51" r="1.3" fill="#b46f43" opacity="0.65"/>
+          <circle cx="59" cy="48" r="1.2" fill="#b46f43" opacity="0.55"/>
+          <circle cx="48" cy="55" r="1.2" fill="#b46f43" opacity="0.55"/>
+          <!-- Head -->
+          <circle cx="61" cy="34" r="13.5" fill="#eab88c"/>
+          <path d="M48 31 C51 20, 66 18, 73 27 C65 26, 56 28, 48 31 Z" fill="#8b4d2b"/>
+          <!-- Beak -->
+          <path d="M73 31 L87 35 L73 40 Z" fill="#1e293b"/>
+          <!-- Eye -->
+          <circle cx="65" cy="32" r="5.3" fill="#0f172a"/>
+          <circle cx="66.8" cy="30.2" r="1.9" fill="#ffffff"/>
+          <!-- Rosy cheek -->
+          <circle cx="61" cy="40" r="2.7" fill="#fb7185" opacity="0.45"/>
+          <!-- Wing (animated) -->
+          <g class="sparrow-wing-flap">
+            <path d="M31 44 C32 32, 50 30, 56 41 C52 50, 39 53, 31 44 Z" fill="#9c5832"/>
+            <path d="M36 44 C41 39, 49 39, 53 43" stroke="#d99b66" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div id="sparrow-bubble">Заходь на пару, скоро почнеться!</div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
@@ -373,7 +481,7 @@
               <span id="week-badge-header">Чисельник</span>
             </div>
 
-            <!-- Settings (Particles only) -->
+            <!-- Settings (Particles & Sparrow) -->
             <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="palette" class="w-4 h-4"></i>
             </button>
@@ -465,7 +573,7 @@
     </section>
   </div>
 
-  <!-- MODAL: Settings (Particles only) -->
+  <!-- MODAL: Settings (Particles & Sparrow) -->
   <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -473,7 +581,7 @@
         <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400">
-        Сезонна тема керується глобально з адмін-панелі. Тут можна лише увімкнути або вимкнути анімовані стилі/частинки.
+        Сезонна тема керується глобально з адмін-панелі. Тут можна керувати частинками та горобчиком.
       </p>
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
         <div>
@@ -481,6 +589,13 @@
           <div class="text-[11px] text-slate-500 dark:text-slate-400">Сніг, пелюстки або листя на фоні</div>
         </div>
         <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-extrabold">🐦 Горобчик-нагадувач</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Літає по екрану й сідає на кнопку пари</div>
+        </div>
+        <button id="sparrow-toggle-btn" type="button" onclick="toggleSparrow()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
       </div>
       <div class="flex justify-end">
         <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
@@ -676,6 +791,7 @@
     const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
     const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
     const LESSON_DURATION_MINUTES = 80;
+    const SOON_THRESHOLD_MINUTES = 15;
 
     const tgWebApp = window.Telegram?.WebApp || null;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
@@ -693,6 +809,7 @@
 
     let currentSeason = 'winter';
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
+    let sparrowEnabled = localStorage.getItem('tl_sparrow_enabled') !== 'false';
     let weekMode = 'auto';
     let invertAutoWeek = false;
 
@@ -735,6 +852,7 @@
       document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
       document.body.classList.add(`season-${currentSeason}`);
       document.body.classList.toggle('particles-active', particlesEnabled);
+      document.body.classList.toggle('sparrow-disabled', !sparrowEnabled);
 
       const mainIcon = document.getElementById('header-main-icon');
       if (mainIcon) mainIcon.textContent = meta.badge;
@@ -750,6 +868,14 @@
           : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer";
       }
 
+      const sBtn = document.getElementById('sparrow-toggle-btn');
+      if (sBtn) {
+        sBtn.textContent = sparrowEnabled ? 'УВІМК' : 'ВИМК';
+        sBtn.className = sparrowEnabled
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer";
+      }
+
       updateNewYearCountdown();
       renderDateAndWeek();
       renderSchedule();
@@ -759,6 +885,13 @@
       particlesEnabled = !particlesEnabled;
       localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
       applySeasonUI();
+    }
+
+    function toggleSparrow() {
+      sparrowEnabled = !sparrowEnabled;
+      localStorage.setItem('tl_sparrow_enabled', String(sparrowEnabled));
+      applySeasonUI();
+      if (sparrowEnabled) sparrowController.resetIntro();
     }
 
     async function adminSetSeason(season) {
@@ -864,18 +997,55 @@
       }
     }
 
+    function parseTimeMinutes(timeStr) {
+      const parts = String(timeStr || '').split(':');
+      if (parts.length < 2) return null;
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
     function getLessonStatus(dayIndex, timeStr) {
       const now = new Date();
       const todayDay = now.getDay();
       if (todayDay !== Number(dayIndex)) return 'normal';
-      const parts = String(timeStr || '').split(':');
-      if (parts.length < 2) return 'normal';
+      const start = parseTimeMinutes(timeStr);
+      if (start === null) return 'normal';
       const cur = now.getHours() * 60 + now.getMinutes();
-      const start = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
       const end = start + LESSON_DURATION_MINUTES;
       if (cur >= start && cur <= end) return 'live';
       if (cur > end) return 'past';
       return 'upcoming';
+    }
+
+    function findSoonestLesson() {
+      const now = new Date();
+      const todayDay = now.getDay();
+      if (todayDay < 1 || todayDay > 5) return null;
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const activeWeek = getActiveWeekType();
+      const dayLessons = scheduleData[todayDay] || [];
+
+      let best = null;
+      dayLessons.forEach((lesson, idx) => {
+        if (!lesson || lesson.hidden) return;
+        const lWeek = lesson.week || 'always';
+        if (lWeek !== 'always' && lWeek !== activeWeek) return;
+        const start = parseTimeMinutes(lesson.time);
+        if (start === null) return;
+        const end = start + LESSON_DURATION_MINUTES;
+        const diff = start - cur;
+
+        if (cur >= start && cur <= end) {
+          best = { day: todayDay, idx, lesson, mode: 'live', diff };
+        } else if (diff > 0 && diff <= SOON_THRESHOLD_MINUTES) {
+          if (!best || best.mode !== 'live' || diff < best.diff) {
+            best = { day: todayDay, idx, lesson, mode: 'soon', diff };
+          }
+        }
+      });
+      return best;
     }
 
     function getTypeBadge(type) {
@@ -904,6 +1074,165 @@
     let currentUser = null;
     let pendingAction = null;
     let confirmCallback = null;
+
+    // --- КОНТРОЛЕР ГОРОБЧИКА ---
+    const sparrowController = (() => {
+      const actor = document.getElementById('sparrow-actor');
+      const body = document.getElementById('sparrow-body');
+      const bubble = document.getElementById('sparrow-bubble');
+
+      let x = -100;
+      let y = 110;
+      let vx = 0;
+      let vy = 0;
+      let facing = 1;
+      let mode = 'intro'; // intro | orbit | perch
+      let introEndTime = performance.now() + 4500;
+      let orbitAngle = 0;
+      let targetLesson = null;
+      let lastFrame = performance.now();
+      let initialized = false;
+
+      function resetIntro() {
+        const w = window.innerWidth || 390;
+        x = -70;
+        y = Math.min(180, window.innerHeight * 0.25);
+        vx = 180;
+        vy = -30;
+        mode = 'intro';
+        introEndTime = performance.now() + 4200;
+        initialized = true;
+      }
+
+      function syncTargetLesson() {
+        const info = findSoonestLesson();
+        if (!info) {
+          targetLesson = null;
+          if (mode === 'perch') mode = 'orbit';
+          return;
+        }
+        targetLesson = info;
+        if (currentDay !== info.day) {
+          currentDay = info.day;
+          renderSchedule();
+        }
+      }
+
+      function getPerchAnchor() {
+        if (!targetLesson) return null;
+        const btn = document.querySelector(`.lesson-go-btn[data-day="${targetLesson.day}"][data-idx="${targetLesson.idx}"]`);
+        if (!btn) return null;
+        const rect = btn.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > window.innerHeight + 40) return null;
+        return {
+          x: rect.left + rect.width * 0.5 - 32,
+          y: rect.top - 48,
+          centerX: rect.left + rect.width * 0.5,
+          topY: rect.top
+        };
+      }
+
+      function step(now) {
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
+
+        if (!sparrowEnabled) {
+          bubble.classList.remove('visible');
+          requestAnimationFrame(step);
+          return;
+        }
+
+        if (!initialized) resetIntro();
+
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 700;
+        const cx = vw * 0.5;
+        const cy = Math.min(vh * 0.36, 300);
+
+        let goalX = x;
+        let goalY = y;
+        let isPerched = false;
+
+        if (targetLesson && now > introEndTime) {
+          const anchor = getPerchAnchor();
+          if (anchor) {
+            goalX = anchor.x;
+            goalY = anchor.y;
+            const dist = Math.hypot(goalX - x, goalY - y);
+            if (dist < 14) {
+              mode = 'perch';
+              isPerched = true;
+            }
+          } else {
+            mode = 'orbit';
+          }
+        } else if (now <= introEndTime) {
+          mode = 'intro';
+          orbitAngle += dt * 2.1;
+          const rx = Math.min(vw * 0.34, 240);
+          const ry = Math.min(vh * 0.16, 110);
+          goalX = cx + Math.cos(orbitAngle) * rx - 32;
+          goalY = cy + Math.sin(orbitAngle * 1.4) * ry;
+        } else {
+          mode = 'orbit';
+          orbitAngle += dt * 0.85;
+          const rx = Math.min(vw * 0.36, 280);
+          const ry = Math.min(vh * 0.18, 120);
+          goalX = cx + Math.cos(orbitAngle) * rx - 32;
+          goalY = Math.max(70, cy + Math.sin(orbitAngle * 1.2) * ry);
+        }
+
+        if (isPerched) {
+          x += (goalX - x) * 0.25;
+          y += (goalY - y) * 0.25;
+          facing = 1;
+          body.classList.add('sparrow-perched');
+          body.style.transform = `scaleX(${facing}) translateY(${Math.sin(now * 0.008) * 1.5}px)`;
+
+          const anchor = getPerchAnchor();
+          if (anchor) {
+            const msg = targetLesson.mode === 'live'
+              ? `Пара вже йде! Заходь на ${targetLesson.lesson.name}`
+              : `Заходь на пару, скоро почнеться (через ${targetLesson.diff} хв)!`;
+            bubble.textContent = msg;
+            const bw = Math.min(220, vw - 24);
+            const bx = Math.max(12, Math.min(vw - bw - 12, anchor.centerX - bw * 0.5));
+            const by = Math.max(12, anchor.topY - 94);
+            bubble.style.width = `${bw}px`;
+            bubble.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
+            bubble.classList.add('visible');
+          }
+        } else {
+          bubble.classList.remove('visible');
+          body.classList.remove('sparrow-perched');
+
+          const dx = goalX - x;
+          const dy = goalY - y;
+          const speed = mode === 'intro' ? 4.4 : 2.8;
+          vx = vx * 0.88 + dx * speed * dt;
+          vy = vy * 0.88 + dy * speed * dt;
+
+          x += vx * dt * 6;
+          y += vy * dt * 6;
+
+          if (Math.abs(vx) > 6) facing = vx >= 0 ? 1 : -1;
+          const tilt = Math.max(-18, Math.min(18, vy * 0.14));
+          body.style.transform = `scaleX(${facing}) rotate(${tilt * facing}deg)`;
+        }
+
+        actor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        requestAnimationFrame(step);
+      }
+
+      function start() {
+        resetIntro();
+        syncTargetLesson();
+        setInterval(syncTargetLesson, 15000);
+        requestAnimationFrame(step);
+      }
+
+      return { start, resetIntro, syncTargetLesson };
+    })();
 
     function sanitizeDbKey(s) { return String(s || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
     function isSuperAdminNick(nick) {
@@ -1046,6 +1375,7 @@
       }
       cloudLoaded = true;
       applySeasonUI();
+      sparrowController.syncTargetLesson();
       if (hasAdminRights()) renderAdminTeachersList();
     }
 
@@ -1193,7 +1523,7 @@
                 </div>
               </div>
               <div class="flex sm:flex-col items-center sm:items-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800 shrink-0">
-                <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold accent-solid text-white shadow-sm transition-all">
+                <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" data-day="${currentDay}" data-idx="${idx}" class="lesson-go-btn flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold accent-solid text-white shadow-sm transition-all">
                   <span>Перейти</span>
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
@@ -1451,12 +1781,16 @@
       applySeasonUI();
       restoreAdminSession();
       loadCloudData();
+      sparrowController.start();
       lucide.createIcons();
       setInterval(() => {
         renderDateAndWeek();
         updateNewYearCountdown();
       }, 1000);
-      setInterval(renderSchedule, 30000);
+      setInterval(() => {
+        renderSchedule();
+        sparrowController.syncTargetLesson();
+      }, 30000);
       setInterval(loadCloudData, 60000);
     });
   </script>
