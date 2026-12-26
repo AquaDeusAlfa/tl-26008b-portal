@@ -414,6 +414,21 @@
       </div>
     </div>
 
+    <!-- QUICK SERVICES SECTION -->
+    <section id="quick-services-section" class="mb-5">
+      <div class="flex items-center justify-between gap-2 px-1 mb-2.5">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4 accent-text"></i>
+          Швидкі сервіси
+        </h2>
+        <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          Додати сервіс
+        </button>
+      </div>
+      <div id="services-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+    </section>
+
     <!-- SCHEDULE VIEW -->
     <section id="tab-schedule" class="space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -456,6 +471,30 @@
 
       <div id="schedule-list" class="space-y-3.5"></div>
     </section>
+  </div>
+
+  <!-- MODAL: Add / Edit Service -->
+  <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
+      <h3 id="service-modal-title" class="text-lg font-extrabold mb-4">Додати сервіс</h3>
+      <form id="service-form" class="space-y-3">
+        <input type="hidden" id="service-edit-index">
+        <div class="grid grid-cols-4 gap-2">
+          <input type="text" id="service-icon" placeholder="🔗" maxlength="4" class="w-full text-center text-lg px-2 py-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" title="Емодзі">
+          <input type="text" id="service-title" placeholder="Назва сервісу" required class="col-span-3 w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        </div>
+        <input type="text" id="service-desc" placeholder="Короткий опис (необов'язково)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="url" id="service-url" placeholder="https://elearn.nubip.edu.ua/" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+          <input type="checkbox" id="service-hidden" class="rounded accent-rose-600 w-4 h-4">
+          <span class="text-xs font-bold">🙈 Приховати сервіс (бачитимеш тільки ти)</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL: Settings -->
@@ -740,6 +779,7 @@
 
       updateNewYearCountdown();
       renderDateAndWeek();
+      renderServices();
       renderSchedule();
     }
 
@@ -945,9 +985,11 @@
       document.getElementById('admin-panel-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('logout-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
       if (isAdmin && !document.getElementById('admin-modal').classList.contains('hidden')) {
         renderAdminTeachersList();
       }
+      renderServices();
       renderSchedule();
     }
 
@@ -1058,6 +1100,136 @@
         });
       } catch (_) { showToast('Помилка збереження в Firebase'); }
     }
+
+    // --- ШВИДКІ СЕРВІСИ ---
+    function renderServices() {
+      const section = document.getElementById('quick-services-section');
+      const list = document.getElementById('services-list');
+      if (!section || !list) return;
+
+      const canEdit = hasAdminRights();
+      const items = servicesData
+        .map((service, idx) => ({ service, idx }))
+        .filter(({ service }) => canEdit || !service.hidden);
+
+      if (!items.length && !canEdit) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      if (!items.length) {
+        list.innerHTML = `<div class="col-span-full bg-white/70 dark:bg-slate-900/70 rounded-2xl p-4 text-center text-xs text-slate-400 font-semibold border border-white/60 dark:border-slate-800">Сервісів ще немає. Натисни «Додати сервіс».</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ service, idx }) => {
+        const isHidden = Boolean(service.hidden);
+        const icon = service.icon || '🔗';
+        const title = service.title || service.name || 'Сервіс';
+        const url = service.url || service.link || '#';
+        const desc = service.desc || service.description || '';
+
+        const adminControls = canEdit ? `
+          <div class="flex items-center gap-1 mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+            <button type="button" onclick="toggleServiceHidden(${idx})" class="flex-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="${isHidden ? 'Показати' : 'Приховати'}">${isHidden ? '👁️' : '🙈'}</button>
+            <button type="button" onclick="editService(${idx})" class="flex-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="Редагувати">✏️</button>
+            <button type="button" onclick="deleteService(${idx})" class="flex-1 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 text-rose-600 text-xs cursor-pointer" title="Видалити">🗑️</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="group bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-2xl p-3 flex flex-col justify-between transition-all hover:-translate-y-0.5 ${isHidden ? 'opacity-60' : ''}">
+            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                ${escapeHtml(icon)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-extrabold truncate text-slate-900 dark:text-white flex items-center gap-1">
+                  <span class="truncate">${escapeHtml(title)}</span>
+                  ${isHidden ? `<span class="text-[10px]" title="Приховано">🙈</span>` : ''}
+                </div>
+                ${desc ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(desc)}</div>` : `<div class="text-[10px] accent-text font-semibold truncate">Відкрити ↗</div>`}
+              </div>
+            </a>
+            ${adminControls}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openServiceModal() {
+      if (!hasAdminRights()) return;
+      document.getElementById('service-modal-title').textContent = 'Додати сервіс';
+      document.getElementById('service-edit-index').value = '';
+      document.getElementById('service-icon').value = '🔗';
+      document.getElementById('service-title').value = '';
+      document.getElementById('service-desc').value = '';
+      document.getElementById('service-url').value = '';
+      document.getElementById('service-hidden').checked = false;
+      document.getElementById('service-modal').classList.remove('hidden');
+    }
+
+    function editService(idx) {
+      if (!hasAdminRights()) return;
+      const s = servicesData[idx];
+      if (!s) return;
+      document.getElementById('service-modal-title').textContent = 'Редагувати сервіс';
+      document.getElementById('service-edit-index').value = idx;
+      document.getElementById('service-icon').value = s.icon || '🔗';
+      document.getElementById('service-title').value = s.title || s.name || '';
+      document.getElementById('service-desc').value = s.desc || s.description || '';
+      document.getElementById('service-url').value = s.url || s.link || '';
+      document.getElementById('service-hidden').checked = Boolean(s.hidden);
+      document.getElementById('service-modal').classList.remove('hidden');
+    }
+
+    function closeServiceModal() {
+      document.getElementById('service-modal').classList.add('hidden');
+    }
+
+    function toggleServiceHidden(idx) {
+      if (!hasAdminRights() || !servicesData[idx]) return;
+      servicesData[idx].hidden = !servicesData[idx].hidden;
+      renderServices();
+      saveCloudData();
+      showToast(servicesData[idx].hidden ? 'Сервіс приховано' : 'Сервіс відкрито для всіх');
+    }
+
+    function deleteService(idx) {
+      if (!hasAdminRights()) return;
+      const s = servicesData[idx];
+      if (!s) return;
+      const title = s.title || s.name || 'цей сервіс';
+      confirmCallback = async () => {
+        servicesData.splice(idx, 1);
+        renderServices();
+        await saveCloudData();
+        showToast('Сервіс видалено');
+      };
+      document.getElementById('confirm-text').textContent = `Видалити сервіс «${title}»?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('service-form').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!hasAdminRights()) return;
+      const idx = document.getElementById('service-edit-index').value;
+      const obj = {
+        icon: document.getElementById('service-icon').value.trim() || '🔗',
+        title: document.getElementById('service-title').value.trim(),
+        desc: document.getElementById('service-desc').value.trim(),
+        url: document.getElementById('service-url').value.trim(),
+        hidden: document.getElementById('service-hidden').checked
+      };
+      if (idx !== '') servicesData[Number(idx)] = obj;
+      else servicesData.push(obj);
+      closeServiceModal();
+      renderServices();
+      await saveCloudData();
+      showToast('Сервіс збережено');
+    };
 
     function renderDateAndWeek() {
       const now = new Date();
