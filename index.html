@@ -275,8 +275,7 @@
             <button id="open-news-btn" type="button" onclick="openNewsModal()" class="shrink-0 relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="newspaper" class="w-3.5 h-3.5 accent-text"></i>
               <span>Новини</span>
-              <span id="news-unread-dot" class="hidden w-2 h-2 rounded-full bg-rose-500 live-dot"></span>
-              <span id="news-count-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold accent-solid text-white">0</span>
+              <span id="news-count-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">0</span>
             </button>
 
             <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
@@ -986,7 +985,7 @@
     }
 
     // =========================================================
-    // НОВИНИ (portalNews + кеш реакцій)
+    // НОВИНИ (portalNews + кеш реакцій + кружечок непрочитаних)
     // =========================================================
     function saveNewsCache() {
       try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(newsData)); } catch (_) {}
@@ -1023,19 +1022,22 @@
 
     function updateNewsBadge() {
       const badge = document.getElementById('news-count-badge');
-      const dot = document.getElementById('news-unread-dot');
-      if (!badge || !dot) return;
-      const items = Object.values(newsData || {}).filter(n => n && typeof n === 'object');
-      const count = items.length;
-      if (count > 0) {
-        badge.textContent = count;
+      if (!badge) return;
+      const lastSeen = Number(localStorage.getItem(NEWS_SEEN_KEY) || 0);
+      const items = Object.values(newsData || {}).filter(n => n && typeof n === 'object' && n.title);
+
+      const unreadCount = items.filter(n => {
+        const isNew = (n.createdAt || 0) > lastSeen;
+        const reacted = n.reactions && n.reactions[VISITOR_ID];
+        return isNew && !reacted;
+      }).length;
+
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
         badge.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
       }
-      const lastSeen = Number(localStorage.getItem(NEWS_SEEN_KEY) || 0);
-      const hasUnread = items.some(n => (n.createdAt || 0) > lastSeen);
-      dot.classList.toggle('hidden', !hasUnread);
     }
 
     function openNewsModal() {
@@ -1202,6 +1204,7 @@
       else delete newsData[postId].reactions[VISITOR_ID];
 
       saveNewsCache();
+      updateNewsBadge();
       renderNewsFeed();
 
       try {
