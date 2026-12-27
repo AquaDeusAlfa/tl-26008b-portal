@@ -212,6 +212,13 @@
     }
     .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
 
+    @keyframes likePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .like-pop { animation: likePop 0.28s ease; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -228,7 +235,7 @@
   <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
     <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-sm font-semibold shadow-xl backdrop-blur-md">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
       <span id="toast-message">Посилання скопійовано!</span>
@@ -372,6 +379,13 @@
               <span id="week-badge-header">Чисельник</span>
             </div>
 
+            <!-- НОВА КНОПКА: НОВИНИ -->
+            <button id="open-news-btn" type="button" onclick="openNewsModal()" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
+              <i data-lucide="newspaper" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Новини</span>
+              <span id="news-count-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold accent-solid text-white">0</span>
+            </button>
+
             <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="palette" class="w-4 h-4"></i>
             </button>
@@ -478,6 +492,90 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- MODAL: СТРІЧКА НОВИН (повноекранне зручне вікно)          -->
+  <!-- ========================================================= -->
+  <div id="news-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden z-[65] flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-white shrink-0">
+            <i data-lucide="newspaper" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-extrabold leading-tight truncate">Новини групи ТЛ-26008Б</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Оголошення, фото та відео для студентів</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="add-news-btn" type="button" onclick="checkAdminAndDo(openNewsEditorModal)" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Опублікувати</span>
+          </button>
+          <button type="button" onclick="closeNewsModal()" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Закрити">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed Content -->
+      <div id="news-feed-list" class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: СТВОРЕННЯ / РЕДАГУВАННЯ НОВИНИ (ТІЛЬКИ АДМІН)      -->
+  <!-- ========================================================= -->
+  <div id="news-editor-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[75] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="news-editor-title" class="text-lg font-extrabold">Новий пост</h3>
+        <button type="button" onclick="closeNewsEditorModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
+      </div>
+      <form id="news-form" class="space-y-3.5">
+        <input type="hidden" id="news-edit-id">
+        <input type="text" id="news-title" placeholder="Заголовок новини" required class="w-full text-sm font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <textarea id="news-content" rows="4" placeholder="Текст новини, посилання, деталі..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 resize-y"></textarea>
+
+        <!-- Фото -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold flex items-center gap-1.5">🖼️ Фото (файл або посилання)</span>
+            <button type="button" id="news-image-clear" onclick="clearNewsImage()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Очистити</button>
+          </div>
+          <input type="file" id="news-image-input" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
+          <input type="url" id="news-image-url" placeholder="Або встав посилання на картинку https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+          <img id="news-image-preview" alt="Прев'ю фото" class="hidden w-full max-h-48 object-cover rounded-2xl border border-slate-200 dark:border-slate-700" />
+          <input type="hidden" id="news-image-data">
+        </div>
+
+        <!-- Відео -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold flex items-center gap-1.5">🎬 Відео (YouTube, URL або невеликий файл)</span>
+            <button type="button" id="news-video-clear" onclick="clearNewsVideo()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Очистити</button>
+          </div>
+          <input type="url" id="news-video-url" placeholder="Посилання на YouTube або пряме .mp4" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+          <input type="file" id="news-video-input" accept="video/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">Для великих відео краще вставляти посилання на YouTube (або завантажувати файли до ~2 МБ).</p>
+          <video id="news-video-preview" controls class="hidden w-full max-h-48 rounded-2xl bg-black"></video>
+          <input type="hidden" id="news-video-data">
+        </div>
+
+        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+          <input type="checkbox" id="news-pinned" class="rounded accent-rose-600 w-4 h-4">
+          <span class="text-xs font-bold">📌 Закріпити новину вгорі стрічки</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewsEditorModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Опублікувати</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Add / Edit Service -->
   <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
@@ -526,13 +624,13 @@
   </div>
 
   <!-- MODAL: Admin Login -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[70] flex items-center justify-center p-4">
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[80] flex items-center justify-center p-4">
     <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <button type="button" onclick="closeAuthModal()" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
       <div class="text-center mb-5 pt-2">
         <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
         <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад відкритий всім.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад і новини відкриті всім.</p>
       </div>
       <form id="login-form" class="space-y-3">
         <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
@@ -693,7 +791,7 @@
   </div>
 
   <!-- MODAL: Confirm -->
-  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[80] flex items-center justify-center p-4">
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[90] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <h3 class="text-lg font-extrabold mb-2">🗑️ Підтвердження</h3>
       <p id="confirm-text" class="text-xs text-slate-500 dark:text-slate-400 mb-5">Видалити цей елемент?</p>
@@ -707,6 +805,7 @@
   <script>
     const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
     const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
+    const VISITOR_ID_KEY = "tl26008_visitor_id_v1";
     const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
     const LESSON_DURATION_MINUTES = 80;
 
@@ -714,6 +813,17 @@
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
     if (tgWebApp) { try { tgWebApp.ready(); tgWebApp.expand(); } catch (_) {} }
     if (tgUser?.id) document.getElementById('tg-badge')?.classList.remove('hidden');
+
+    function getVisitorId() {
+      if (tgUser?.id) return `tg_${tgUser.id}`;
+      let vid = localStorage.getItem(VISITOR_ID_KEY);
+      if (!vid) {
+        vid = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem(VISITOR_ID_KEY, vid);
+      }
+      return vid;
+    }
+    const VISITOR_ID = getVisitorId();
 
     const SEASON_META = {
       winter: { label: "❄️ Зима", badge: "🎄" },
@@ -942,6 +1052,8 @@
     let storedWeekId = '';
     let cloudLoaded = false;
 
+    let newsData = {}; // { id: { id, title, content, image, video, pinned, createdAt, author, likes: { visitorId: true } } }
+
     let currentUser = null;
     let pendingAction = null;
     let confirmCallback = null;
@@ -991,11 +1103,13 @@
       document.getElementById('logout-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('add-news-btn').classList.toggle('hidden', !isAdmin);
       if (isAdmin && !document.getElementById('admin-modal').classList.contains('hidden')) {
         renderAdminTeachersList();
       }
       renderServices();
       renderSchedule();
+      renderNewsFeed();
     }
 
     function checkAdminAndDo(cb) { if (!hasAdminRights()) { pendingAction = cb; openAuthModal(); return; } cb(); }
@@ -1104,6 +1218,404 @@
           })
         });
       } catch (_) { showToast('Помилка збереження в Firebase'); }
+    }
+
+    // =========================================================
+    // НОВИНИ (portalNews в Firebase)
+    // =========================================================
+    async function loadNewsData() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/portalNews.json?_=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        newsData = (data && typeof data === 'object') ? data : {};
+      } catch (_) {}
+      updateNewsBadge();
+      renderNewsFeed();
+    }
+
+    function updateNewsBadge() {
+      const badge = document.getElementById('news-count-badge');
+      if (!badge) return;
+      const count = Object.keys(newsData || {}).length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openNewsModal() {
+      document.getElementById('news-modal').classList.remove('hidden');
+      loadNewsData();
+      lucide.createIcons();
+    }
+
+    function closeNewsModal() {
+      document.getElementById('news-modal').classList.add('hidden');
+    }
+
+    function extractYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    function formatNewsDate(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      return d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }) +
+             ' о ' + d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function linkifyText(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline accent-text font-semibold break-all">$1</a>');
+    }
+
+    function renderNewsFeed() {
+      const box = document.getElementById('news-feed-list');
+      if (!box) return;
+      const canEdit = hasAdminRights();
+
+      const items = Object.entries(newsData || {})
+        .filter(([, n]) => n && typeof n === 'object')
+        .map(([id, n]) => ({ id, ...n }))
+        .sort((a, b) => {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+      if (!items.length) {
+        box.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-4xl mb-2">📰</div>
+            <h4 class="font-extrabold text-base">Новин поки немає</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              ${canEdit ? 'Натисни «Опублікувати» вгорі, щоб додати перший пост із фото чи відео!' : 'Слідкуй за оновленнями від старости групи.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = items.map((post) => {
+        const likesObj = (post.likes && typeof post.likes === 'object') ? post.likes : {};
+        const likesCount = Object.keys(likesObj).length;
+        const isLiked = Boolean(likesObj[VISITOR_ID]);
+
+        const mediaParts = [];
+        if (post.image) {
+          mediaParts.push(`
+            <div class="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700/70 bg-slate-100 dark:bg-slate-800">
+              <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full max-h-96 object-cover" />
+            </div>
+          `);
+        }
+        if (post.video) {
+          const ytEmbed = extractYouTubeEmbedUrl(post.video);
+          if (ytEmbed) {
+            mediaParts.push(`
+              <div class="rounded-2xl overflow-hidden aspect-video bg-black border border-slate-200/70 dark:border-slate-700/70">
+                <iframe src="${escapeHtml(ytEmbed)}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+              </div>
+            `);
+          } else {
+            mediaParts.push(`
+              <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-700/70">
+                <video src="${escapeHtml(post.video)}" controls preload="metadata" class="w-full max-h-96"></video>
+              </div>
+            `);
+          }
+        }
+
+        const adminBtns = canEdit ? `
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="toggleNewsPin('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="${post.pinned ? 'Відкріпити' : 'Закріпити'}">📌</button>
+            <button type="button" onclick="editNewsPost('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="Редагувати">✏️</button>
+            <button type="button" onclick="deleteNewsPost('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 text-rose-600 text-xs cursor-pointer" title="Видалити">🗑️</button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 rounded-3xl p-4 sm:p-5 space-y-3 animate-card">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  ${post.pinned ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">📌 Закріплено</span>` : ''}
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(formatNewsDate(post.createdAt))}</span>
+                </div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(post.title)}</h4>
+              </div>
+              ${adminBtns}
+            </div>
+
+            <div class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${linkifyText(post.content)}</div>
+
+            ${mediaParts.join('')}
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+              <button type="button" onclick="toggleNewsLike('${escapeJs(post.id)}', this)" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer ${isLiked ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-slate-200/70 dark:border-slate-700'}">
+                <span class="text-sm leading-none">${isLiked ? '❤️' : '🤍'}</span>
+                <span>${likesCount}</span>
+              </button>
+              <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(post.author || 'Адміністратор')}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function toggleNewsLike(postId, btnEl) {
+      if (!newsData[postId]) return;
+      if (!newsData[postId].likes || typeof newsData[postId].likes !== 'object') {
+        newsData[postId].likes = {};
+      }
+      const alreadyLiked = Boolean(newsData[postId].likes[VISITOR_ID]);
+      if (btnEl) {
+        btnEl.classList.add('like-pop');
+        setTimeout(() => btnEl.classList.remove('like-pop'), 300);
+      }
+
+      if (alreadyLiked) {
+        delete newsData[postId].likes[VISITOR_ID];
+        renderNewsFeed();
+        try {
+          await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/likes/${encodeURIComponent(VISITOR_ID)}.json`, {
+            method: 'DELETE'
+          });
+        } catch (_) {}
+      } else {
+        newsData[postId].likes[VISITOR_ID] = true;
+        renderNewsFeed();
+        try {
+          await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/likes/${encodeURIComponent(VISITOR_ID)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: 'true'
+          });
+        } catch (_) {}
+      }
+    }
+
+    function openNewsEditorModal() {
+      if (!hasAdminRights()) return;
+      document.getElementById('news-editor-title').textContent = 'Новий пост';
+      document.getElementById('news-edit-id').value = '';
+      document.getElementById('news-title').value = '';
+      document.getElementById('news-content').value = '';
+      document.getElementById('news-pinned').checked = false;
+      clearNewsImage();
+      clearNewsVideo();
+      document.getElementById('news-editor-modal').classList.remove('hidden');
+    }
+
+    function editNewsPost(postId) {
+      if (!hasAdminRights() || !newsData[postId]) return;
+      const p = newsData[postId];
+      document.getElementById('news-editor-title').textContent = 'Редагувати новину';
+      document.getElementById('news-edit-id').value = postId;
+      document.getElementById('news-title').value = p.title || '';
+      document.getElementById('news-content').value = p.content || '';
+      document.getElementById('news-pinned').checked = Boolean(p.pinned);
+
+      clearNewsImage();
+      if (p.image) {
+        if (p.image.startsWith('data:')) {
+          document.getElementById('news-image-data').value = p.image;
+        } else {
+          document.getElementById('news-image-url').value = p.image;
+        }
+        updateNewsImagePreview(p.image);
+      }
+
+      clearNewsVideo();
+      if (p.video) {
+        if (p.video.startsWith('data:')) {
+          document.getElementById('news-video-data').value = p.video;
+          const vPrev = document.getElementById('news-video-preview');
+          vPrev.src = p.video;
+          vPrev.classList.remove('hidden');
+          document.getElementById('news-video-clear').classList.remove('hidden');
+        } else {
+          document.getElementById('news-video-url').value = p.video;
+          document.getElementById('news-video-clear').classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('news-editor-modal').classList.remove('hidden');
+    }
+
+    function closeNewsEditorModal() {
+      document.getElementById('news-editor-modal').classList.add('hidden');
+    }
+
+    function updateNewsImagePreview(src) {
+      const preview = document.getElementById('news-image-preview');
+      const clearBtn = document.getElementById('news-image-clear');
+      if (src) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function clearNewsImage() {
+      document.getElementById('news-image-input').value = '';
+      document.getElementById('news-image-url').value = '';
+      document.getElementById('news-image-data').value = '';
+      updateNewsImagePreview('');
+    }
+
+    function clearNewsVideo() {
+      document.getElementById('news-video-input').value = '';
+      document.getElementById('news-video-url').value = '';
+      document.getElementById('news-video-data').value = '';
+      const vPrev = document.getElementById('news-video-preview');
+      vPrev.src = '';
+      vPrev.classList.add('hidden');
+      document.getElementById('news-video-clear').classList.add('hidden');
+    }
+
+    document.getElementById('news-image-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 960;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+            else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('news-image-data').value = compressed;
+          document.getElementById('news-image-url').value = '';
+          updateNewsImagePreview(compressed);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('news-image-url').addEventListener('input', (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        document.getElementById('news-image-data').value = '';
+        updateNewsImagePreview(url);
+      } else if (!document.getElementById('news-image-data').value) {
+        updateNewsImagePreview('');
+      }
+    });
+
+    document.getElementById('news-video-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 2.2 * 1024 * 1024) {
+        showToast('Відео завелике (>2 МБ). Краще встав посилання на YouTube!');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('news-video-data').value = ev.target.result;
+        document.getElementById('news-video-url').value = '';
+        const vPrev = document.getElementById('news-video-preview');
+        vPrev.src = ev.target.result;
+        vPrev.classList.remove('hidden');
+        document.getElementById('news-video-clear').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('news-video-url').addEventListener('input', (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        document.getElementById('news-video-data').value = '';
+        document.getElementById('news-video-clear').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('news-form').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!hasAdminRights()) return;
+
+      const editId = document.getElementById('news-edit-id').value;
+      const postId = editId || ('n_' + Date.now());
+      const existing = newsData[postId] || {};
+
+      const image = document.getElementById('news-image-data').value || document.getElementById('news-image-url').value.trim();
+      const video = document.getElementById('news-video-data').value || document.getElementById('news-video-url').value.trim();
+
+      const postObj = {
+        id: postId,
+        title: document.getElementById('news-title').value.trim(),
+        content: document.getElementById('news-content').value.trim(),
+        image: image || '',
+        video: video || '',
+        pinned: document.getElementById('news-pinned').checked,
+        createdAt: existing.createdAt || Date.now(),
+        author: existing.author || (currentUser?.firstname || currentUser?.nickname || 'Адміністратор'),
+        likes: existing.likes || {}
+      };
+
+      newsData[postId] = postObj;
+      closeNewsEditorModal();
+      updateNewsBadge();
+      renderNewsFeed();
+
+      try {
+        await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(postObj)
+        });
+        showToast(editId ? 'Новину оновлено ✅' : 'Новину опубліковано! 📰');
+      } catch (_) {
+        showToast('Помилка збереження новини');
+      }
+    };
+
+    async function toggleNewsPin(postId) {
+      if (!hasAdminRights() || !newsData[postId]) return;
+      const newVal = !newsData[postId].pinned;
+      newsData[postId].pinned = newVal;
+      renderNewsFeed();
+      try {
+        await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/pinned.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newVal)
+        });
+        showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено');
+      } catch (_) {}
+    }
+
+    function deleteNewsPost(postId) {
+      if (!hasAdminRights() || !newsData[postId]) return;
+      const title = newsData[postId].title || 'цю новину';
+      confirmCallback = async () => {
+        delete newsData[postId];
+        updateNewsBadge();
+        renderNewsFeed();
+        try {
+          await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE' });
+          showToast('Новину видалено');
+        } catch (_) {}
+      };
+      document.getElementById('confirm-text').textContent = `Видалити новину «${title}»?`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
     // --- ШВИДКІ СЕРВІСИ ---
@@ -1628,6 +2140,7 @@
       applySeasonUI();
       restoreAdminSession();
       loadCloudData();
+      loadNewsData();
       lucide.createIcons();
       setInterval(() => {
         renderDateAndWeek();
@@ -1637,6 +2150,7 @@
         renderSchedule();
       }, 30000);
       setInterval(loadCloudData, 60000);
+      setInterval(loadNewsData, 60000);
     });
   </script>
 </body>
