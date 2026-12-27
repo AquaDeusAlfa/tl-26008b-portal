@@ -506,19 +506,6 @@
       </div>
 
       <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h4 class="text-xs font-extrabold">👩‍🏫 Керування викладачами (тільки адмін)</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Приховані викладачі видно лише тобі.</p>
-          </div>
-          <button type="button" onclick="openTeacherModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white cursor-pointer">
-            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Додати викладача
-          </button>
-        </div>
-        <div id="admin-teachers-list" class="space-y-2"></div>
-      </div>
-
-      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
         <div class="flex justify-between items-center">
           <h4 class="text-xs font-extrabold">📅 Тип тижня (Чисельник / Знаменник)</h4>
           <span id="admin-week-mode-label" class="text-[11px] font-bold accent-text">Авто</span>
@@ -555,32 +542,6 @@
       <div class="flex justify-end">
         <button type="button" onclick="closeAdminPanel()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Teacher -->
-  <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
-      <h3 id="teacher-modal-title" class="text-lg font-extrabold mb-4">Додати викладача</h3>
-      <form id="teacher-form" class="space-y-3">
-        <input type="hidden" id="teacher-edit-index">
-        <div class="grid grid-cols-3 gap-2">
-          <input type="text" id="teacher-lastname" placeholder="Прізвище" required class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <input type="text" id="teacher-firstname" placeholder="Ім'я" class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <input type="text" id="teacher-middlename" placeholder="По батькові" class="w-full text-sm px-3 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        </div>
-        <input type="text" id="teacher-position" placeholder="Посада / звання" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="text" id="teacher-department" placeholder="Кафедра / аудиторія" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="text" id="teacher-subjects" placeholder="Дисципліни (через кому)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
-          <input type="checkbox" id="teacher-hidden" class="rounded accent-rose-600 w-4 h-4">
-          <span class="text-xs font-bold">🙈 Приховати викладача</span>
-        </label>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeTeacherModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
-          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -874,7 +835,6 @@
     if (currentDay === 0 || currentDay === 6) currentDay = 1;
     let scheduleData = {};
     let servicesData = [];
-    let teachersData = [];
     let attendanceData = {};
     let storedWeekId = '';
     let cloudLoaded = false;
@@ -930,9 +890,6 @@
       document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-news-btn').classList.toggle('hidden', !isAdmin);
-      if (isAdmin && !document.getElementById('admin-modal').classList.contains('hidden')) {
-        renderAdminTeachersList();
-      }
       renderServices();
       renderSchedule();
       renderNewsFeed();
@@ -947,7 +904,6 @@
       if (!hasAdminRights()) return;
       document.getElementById('admin-modal').classList.remove('hidden');
       loadAdminsList();
-      renderAdminTeachersList();
       renderDateAndWeek();
       lucide.createIcons();
     }
@@ -998,7 +954,6 @@
         if (data && typeof data === 'object') {
           scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
           servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : (data.services ? Object.values(data.services).filter(Boolean) : []);
-          teachersData = Array.isArray(data.teachers) ? data.teachers.filter(Boolean) : (data.teachers ? Object.values(data.teachers).filter(Boolean) : []);
           if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') weekMode = data.weekMode;
           invertAutoWeek = Boolean(data.invertAutoWeek);
           if (data.siteSeason && SEASON_META[data.siteSeason]) currentSeason = data.siteSeason;
@@ -1013,7 +968,6 @@
       }
       cloudLoaded = true;
       applySeasonUI();
-      if (hasAdminRights()) renderAdminTeachersList();
     }
 
     async function saveCloudData() {
@@ -1023,7 +977,7 @@
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            schedule: scheduleData, services: servicesData, teachers: teachersData,
+            schedule: scheduleData, services: servicesData,
             siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId
           })
         });
@@ -1644,27 +1598,6 @@
       }).join('');
       lucide.createIcons();
     }
-
-    function renderAdminTeachersList() {
-      const box = document.getElementById('admin-teachers-list');
-      if (!box || !hasAdminRights()) return;
-      if (!teachersData.length) { box.innerHTML = `<div class="text-xs text-slate-400 text-center py-3">Викладачів ще немає.</div>`; return; }
-      box.innerHTML = teachersData.map((t, idx) => {
-        const fullName = `${t.lastname || ''} ${t.firstname || ''} ${t.middlename || ''}`.trim() || 'Без імені';
-        return `<div class="flex items-start justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70"><div class="min-w-0"><div class="text-xs font-extrabold">${escapeHtml(fullName)}</div><div class="text-[11px] text-slate-500">${escapeHtml(t.position || '')}</div></div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editTeacher(${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">✏️</button><button type="button" onclick="deleteTeacher(${idx})" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer">🗑️</button></div></div>`;
-      }).join('');
-    }
-    function openTeacherModal() { if (!hasAdminRights()) return; document.getElementById('teacher-edit-index').value = ''; ['teacher-lastname','teacher-firstname','teacher-middlename','teacher-position','teacher-department','teacher-subjects'].forEach(id => document.getElementById(id).value = ''); document.getElementById('teacher-modal').classList.remove('hidden'); }
-    function editTeacher(idx) { if (!hasAdminRights() || !teachersData[idx]) return; const t = teachersData[idx]; document.getElementById('teacher-edit-index').value = idx; document.getElementById('teacher-lastname').value = t.lastname || ''; document.getElementById('teacher-firstname').value = t.firstname || ''; document.getElementById('teacher-middlename').value = t.middlename || ''; document.getElementById('teacher-position').value = t.position || ''; document.getElementById('teacher-department').value = t.department || ''; document.getElementById('teacher-subjects').value = (t.subjects || []).join(', '); document.getElementById('teacher-modal').classList.remove('hidden'); }
-    function closeTeacherModal() { document.getElementById('teacher-modal').classList.add('hidden'); }
-    function deleteTeacher(idx) { if (!hasAdminRights() || !teachersData[idx]) return; confirmCallback = async () => { teachersData.splice(idx, 1); renderAdminTeachersList(); await saveCloudData(); }; document.getElementById('confirm-text').textContent = 'Видалити викладача?'; document.getElementById('confirm-modal').classList.remove('hidden'); }
-    document.getElementById('teacher-form').onsubmit = async (e) => {
-      e.preventDefault(); if (!hasAdminRights()) return;
-      const idx = document.getElementById('teacher-edit-index').value;
-      const obj = { lastname: document.getElementById('teacher-lastname').value.trim(), firstname: document.getElementById('teacher-firstname').value.trim(), middlename: document.getElementById('teacher-middlename').value.trim(), position: document.getElementById('teacher-position').value.trim(), department: document.getElementById('teacher-department').value.trim(), subjects: document.getElementById('teacher-subjects').value.split(',').map(s => s.trim()).filter(Boolean), hidden: document.getElementById('teacher-hidden').checked };
-      if (idx !== '') teachersData[Number(idx)] = obj; else teachersData.push(obj);
-      closeTeacherModal(); renderAdminTeachersList(); await saveCloudData(); showToast('Викладача збережено');
-    };
 
     function updateLessonImagePreview(dataUrl) {
       const preview = document.getElementById('lesson-image-preview');
