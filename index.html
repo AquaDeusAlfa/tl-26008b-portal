@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app https:;" />
   <title>ТЛ-26008Б • Навчальний портал НУБіП України</title>
 
-  <!-- Telegram Web App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
-          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'] },
           boxShadow: {
             glass: '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
             'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.35)',
@@ -27,194 +24,49 @@
       }
     }
   </script>
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    :root,
-    body.season-normal {
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --accent-soft-dark: rgba(99, 102, 241, 0.18);
-      --accent-text: #4338ca;
-      --accent-text-dark: #a5b4fc;
-      --accent-grad-from: #4f46e5;
-      --accent-grad-to: #7c3aed;
-      --accent-glow: rgba(99, 102, 241, 0.35);
-      --blob-1: #818cf8;
-      --blob-2: #34d399;
-      --blob-3: #fbbf24;
-    }
-
-    body.season-winter {
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --accent-soft: #fff1f2;
-      --accent-soft-dark: rgba(244, 63, 94, 0.18);
-      --accent-text: #be123c;
-      --accent-text-dark: #fda4af;
-      --accent-grad-from: #dc2626;
-      --accent-grad-to: #059669;
-      --accent-glow: rgba(225, 29, 72, 0.32);
-      --blob-1: #f87171;
-      --blob-2: #34d399;
-      --blob-3: #60a5fa;
-    }
-
-    body.season-spring {
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: #ecfdf5;
-      --accent-soft-dark: rgba(16, 185, 129, 0.18);
-      --accent-text: #047857;
-      --accent-text-dark: #6ee7b7;
-      --accent-grad-from: #10b981;
-      --accent-grad-to: #ec4899;
-      --accent-glow: rgba(16, 185, 129, 0.32);
-      --blob-1: #34d399;
-      --blob-2: #f472b6;
-      --blob-3: #a7f3d0;
-    }
-
-    body.season-summer {
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: #f0f9ff;
-      --accent-soft-dark: rgba(14, 165, 233, 0.18);
-      --accent-text: #0369a1;
-      --accent-text-dark: #7dd3fc;
-      --accent-grad-from: #0284c7;
-      --accent-grad-to: #f59e0b;
-      --accent-glow: rgba(14, 165, 233, 0.32);
-      --blob-1: #38bdf8;
-      --blob-2: #fbbf24;
-      --blob-3: #2dd4bf;
-    }
-
-    body.season-autumn {
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --accent-soft: #fff7ed;
-      --accent-soft-dark: rgba(234, 88, 12, 0.18);
-      --accent-text: #c2410c;
-      --accent-text-dark: #fdba74;
-      --accent-grad-from: #ea580c;
-      --accent-grad-to: #b45309;
-      --accent-glow: rgba(234, 88, 12, 0.32);
-      --blob-1: #fb923c;
-      --blob-2: #fbbf24;
-      --blob-3: #b45309;
-    }
-
-    .accent-bg { background: linear-gradient(135deg, var(--accent-grad-from), var(--accent-grad-to)); }
-    .accent-solid { background-color: var(--accent); }
-    .accent-solid:hover { background-color: var(--accent-hover); }
-    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-text); }
-    .dark .accent-soft-bg { background-color: var(--accent-soft-dark); color: var(--accent-text-dark); }
-    .accent-text { color: var(--accent-text); }
-    .dark .accent-text { color: var(--accent-text-dark); }
-    .accent-border { border-color: var(--accent); }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(85px);
-      z-index: -1;
-      opacity: 0.42;
-      pointer-events: none;
-      transition: background 0.5s ease, opacity 0.4s ease;
-    }
-    .dark .blob { opacity: 0.20; }
-    .blob-1 { background: var(--blob-1); }
-    .blob-2 { background: var(--blob-2); }
-    .blob-3 { background: var(--blob-3); }
-
-    .falling-layer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
+    :root, body.season-normal { --accent:#4f46e5; --accent-hover:#4338ca; --accent-soft:#eef2ff; --accent-soft-dark:rgba(99,102,241,0.18); --accent-text:#4338ca; --accent-text-dark:#a5b4fc; --accent-grad-from:#4f46e5; --accent-grad-to:#7c3aed; --accent-glow:rgba(99,102,241,0.35); --blob-1:#818cf8; --blob-2:#34d399; --blob-3:#fbbf24; }
+    body.season-winter { --accent:#e11d48; --accent-hover:#be123c; --accent-soft:#fff1f2; --accent-soft-dark:rgba(244,63,94,0.18); --accent-text:#be123c; --accent-text-dark:#fda4af; --accent-grad-from:#dc2626; --accent-grad-to:#059669; --accent-glow:rgba(225,29,72,0.32); --blob-1:#f87171; --blob-2:#34d399; --blob-3:#60a5fa; }
+    body.season-spring { --accent:#059669; --accent-hover:#047857; --accent-soft:#ecfdf5; --accent-soft-dark:rgba(16,185,129,0.18); --accent-text:#047857; --accent-text-dark:#6ee7b7; --accent-grad-from:#10b981; --accent-grad-to:#ec4899; --accent-glow:rgba(16,185,129,0.32); --blob-1:#34d399; --blob-2:#f472b6; --blob-3:#a7f3d0; }
+    body.season-summer { --accent:#0284c7; --accent-hover:#0369a1; --accent-soft:#f0f9ff; --accent-soft-dark:rgba(14,165,233,0.18); --accent-text:#0369a1; --accent-text-dark:#7dd3fc; --accent-grad-from:#0284c7; --accent-grad-to:#f59e0b; --accent-glow:rgba(14,165,233,0.32); --blob-1:#38bdf8; --blob-2:#fbbf24; --blob-3:#2dd4bf; }
+    body.season-autumn { --accent:#ea580c; --accent-hover:#c2410c; --accent-soft:#fff7ed; --accent-soft-dark:rgba(234,88,12,0.18); --accent-text:#c2410c; --accent-text-dark:#fdba74; --accent-grad-from:#ea580c; --accent-grad-to:#b45309; --accent-glow:rgba(234,88,12,0.32); --blob-1:#fb923c; --blob-2:#fbbf24; --blob-3:#b45309; }
+    .accent-bg{background:linear-gradient(135deg,var(--accent-grad-from),var(--accent-grad-to))}
+    .accent-solid{background-color:var(--accent)}.accent-solid:hover{background-color:var(--accent-hover)}
+    .accent-soft-bg{background-color:var(--accent-soft);color:var(--accent-text)}.dark .accent-soft-bg{background-color:var(--accent-soft-dark);color:var(--accent-text-dark)}
+    .accent-text{color:var(--accent-text)}.dark .accent-text{color:var(--accent-text-dark)}.accent-border{border-color:var(--accent)}
+    .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .blob{position:fixed;border-radius:50%;filter:blur(85px);z-index:-1;opacity:.42;pointer-events:none;transition:background .5s ease,opacity .4s ease}
+    .dark .blob{opacity:.2}.blob-1{background:var(--blob-1)}.blob-2{background:var(--blob-2)}.blob-3{background:var(--blob-3)}
+    .falling-layer{display:none;position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
     body.particles-active.season-winter .falling-layer.winter-snow,
     body.particles-active.season-spring .falling-layer.spring-leaves,
-    body.particles-active.season-autumn .falling-layer.autumn-leaves {
-      display: block;
-    }
-    .falling-item {
-      position: absolute;
-      top: -28px;
-      user-select: none;
-      animation: seasonalFall linear infinite;
-      opacity: 0.72;
-    }
-    @keyframes seasonalFall {
-      0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
-      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
-      100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
-    }
-
-    .garland-wrap {
-      display: none;
-      width: 100%;
-      height: 20px;
-      overflow: hidden;
-      pointer-events: none;
-      position: relative;
-    }
-    body.season-winter .garland-wrap { display: block; }
-
-    .garland-halo { animation: haloPulse 1.6s ease-in-out infinite; opacity: 0.65; }
-    .garland-lamp { animation: lampBlink 1.6s ease-in-out infinite; }
-    .phase-2 { animation-delay: -0.32s; }
-    .phase-3 { animation-delay: -0.64s; }
-    .phase-4 { animation-delay: -0.96s; }
-    .phase-5 { animation-delay: -1.28s; }
-
-    @keyframes haloPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.12; } }
-    @keyframes lampBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    @keyframes livePulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.65; } }
-    .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
-
-    @keyframes heartSelect {
-      0% { transform: scale(0.8); }
-      45% { transform: scale(1.38) rotate(-8deg); }
-      75% { transform: scale(0.95) rotate(5deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-    .heart-select { animation: heartSelect 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    .hidden { display: none !important; }
+    body.particles-active.season-autumn .falling-layer.autumn-leaves{display:block}
+    .falling-item{position:absolute;top:-28px;user-select:none;animation:seasonalFall linear infinite;opacity:.72}
+    @keyframes seasonalFall{0%{transform:translateY(-28px) translateX(0) rotate(0)}50%{transform:translateY(50vh) translateX(18px) rotate(180deg)}100%{transform:translateY(106vh) translateX(-18px) rotate(360deg)}}
+    .garland-wrap{display:none;width:100%;height:20px;overflow:hidden;pointer-events:none;position:relative}
+    body.season-winter .garland-wrap{display:block}
+    .garland-halo{animation:haloPulse 1.6s ease-in-out infinite;opacity:.65}.garland-lamp{animation:lampBlink 1.6s ease-in-out infinite}
+    .phase-2{animation-delay:-.32s}.phase-3{animation-delay:-.64s}.phase-4{animation-delay:-.96s}.phase-5{animation-delay:-1.28s}
+    @keyframes haloPulse{0%,100%{opacity:.85}50%{opacity:.12}}@keyframes lampBlink{0%,100%{opacity:1}50%{opacity:.35}}
+    @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.65}}.live-dot{animation:livePulse 1.8s ease-in-out infinite}
+    @keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.animate-card{animation:fadeSlideUp .28s ease forwards}
+    @keyframes heartSelect{0%{transform:scale(.8)}45%{transform:scale(1.38) rotate(-8deg)}75%{transform:scale(.95) rotate(5deg)}100%{transform:scale(1) rotate(0)}}.heart-select{animation:heartSelect .36s cubic-bezier(.22,1,.36,1)}
+    .hidden{display:none!important}
   </style>
 </head>
 <body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-10 overflow-x-hidden">
-
   <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
   <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
   <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
-
   <div class="blob blob-1 w-72 h-72 md:w-96 md:h-96 -top-20 -left-20"></div>
   <div class="blob blob-2 w-64 h-64 md:w-80 md:h-80 top-1/3 -right-24"></div>
   <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 max-w-[92vw]">
     <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
@@ -223,383 +75,186 @@
   </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 relative z-10">
-
-    <!-- Top Header -->
     <header class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl overflow-hidden mb-5">
       <div class="garland-wrap" aria-hidden="true">
         <svg viewBox="0 0 1200 26" preserveAspectRatio="none" class="w-full h-full">
-          <defs>
-            <radialGradient id="g-pink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ec4899" stop-opacity="0.7"/><stop offset="100%" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
-            <radialGradient id="g-amber" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.75"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
-            <radialGradient id="g-sky" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.75"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient>
-            <radialGradient id="g-green" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.7"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/></radialGradient>
-            <radialGradient id="g-red" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.75"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
-          </defs>
           <path d="M0,3 Q75,13 150,3 T300,3 T450,3 T600,3 T750,3 T900,3 T1050,3 T1200,3" fill="none" stroke="#334155" stroke-width="1.3" opacity="0.75"/>
-          <g transform="translate(75,8)"><circle class="garland-halo phase-1" cx="0" cy="7" r="10" fill="url(#g-pink)"/><g class="garland-lamp phase-1"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#ec4899"/></g></g>
-          <g transform="translate(225,8)"><circle class="garland-halo phase-2" cx="0" cy="7" r="10" fill="url(#g-amber)"/><g class="garland-lamp phase-2"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#f59e0b"/></g></g>
-          <g transform="translate(375,8)"><circle class="garland-halo phase-3" cx="0" cy="7" r="10" fill="url(#g-sky)"/><g class="garland-lamp phase-3"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#0ea5e9"/></g></g>
-          <g transform="translate(525,8)"><circle class="garland-halo phase-4" cx="0" cy="7" r="10" fill="url(#g-green)"/><g class="garland-lamp phase-4"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#10b981"/></g></g>
-          <g transform="translate(675,8)"><circle class="garland-halo phase-5" cx="0" cy="7" r="10" fill="url(#g-red)"/><g class="garland-lamp phase-5"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#ef4444"/></g></g>
-          <g transform="translate(825,8)"><circle class="garland-halo phase-2" cx="0" cy="7" r="10" fill="url(#g-amber)"/><g class="garland-lamp phase-2"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#f59e0b"/></g></g>
-          <g transform="translate(975,8)"><circle class="garland-halo phase-3" cx="0" cy="7" r="10" fill="url(#g-sky)"/><g class="garland-lamp phase-3"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#0ea5e9"/></g></g>
-          <g transform="translate(1125,8)"><circle class="garland-halo phase-4" cx="0" cy="7" r="10" fill="url(#g-pink)"/><g class="garland-lamp phase-4"><rect x="-2" y="-3" width="4" height="3" rx="0.8" fill="#1e293b"/><ellipse cx="0" cy="6.5" rx="3.4" ry="5.2" fill="#ec4899"/></g></g>
+          <circle class="garland-lamp phase-1" cx="75" cy="11" r="4" fill="#ec4899"/>
+          <circle class="garland-lamp phase-2" cx="225" cy="11" r="4" fill="#f59e0b"/>
+          <circle class="garland-lamp phase-3" cx="375" cy="11" r="4" fill="#0ea5e9"/>
+          <circle class="garland-lamp phase-4" cx="525" cy="11" r="4" fill="#10b981"/>
+          <circle class="garland-lamp phase-5" cx="675" cy="11" r="4" fill="#ef4444"/>
+          <circle class="garland-lamp phase-2" cx="825" cy="11" r="4" fill="#f59e0b"/>
+          <circle class="garland-lamp phase-3" cx="975" cy="11" r="4" fill="#0ea5e9"/>
+          <circle class="garland-lamp phase-4" cx="1125" cy="11" r="4" fill="#ec4899"/>
         </svg>
       </div>
-      <div class="p-4 sm:p-5">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-            <div class="relative shrink-0">
-              <div id="header-main-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-2xl sm:text-3xl select-none">🎄</div>
+      <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="header-main-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-2xl sm:text-3xl select-none shrink-0">🎄</div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">ТЛ-26008Б • НУБіП України</span>
+              <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">⏳ Синхронізація...</span>
+              <span id="tg-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">✈️ TG Mini App</span>
             </div>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">
-                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-                  ТЛ-26008Б • НУБіП України
-                </span>
-                <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">⏳ Синхронізація...</span>
-                <span id="tg-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">✈️ TG Mini App</span>
-              </div>
-              <h1 id="hero-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Розклад занять ТЛ-26008Б</h1>
-              <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Завантаження дати та часу...</p>
-            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Розклад занять ТЛ-26008Б</h1>
+            <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Завантаження...</p>
           </div>
-
-          <div class="flex items-center justify-between md:justify-end gap-1.5 sm:gap-2 flex-nowrap overflow-x-auto no-scrollbar pt-2 md:pt-0 border-t border-slate-200/60 dark:border-slate-800 md:border-none">
-            <div class="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold">
-              <i data-lucide="calendar-range" class="w-3.5 h-3.5 accent-text"></i>
-              <span id="week-badge-header">Чисельник</span>
-            </div>
-
-            <button id="open-news-btn" type="button" onclick="openNewsModal()" class="shrink-0 relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
-              <i data-lucide="newspaper" class="w-3.5 h-3.5 accent-text"></i>
-              <span>Новини</span>
-              <span id="news-count-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">0</span>
-            </button>
-
-            <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
-              <i data-lucide="palette" class="w-4 h-4"></i>
-            </button>
-
-            <button id="theme-toggle" type="button" aria-label="Перемкнути тему" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
-              <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-              <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-            </button>
-
-            <button id="admin-entry-btn" type="button" onclick="openAuthModal()" aria-label="Вхід адміністратора" title="Вхід адміністратора" class="shrink-0 p-2 sm:p-2.5 rounded-2xl accent-bg text-white shadow-sm hover:opacity-95 transition-all cursor-pointer">
-              <i data-lucide="shield" class="w-4 h-4"></i>
-            </button>
-
-            <button id="admin-panel-btn" type="button" onclick="openAdminPanel()" aria-label="Адмін-панель" title="Адмін-панель" class="hidden shrink-0 p-2 sm:p-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition-all cursor-pointer">
-              <i data-lucide="settings" class="w-4 h-4"></i>
-            </button>
-
-            <button id="logout-btn" type="button" onclick="logoutUser()" aria-label="Вийти" title="Вийти" class="hidden shrink-0 p-2 sm:p-2.5 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-all cursor-pointer">
-              <i data-lucide="log-out" class="w-4 h-4"></i>
-            </button>
-          </div>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          <div class="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold"><span id="week-badge-header">Чисельник</span></div>
+          <button type="button" onclick="openNewsModal()" class="shrink-0 relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
+            <span>Новини</span>
+            <span id="news-count-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">0</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Тема" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 cursor-pointer"><i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i><i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i></button>
+          <button id="admin-entry-btn" type="button" onclick="openAuthModal()" class="shrink-0 p-2 sm:p-2.5 rounded-2xl accent-bg text-white cursor-pointer" title="Вхід"><i data-lucide="shield" class="w-4 h-4"></i></button>
+          <button id="admin-panel-btn" type="button" onclick="openAdminPanel()" class="hidden shrink-0 p-2 sm:p-2.5 rounded-2xl bg-amber-500 text-white cursor-pointer" title="Адмін-панель"><i data-lucide="settings" class="w-4 h-4"></i></button>
+          <button id="logout-btn" type="button" onclick="logoutUser()" class="hidden shrink-0 p-2 sm:p-2.5 rounded-2xl bg-rose-50 text-rose-600 cursor-pointer" title="Вийти"><i data-lucide="log-out" class="w-4 h-4"></i></button>
         </div>
       </div>
     </header>
 
-    <!-- Winter Countdown Banner -->
-    <div id="ny-countdown-box" class="hidden accent-bg text-white rounded-3xl px-5 py-4 shadow-md mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-3 text-center sm:text-left">
-        <span class="text-2xl sm:text-3xl">🎆</span>
-        <div>
-          <div id="ny-target-label" class="text-[11px] uppercase tracking-wider font-extrabold text-white/85">До Нового року залишилось</div>
-          <div class="text-sm sm:text-base font-bold">Святковий відлік для групи ТЛ-26008Б</div>
-        </div>
-      </div>
-      <div class="grid grid-cols-4 gap-2 text-center shrink-0">
-        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-days" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">днів</div></div>
-        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-hours" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">год</div></div>
-        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-minutes" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">хв</div></div>
-        <div class="bg-black/20 px-3 py-1.5 rounded-2xl min-w-[54px]"><div id="ny-seconds" class="text-lg font-extrabold leading-tight">00</div><div class="text-[10px] uppercase text-white/80 font-bold">сек</div></div>
-      </div>
-    </div>
-
-    <!-- Main Layout -->
-    <div id="main-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <section id="tab-schedule" class="lg:col-span-8 space-y-4 min-w-0">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-1">
-            <button data-day="1" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Пн</span><span class="text-sm font-extrabold mt-0.5">Понед.</span></button>
-            <button data-day="2" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Вт</span><span class="text-sm font-extrabold mt-0.5">Вівт.</span></button>
-            <button data-day="3" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Ср</span><span class="text-sm font-extrabold mt-0.5">Середа</span></button>
-            <button data-day="4" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Чт</span><span class="text-sm font-extrabold mt-0.5">Четвер</span></button>
-            <button data-day="5" class="day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Пт</span><span class="text-sm font-extrabold mt-0.5">П'ятн.</span></button>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-day="1" class="day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Пн</span><span class="text-sm font-extrabold mt-0.5">Понед.</span></button>
+          <button data-day="2" class="day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Вт</span><span class="text-sm font-extrabold mt-0.5">Вівт.</span></button>
+          <button data-day="3" class="day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Ср</span><span class="text-sm font-extrabold mt-0.5">Середа</span></button>
+          <button data-day="4" class="day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Чт</span><span class="text-sm font-extrabold mt-0.5">Четвер</span></button>
+          <button data-day="5" class="day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border cursor-pointer"><span class="text-[11px] font-semibold uppercase opacity-75">Пт</span><span class="text-sm font-extrabold mt-0.5">П'ятн.</span></button>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 id="selected-day-title" class="text-lg font-extrabold flex items-center gap-2">Середа</h2>
+          <div class="flex items-center gap-2">
+            <span id="day-class-count" class="text-xs sm:text-sm font-semibold text-slate-500">0 пар</span>
+            <button id="add-lesson-btn" type="button" onclick="checkAdminAndDo(openAddModal)" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white cursor-pointer">+ Додати пару</button>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1 relative z-10">
-          <h2 id="selected-day-title" class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 min-w-0">Середа</h2>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="day-class-count" class="shrink-0 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">0 пар</span>
-            <button id="add-lesson-btn" type="button" onclick="checkAdminAndDo(openAddModal)" class="hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Додати пару
-            </button>
-          </div>
-        </div>
-
         <div id="schedule-list" class="space-y-3.5"></div>
       </section>
 
-      <aside id="quick-services-section" class="lg:col-span-4 lg:sticky lg:top-6 bg-white/65 dark:bg-slate-900/65 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 px-0.5">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="zap" class="w-4 h-4 accent-text"></i> Швидкі сервіси
-          </h2>
-          <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer shrink-0">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> <span>Додати</span>
-          </button>
+      <aside id="quick-services-section" class="lg:col-span-4 lg:sticky lg:top-6 bg-white/65 dark:bg-slate-900/65 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 shadow-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 accent-text"></i> Швидкі сервіси</h2>
+          <button id="add-service-btn" type="button" onclick="checkAdminAndDo(openServiceModal)" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold accent-solid text-white cursor-pointer">+ Додати</button>
         </div>
         <div id="services-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
       </aside>
     </div>
   </div>
 
-  <!-- MODAL: СТРІЧКА НОВИН -->
+  <!-- Модалки -->
   <div id="news-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden z-[65] flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-white shrink-0">
-            <i data-lucide="newspaper" class="w-5 h-5"></i>
-          </div>
-          <div class="min-w-0">
-            <h3 class="text-base sm:text-lg font-extrabold leading-tight truncate">Новини групи ТЛ-26008Б</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Оголошення, фото, відео та реакції</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="add-news-btn" type="button" onclick="checkAdminAndDo(openNewsEditorModal)" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold accent-solid text-white shadow-sm cursor-pointer">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Опублікувати</span>
-          </button>
-          <button type="button" onclick="closeNewsModal()" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer" title="Закрити">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-extrabold">Новини групи ТЛ-26008Б</h3>
+        <div class="flex items-center gap-2">
+          <button id="add-news-btn" type="button" onclick="checkAdminAndDo(openNewsEditorModal)" class="hidden px-3 py-2 rounded-2xl text-xs font-bold accent-solid text-white cursor-pointer">+ Опублікувати</button>
+          <button type="button" onclick="closeNewsModal()" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 cursor-pointer">✕</button>
         </div>
       </div>
       <div id="news-feed-list" class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1"></div>
     </div>
   </div>
 
-  <!-- MODAL: СТВОРЕННЯ / РЕДАГУВАННЯ НОВИНИ -->
-  <div id="news-editor-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[75] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="news-editor-title" class="text-lg font-extrabold">Новий пост</h3>
-        <button type="button" onclick="closeNewsEditorModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
-      </div>
-      <form id="news-form" class="space-y-3.5">
+  <div id="news-editor-modal" class="fixed inset-0 bg-slate-900/75 hidden z-[75] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-3">
+      <h3 id="news-editor-title" class="text-lg font-extrabold">Новий пост</h3>
+      <form id="news-form" class="space-y-3">
         <input type="hidden" id="news-edit-id">
-        <input type="text" id="news-title" placeholder="Заголовок новини" required class="w-full text-sm font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <textarea id="news-content" rows="4" placeholder="Текст новини, посилання, деталі..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 resize-y"></textarea>
-
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold flex items-center gap-1.5">🖼️ Фото (файл або посилання)</span>
-            <button type="button" id="news-image-clear" onclick="clearNewsImage()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Очистити</button>
-          </div>
-          <input type="file" id="news-image-input" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
-          <input type="url" id="news-image-url" placeholder="Або встав посилання на картинку https://..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-          <img id="news-image-preview" alt="Прев'ю фото" class="hidden w-full max-h-48 object-cover rounded-2xl border border-slate-200 dark:border-slate-700" />
-          <input type="hidden" id="news-image-data">
-        </div>
-
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold flex items-center gap-1.5">🎬 Відео (YouTube, URL або невеликий файл)</span>
-            <button type="button" id="news-video-clear" onclick="clearNewsVideo()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Очистити</button>
-          </div>
-          <input type="url" id="news-video-url" placeholder="Посилання на YouTube або пряме .mp4" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-          <input type="file" id="news-video-input" accept="video/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">Для великих відео краще вставляти посилання на YouTube (або завантажувати файли до ~2 МБ).</p>
-          <video id="news-video-preview" controls class="hidden w-full max-h-48 rounded-2xl bg-black"></video>
-          <input type="hidden" id="news-video-data">
-        </div>
-
-        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
-          <input type="checkbox" id="news-pinned" class="rounded accent-rose-600 w-4 h-4">
-          <span class="text-xs font-bold">📌 Закріпити новину вгорі стрічки</span>
-        </label>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeNewsEditorModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
-          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Опублікувати</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Service -->
-  <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
-      <h3 id="service-modal-title" class="text-lg font-extrabold mb-4">Додати сервіс</h3>
-      <form id="service-form" class="space-y-3">
-        <input type="hidden" id="service-edit-index">
-        <div class="grid grid-cols-4 gap-2">
-          <input type="text" id="service-icon" placeholder="🔗" maxlength="4" class="w-full text-center text-lg px-2 py-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <input type="text" id="service-title" placeholder="Назва сервісу" required class="col-span-3 w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        </div>
-        <input type="text" id="service-desc" placeholder="Короткий опис (необов'язково)" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="url" id="service-url" placeholder="https://elearn.nubip.edu.ua/" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
-          <input type="checkbox" id="service-hidden" class="rounded accent-rose-600 w-4 h-4">
-          <span class="text-xs font-bold">🙈 Приховати сервіс (бачитимеш тільки ти)</span>
-        </label>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeServiceModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+        <input type="text" id="news-title" placeholder="Заголовок" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <textarea id="news-content" rows="4" placeholder="Текст новини" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800"></textarea>
+        <input type="url" id="news-image-url" placeholder="https://... (фото)" class="w-full text-xs px-3 py-2 rounded-xl border bg-slate-50 dark:bg-slate-800">
+        <input type="url" id="news-video-url" placeholder="https://youtube.com/... або .mp4" class="w-full text-xs px-3 py-2 rounded-xl border bg-slate-50 dark:bg-slate-800">
+        <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="news-pinned"> Закріпити</label>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeNewsEditorModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
           <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Settings -->
-  <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
-      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-extrabold flex items-center gap-2">🎨 Оформлення порталу</h3>
-        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
-      </div>
-      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl flex items-center justify-between gap-3">
-        <div>
-          <div class="text-xs font-extrabold">❄️ Анімовані частинки</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">Сніг, пелюстки або листя на фоні</div>
+  <div id="service-modal" class="fixed inset-0 bg-slate-900/60 hidden z-[60] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <h3 id="service-modal-title" class="text-lg font-extrabold">Сервіс</h3>
+      <form id="service-form" class="space-y-3">
+        <input type="hidden" id="service-edit-index">
+        <input type="text" id="service-icon" value="🔗" maxlength="4" class="w-20 text-center text-lg px-2 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="service-title" placeholder="Назва" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="service-desc" placeholder="Опис" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <input type="url" id="service-url" placeholder="https://..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="service-hidden"> Приховати</label>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeServiceModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+          <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
         </div>
-        <button id="particles-toggle-btn" type="button" onclick="toggleParticles()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer">УВІМК</button>
-      </div>
-      <div class="flex justify-end">
-        <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
-      </div>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL: Admin Login -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[80] flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
-      <button type="button" onclick="closeAuthModal()" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
-      <div class="text-center mb-5 pt-2">
-        <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
-        <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад і новини відкриті всім.</p>
-      </div>
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 hidden z-[80] flex items-center justify-center p-4">
+    <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <button type="button" onclick="closeAuthModal()" class="absolute right-4 top-3 text-2xl font-bold cursor-pointer">×</button>
+      <h3 class="text-lg font-extrabold text-center mb-4">Вхід адміністратора</h3>
       <form id="login-form" class="space-y-3">
-        <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <input type="password" id="login-password" autocomplete="current-password" placeholder="Пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін або пароль.</p>
+        <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <input type="password" id="login-password" autocomplete="current-password" placeholder="Пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін, пароль або ліміт спроб.</p>
         <button type="submit" class="accent-solid w-full py-2.5 rounded-2xl text-xs font-bold text-white cursor-pointer">Увійти</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Admin Panel -->
-  <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-lg font-extrabold">🛡️ Адмін-панель порталу</h3>
-        <button type="button" onclick="closeAdminPanel()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold cursor-pointer">×</button>
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">Адмін-панель</h3><button type="button" onclick="closeAdminPanel()" class="text-2xl font-bold cursor-pointer">×</button></div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="adminSetSeason('winter')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">❄️ Зима</button>
+        <button type="button" onclick="adminSetSeason('spring')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">🌸 Весна</button>
+        <button type="button" onclick="adminSetSeason('summer')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">☀️ Літо</button>
+        <button type="button" onclick="adminSetSeason('autumn')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">🍂 Осінь</button>
+        <button type="button" onclick="adminSetSeason('normal')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">📚 Звичайний</button>
       </div>
-
-      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-xs font-extrabold">📅 Тип тижня (Чисельник / Знаменник)</h4>
-          <span id="admin-week-mode-label" class="text-[11px] font-bold accent-text">Авто</span>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-week-mode="auto" onclick="adminSetWeekMode('auto')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🔄 Авто</button>
-          <button type="button" data-week-mode="numerator" onclick="adminSetWeekMode('numerator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Чисельник</button>
-          <button type="button" data-week-mode="denominator" onclick="adminSetWeekMode('denominator')" class="week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">Знаменник</button>
-        </div>
-        <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold">Порядок в авто-режимі</div>
-            <div id="admin-auto-swap-status" class="text-[11px] text-slate-500 dark:text-slate-400">Стандартний</div>
-          </div>
-          <button type="button" id="swap-auto-week-btn" onclick="adminToggleAutoWeekInvert()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer">⇄ Поміняти місцями</button>
-        </div>
-      </div>
-
-      <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-xs font-extrabold">🌍 Глобальний сезон для всіх</h4>
-          <span id="admin-current-season-label" class="text-[11px] font-bold accent-text">Активний</span>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="adminSetSeason('winter')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">❄️ Зима</button>
-          <button type="button" onclick="adminSetSeason('spring')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🌸 Весна</button>
-          <button type="button" onclick="adminSetSeason('summer')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">☀️ Літо</button>
-          <button type="button" onclick="adminSetSeason('autumn')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">🍂 Осінь</button>
-          <button type="button" onclick="adminSetSeason('normal')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer">📚 Звичайний</button>
-        </div>
-      </div>
-
-      <div id="admin-users-list" class="space-y-2"></div>
-      <div class="flex justify-end">
-        <button type="button" onclick="closeAdminPanel()" class="px-5 py-2 rounded-2xl text-xs font-bold bg-slate-200 dark:bg-slate-700 cursor-pointer">Закрити</button>
-      </div>
+      <p class="text-xs text-amber-600 dark:text-amber-400 font-semibold">Увага: запис у Firebase Realtime Database має бути захищений правилами Auth + Cloud Functions/бекендом.</p>
     </div>
   </div>
 
-  <!-- MODAL: Lesson -->
-  <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
-      <h3 id="modal-title" class="text-lg font-extrabold mb-4">Додати пару</h3>
+  <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <h3 id="modal-title" class="text-lg font-extrabold">Пара</h3>
       <form id="lesson-form" class="space-y-3">
         <input type="hidden" id="edit-index">
-        <div class="grid grid-cols-2 gap-2.5">
-          <select id="lesson-day" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-            <option value="1">Понеділок</option><option value="2">Вівторок</option><option value="3">Середа</option><option value="4">Четвер</option><option value="5">П'ятниця</option>
-          </select>
-          <select id="lesson-week" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-            <option value="always">Тиждень: Завжди</option><option value="numerator">Тільки Чисельник</option><option value="denominator">Тільки Знаменник</option>
-          </select>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="lesson-day" class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800"><option value="1">Пн</option><option value="2">Вт</option><option value="3">Ср</option><option value="4">Чт</option><option value="5">Пт</option></select>
+          <select id="lesson-week" class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800"><option value="always">Завжди</option><option value="numerator">Чисельник</option><option value="denominator">Знаменник</option></select>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <input type="text" id="lesson-time" placeholder="8:30" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <select id="lesson-type" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-            <option value="Лекція">Лекція</option><option value="Практика">Практика</option><option value="Лабораторна">Лабораторна</option><option value="Семінар">Семінар</option>
-          </select>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="lesson-time" placeholder="8:30" required class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+          <select id="lesson-type" class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800"><option value="Лекція">Лекція</option><option value="Практика">Практика</option><option value="Лабораторна">Лабораторна</option></select>
         </div>
-        <select id="lesson-platform" class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <option value="auto">Платформа: Автоматично</option><option value="Zoom">Zoom</option><option value="Google Meet">Google Meet</option><option value="MS Teams">MS Teams</option><option value="Очно">Очно</option>
-        </select>
-        <input type="text" id="lesson-name" placeholder="Назва предмету" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <div class="grid grid-cols-2 gap-2.5">
-          <input type="text" id="lesson-teacher" placeholder="Викладач" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-          <input type="text" id="lesson-room" placeholder="202 к.11" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="text" id="lesson-name" placeholder="Предмет" required class="w-full text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="lesson-teacher" placeholder="Викладач" required class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+          <input type="text" id="lesson-room" placeholder="Аудиторія" required class="text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
         </div>
-        <input type="url" id="lesson-link" placeholder="https://zoom.us/..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <div class="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">🖼️ Аватарка пари</span>
-            <button type="button" id="lesson-image-clear" onclick="clearLessonImage()" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Видалити фото</button>
-          </div>
-          <div class="flex items-center gap-3">
-            <img id="lesson-image-preview" alt="Прев'ю" class="hidden w-12 h-12 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
-            <input type="file" id="lesson-image-input" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-200 dark:file:bg-slate-700 file:text-slate-800 dark:file:text-slate-100 cursor-pointer" />
-          </div>
-          <input type="hidden" id="lesson-image-data">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+        <input type="url" id="lesson-link" placeholder="https://..." required class="w-full text-sm px-3 py-2 rounded-2xl border bg-slate-50 dark:bg-slate-800">
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
           <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Зберегти</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Confirm -->
-  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[90] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
-      <h3 class="text-lg font-extrabold mb-2">🗑️ Підтвердження</h3>
-      <p id="confirm-text" class="text-xs text-slate-500 dark:text-slate-400 mb-5">Видалити цей елемент?</p>
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 hidden z-[90] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <p id="confirm-text" class="text-sm font-bold">Підтвердити видалення?</p>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
-        <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl text-xs font-bold cursor-pointer">Так, видалити</button>
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
+        <button type="button" id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 text-white rounded-2xl text-xs font-bold cursor-pointer">Видалити</button>
       </div>
     </div>
   </div>
@@ -610,277 +265,83 @@
     const VISITOR_ID_KEY = "tl26008_visitor_id_v1";
     const NEWS_CACHE_KEY = "tl26008_news_cache_v1";
     const NEWS_SEEN_KEY = "tl26008_news_seen_ts_v1";
-    const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
-    const LESSON_DURATION_MINUTES = 80;
     const REACTION_EMOJIS = ["❤️", "🔥", "👍", "😂", "😮"];
+    const ALLOWED_REACTIONS = new Set(REACTION_EMOJIS);
+    const SEASON_META = { winter:{label:"❄️ Зима",badge:"🎄"}, spring:{label:"🌸 Весна",badge:"🌸"}, summer:{label:"☀️ Літо",badge:"☀️"}, autumn:{label:"🍂 Осінь",badge:"🍁"}, normal:{label:"📚 Звичайний",badge:"📚"} };
+
+    let currentSeason = 'winter', weekMode = 'auto', invertAutoWeek = false;
+    let currentDay = new Date().getDay(); if (currentDay === 0 || currentDay === 6) currentDay = 1;
+    let scheduleData = {}, servicesData = [], newsData = {}, cloudLoaded = false;
+    let currentUser = null, pendingAction = null, confirmCallback = null;
+    let failedAttempts = 0, lockUntil = 0;
 
     const tgWebApp = window.Telegram?.WebApp || null;
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
-    if (tgWebApp) { try { tgWebApp.ready(); tgWebApp.expand(); } catch (_) {} }
     if (tgUser?.id) document.getElementById('tg-badge')?.classList.remove('hidden');
 
     function getVisitorId() {
       if (tgUser?.id) return `tg_${tgUser.id}`;
       let vid = localStorage.getItem(VISITOR_ID_KEY);
-      if (!vid) {
-        vid = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-        localStorage.setItem(VISITOR_ID_KEY, vid);
-      }
+      if (!vid) { vid = 'v_' + crypto.randomUUID().slice(0, 12); localStorage.setItem(VISITOR_ID_KEY, vid); }
       return vid;
     }
     const VISITOR_ID = getVisitorId();
 
-    const SEASON_META = {
-      winter: { label: "❄️ Зима", badge: "🎄" },
-      spring: { label: "🌸 Весна", badge: "🌸" },
-      summer: { label: "☀️ Літо", badge: "☀️" },
-      autumn: { label: "🍂 Осінь", badge: "🍁" },
-      normal: { label: "📚 Звичайний", badge: "📚" }
-    };
-
-    let currentSeason = 'winter';
-    let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
-    let weekMode = 'auto';
-    let invertAutoWeek = false;
-
-    function getAutoWeekType() {
-      const d = new Date();
-      const start = new Date(d.getFullYear(), 0, 1);
-      const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
-      const isEven = weekNum % 2 === 0;
-      const effectiveEven = invertAutoWeek ? !isEven : isEven;
-      return effectiveEven ? 'numerator' : 'denominator';
-    }
-
-    function getActiveWeekType() {
-      if (weekMode === 'numerator' || weekMode === 'denominator') return weekMode;
-      return getAutoWeekType();
-    }
-
-    function populateFallingLayer(layerId, icons, count) {
-      const layer = document.getElementById(layerId);
-      if (!layer) return;
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('span');
-        el.className = 'falling-item';
-        el.textContent = icons[i % icons.length];
-        el.style.left = `${(i * 4.3) % 100}%`;
-        el.style.fontSize = `${12 + (i % 4) * 4}px`;
-        el.style.animationDuration = `${8.5 + (i % 7) * 2.1}s`;
-        el.style.animationDelay = `${-(i % 9) * 1.4}s`;
-        frag.appendChild(el);
-      }
-      layer.replaceChildren(frag);
-    }
-    populateFallingLayer('snow-layer', ['❄️', '❅', '❆'], 22);
-    populateFallingLayer('spring-leaves-layer', ['🌸', '🌿', '🍃'], 16);
-    populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 18);
-
-    function applySeasonUI() {
-      const meta = SEASON_META[currentSeason] || SEASON_META.normal;
-      document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
-      document.body.classList.add(`season-${currentSeason}`);
-      document.body.classList.toggle('particles-active', particlesEnabled);
-
-      const mainIcon = document.getElementById('header-main-icon');
-      if (mainIcon) mainIcon.textContent = meta.badge;
-
-      const adminLabel = document.getElementById('admin-current-season-label');
-      if (adminLabel) adminLabel.textContent = `Активний: ${meta.label}`;
-
-      const pBtn = document.getElementById('particles-toggle-btn');
-      if (pBtn) {
-        pBtn.textContent = particlesEnabled ? 'УВІМК' : 'ВИМК';
-        pBtn.className = particlesEnabled
-          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer"
-          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer";
-      }
-
-      updateNewYearCountdown();
-      renderDateAndWeek();
-      renderServices();
-      renderSchedule();
-    }
-
-    function toggleParticles() {
-      particlesEnabled = !particlesEnabled;
-      localStorage.setItem('tl_particles_enabled', String(particlesEnabled));
-      applySeasonUI();
-    }
-
-    async function adminSetSeason(season) {
-      if (!hasAdminRights() || !SEASON_META[season]) return;
-      currentSeason = season;
-      applySeasonUI();
-      await saveCloudData();
-      showToast(`Сезон збережено для всіх: ${SEASON_META[season].label}`);
-    }
-
-    async function adminSetWeekMode(mode) {
-      if (!hasAdminRights()) return;
-      weekMode = mode;
-      renderDateAndWeek();
-      renderSchedule();
-      await saveCloudData();
-      showToast(`Тиждень оновлено`);
-    }
-
-    async function adminToggleAutoWeekInvert() {
-      if (!hasAdminRights()) return;
-      invertAutoWeek = !invertAutoWeek;
-      renderDateAndWeek();
-      renderSchedule();
-      await saveCloudData();
-      showToast(`Авто-порядок змінено`);
-    }
-
-    function updateNewYearCountdown() {
-      const box = document.getElementById('ny-countdown-box');
-      if (!box) return;
-      if (currentSeason !== 'winter') { box.classList.add('hidden'); return; }
-      const now = new Date();
-      const targetYear = now.getFullYear() + 1;
-      const diff = new Date(targetYear, 0, 1).getTime() - now.getTime();
-      if (diff <= 0) { box.classList.add('hidden'); return; }
-      box.classList.remove('hidden');
-      document.getElementById('ny-target-label').textContent = `До Нового ${targetYear} року залишилось`;
-      const s = Math.floor(diff / 1000);
-      document.getElementById('ny-days').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
-      document.getElementById('ny-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
-      document.getElementById('ny-minutes').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      document.getElementById('ny-seconds').textContent = String(s % 60).padStart(2, '0');
-    }
-
-    function detectPlatform(link, room, manualPlatform = 'auto') {
-      if (manualPlatform && manualPlatform !== 'auto') {
-        if (manualPlatform === 'Zoom') return { label: 'Zoom', isOnline: true, icon: 'video', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' };
-        if (manualPlatform === 'Google Meet') return { label: 'Google Meet', isOnline: true, icon: 'video', badgeClass: 'bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300' };
-        if (manualPlatform === 'MS Teams') return { label: 'MS Teams', isOnline: true, icon: 'video', badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' };
-        if (manualPlatform === 'Очно') return { label: 'Очно', isOnline: false, icon: 'map-pin', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' };
-      }
-      const url = String(link || '').toLowerCase();
-      const r = String(room || '').toLowerCase();
-      if (url.includes('zoom.us') || r.includes('zoom')) return { label: 'Zoom', isOnline: true, icon: 'video', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' };
-      if (url.includes('meet.google.com') || r.includes('meet')) return { label: 'Google Meet', isOnline: true, icon: 'video', badgeClass: 'bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300' };
-      if (url.includes('teams.microsoft')) return { label: 'MS Teams', isOnline: true, icon: 'video', badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' };
-      if (url.startsWith('http')) return { label: room || 'Онлайн', isOnline: true, icon: 'globe', badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' };
-      return { label: room || 'Очно', isOnline: false, icon: 'map-pin', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' };
-    }
-
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;');
     }
-    function escapeJs(str) { return escapeHtml(str).replace(/'/g, "\\'"); }
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('opacity-0', '-translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
+    function sanitizeHttpUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      try { const u = new URL(val); if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString(); } catch (_) {}
+      return '';
     }
-
-    async function copyToClipboard(text, message = 'Посилання скопійовано!') {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(message);
-      } catch (_) {
-        showToast('Не вдалося скопіювати');
-      }
+    function extractYouTubeEmbedUrl(url) {
+      const safe = sanitizeHttpUrl(url);
+      if (!safe) return null;
+      const m = safe.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null;
     }
-
-    function parseTimeMinutes(timeStr) {
-      const parts = String(timeStr || '').split(':');
-      if (parts.length < 2) return null;
-      const h = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10);
-      if (Number.isNaN(h) || Number.isNaN(m)) return null;
-      return h * 60 + m;
+    function linkifyText(text) {
+      return escapeHtml(text).replace(/https?:\/\/[^\s<]+/g, (raw) => {
+        const clean = sanitizeHttpUrl(raw.replace(/&quot;/g,'"').replace(/&#39;/g,"'"));
+        return clean ? `<a href="${escapeHtml(clean)}" target="_blank" rel="noopener noreferrer nofollow" class="underline accent-text font-semibold break-all">${escapeHtml(clean)}</a>` : raw;
+      });
     }
-
-    function getLessonStatus(dayIndex, timeStr) {
-      const now = new Date();
-      if (now.getDay() !== Number(dayIndex)) return 'normal';
-      const start = parseTimeMinutes(timeStr);
-      if (start === null) return 'normal';
-      const cur = now.getHours() * 60 + now.getMinutes();
-      const end = start + LESSON_DURATION_MINUTES;
-      if (cur >= start && cur <= end) return 'live';
-      if (cur > end) return 'past';
-      return 'upcoming';
-    }
-
-    function getTypeBadge(type) {
-      const t = String(type || '').toLowerCase();
-      if (t.includes('лекц')) return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300';
-      if (t.includes('лаб')) return 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300';
-      return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
-    }
-
-    function getPluralPairs(n) {
-      if (n === 1) return '1 пара';
-      if (n >= 2 && n <= 4) return `${n} пари`;
-      return `${n} пар`;
-    }
-
-    const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
-    let currentDay = new Date().getDay();
-    if (currentDay === 0 || currentDay === 6) currentDay = 1;
-    let scheduleData = {};
-    let servicesData = [];
-    let attendanceData = {};
-    let storedWeekId = '';
-    let cloudLoaded = false;
-
-    let newsData = {};
-    let currentUser = null;
-    let pendingAction = null;
-    let confirmCallback = null;
-
     function sanitizeDbKey(s) { return String(s || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
-    function isSuperAdminNick(nick) {
-      const v = String(nick || '').replace(/^@/, '').trim().toLowerCase();
-      return SUPER_ADMIN_NICKS.some(n => n.toLowerCase() === v);
+    function constantTimeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+      let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
     }
-    function isAdminRecord(user, key = '') {
-      return Boolean(user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key)));
-    }
-    function hasAdminRights() { return Boolean(currentUser && (currentUser.isAdmin || isSuperAdminNick(currentUser.nickname))); }
-
-    const PASSWORD_HASH_ITERATIONS = 310000;
-    async function deriveHash(password, saltHex, iterations = PASSWORD_HASH_ITERATIONS) {
-      const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(p => parseInt(p, 16)));
+    async function deriveHash(password, saltHex, iterations = 310000) {
+      if (!/^[0-9a-fA-F]{16,}$/.test(String(saltHex || ''))) return '';
+      const bytes = saltHex.match(/.{1,2}/g).map(p => parseInt(p, 16));
       const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
+      const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:new Uint8Array(bytes), iterations, hash:'SHA-256' }, key, 256);
       return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
     }
     async function verifyPassword(user, password) {
-      if (user?.passwordHash && user?.passwordSalt) {
-        const supplied = await deriveHash(password, user.passwordSalt, Number(user.passwordIterations) || PASSWORD_HASH_ITERATIONS);
-        return supplied === user.passwordHash;
-      }
-      return typeof user?.password === 'string' && user.password === password;
+      if (!user?.passwordHash || !user?.passwordSalt) return false;
+      const supplied = await deriveHash(password, user.passwordSalt, Number(user.passwordIterations) || 310000);
+      return constantTimeEqual(supplied, String(user.passwordHash).toLowerCase());
+    }
+    function logSecurityEvent(eventType, meta = {}) {
+      console.warn('[SEC]', JSON.stringify({ ts:new Date().toISOString(), event:eventType, userKey:String(meta.userKey||'').slice(0,32) }));
     }
 
-    async function restoreAdminSession() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
-        if (!saved?.nickname) return;
-        const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
-        const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' })).json();
-        if (isAdminRecord(user, dbKey)) {
-          currentUser = { ...user, dbKey, isAdmin: true };
-          updateAdminUI();
-        }
-      } catch (_) {}
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('opacity-0','-translate-y-4');
+      setTimeout(() => t.classList.add('opacity-0','-translate-y-4'), 2600);
+    }
+    async function copyToClipboard(text) {
+      const safe = sanitizeHttpUrl(text) || String(text || '');
+      try { await navigator.clipboard.writeText(safe); showToast('Скопійовано!'); } catch (_) { showToast('Помилка копіювання'); }
     }
 
+    function hasAdminRights() { return Boolean(currentUser?.isAdmin); }
     function updateAdminUI() {
       const isAdmin = hasAdminRights();
       document.getElementById('admin-entry-btn').classList.toggle('hidden', isAdmin);
@@ -889,785 +350,229 @@
       document.getElementById('add-lesson-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-service-btn').classList.toggle('hidden', !isAdmin);
       document.getElementById('add-news-btn').classList.toggle('hidden', !isAdmin);
-      renderServices();
-      renderSchedule();
-      renderNewsFeed();
+      renderServices(); renderSchedule(); renderNewsFeed();
     }
-
     function checkAdminAndDo(cb) { if (!hasAdminRights()) { pendingAction = cb; openAuthModal(); return; } cb(); }
     function openAuthModal() { document.getElementById('login-error').classList.add('hidden'); document.getElementById('auth-modal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
-    function openSettingsModal() { document.getElementById('settings-modal').classList.remove('hidden'); }
-    function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-    function openAdminPanel() {
-      if (!hasAdminRights()) return;
-      document.getElementById('admin-modal').classList.remove('hidden');
-      loadAdminsList();
-      renderDateAndWeek();
-      lucide.createIcons();
-    }
+    function openAdminPanel() { if (hasAdminRights()) document.getElementById('admin-modal').classList.remove('hidden'); }
     function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
-    function logoutUser() { currentUser = null; localStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
+    function logoutUser() { currentUser = null; sessionStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
 
     document.getElementById('login-form').onsubmit = async (e) => {
       e.preventDefault();
+      const err = document.getElementById('login-error');
+      if (Date.now() < lockUntil) { err.classList.remove('hidden'); return; }
       const key = sanitizeDbKey(document.getElementById('login-nickname').value);
       const pw = document.getElementById('login-password').value;
-      const err = document.getElementById('login-error');
-      err.classList.add('hidden');
       try {
-        const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`)).json();
-        if (!isAdminRecord(user, key) || !(await verifyPassword(user, pw))) { err.classList.remove('hidden'); return; }
-        currentUser = { ...user, dbKey: key, isAdmin: true };
-        localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ nickname: user.nickname || key, dbKey: key, savedAt: Date.now() }));
-        closeAuthModal();
-        updateAdminUI();
-        showToast('Вхід виконано 🛡️');
+        const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
+        if (!res.ok) throw new Error('auth');
+        const user = await res.json();
+        if (!user?.isAdmin || !(await verifyPassword(user, pw))) {
+          failedAttempts++;
+          logSecurityEvent('failed_admin_login', { userKey: key });
+          if (failedAttempts >= 5) { lockUntil = Date.now() + 60000; failedAttempts = 0; }
+          err.classList.remove('hidden'); return;
+        }
+        failedAttempts = 0;
+        currentUser = { dbKey: key, isAdmin: true };
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ dbKey: key }));
+        closeAuthModal(); updateAdminUI(); showToast('Вхід виконано');
         if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
       } catch (_) { err.classList.remove('hidden'); }
     };
 
-    async function loadAdminsList() {
-      const box = document.getElementById('admin-users-list');
-      try {
-        const users = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
-        const admins = Object.entries(users).filter(([k, u]) => isAdminRecord(u, k));
-        box.innerHTML = admins.map(([k, u]) => `
-          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
-            <div>
-              <div class="text-xs font-bold">${escapeHtml(`${u.firstname || ''} ${u.lastname || ''}`.trim() || k)}</div>
-              <div class="text-[11px] text-slate-500">@${escapeHtml(u.username || u.nickname || k)}</div>
-            </div>
-            <span class="text-[11px] font-bold accent-soft-bg px-2.5 py-1 rounded-lg">${isSuperAdminNick(k) ? '👑 Головний' : '🛡️ Адмін'}</span>
-          </div>
-        `).join('');
-      } catch (_) { box.innerHTML = ''; }
+    function getActiveWeekType() {
+      const w = Math.ceil((((new Date() - new Date(new Date().getFullYear(), 0, 1)) / 86400000) + 1) / 7);
+      const even = w % 2 === 0;
+      return (invertAutoWeek ? !even : even) ? 'numerator' : 'denominator';
     }
+    function applySeasonUI() {
+      const meta = SEASON_META[currentSeason] || SEASON_META.normal;
+      document.body.className = document.body.className.replace(/season-\w+/g, '').trim() + ` season-${currentSeason}`;
+      document.getElementById('header-main-icon').textContent = meta.badge;
+      const activeWeek = getActiveWeekType();
+      document.getElementById('week-badge-header').textContent = activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник';
+      document.getElementById('current-date-label').textContent = new Date().toLocaleDateString('uk-UA', { weekday:'long', day:'numeric', month:'long' });
+      renderServices(); renderSchedule();
+    }
+    async function adminSetSeason(s) { if (!hasAdminRights() || !SEASON_META[s]) return; currentSeason = s; applySeasonUI(); await saveCloudData(); }
 
     async function loadCloudData() {
       const badge = document.getElementById('sync-status');
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalData.json?_=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const data = await (await fetch(`${FIREBASE_DB_URL}/portalData.json?_=${Date.now()}`, { cache:'no-store' })).json();
         if (data && typeof data === 'object') {
           scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
-          servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : (data.services ? Object.values(data.services).filter(Boolean) : []);
-          if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') weekMode = data.weekMode;
-          invertAutoWeek = Boolean(data.invertAutoWeek);
+          servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : [];
           if (data.siteSeason && SEASON_META[data.siteSeason]) currentSeason = data.siteSeason;
-          attendanceData = data.attendance || {};
-          storedWeekId = data.attendanceWeekId || '';
+          invertAutoWeek = Boolean(data.invertAutoWeek);
         }
         badge.textContent = '🟢 Синхронізовано';
-        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
-      } catch (_) {
-        badge.textContent = '🔴 Помилка мережі';
-        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
-      }
-      cloudLoaded = true;
-      applySeasonUI();
+      } catch (_) { badge.textContent = '🔴 Помилка'; }
+      cloudLoaded = true; applySeasonUI();
     }
-
     async function saveCloudData() {
       if (!hasAdminRights()) return;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            schedule: scheduleData, services: servicesData,
-            siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId
-          })
+        await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
+          method:'PUT', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({ schedule:scheduleData, services:servicesData, siteSeason:currentSeason, invertAutoWeek })
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      } catch (_) { showToast('Помилка збереження в Firebase'); }
-    }
-
-    // =========================================================
-    // НОВИНИ (portalNews + кеш реакцій + кружечок непрочитаних)
-    // =========================================================
-    function saveNewsCache() {
-      try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(newsData)); } catch (_) {}
-    }
-
-    function loadNewsCache() {
-      try {
-        const raw = localStorage.getItem(NEWS_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') newsData = parsed;
-        }
-      } catch (_) {}
-    }
-
-    async function loadNewsData() {
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalNews.json?_=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data && typeof data === 'object') {
-          newsData = data;
-          saveNewsCache();
-        } else if (data === null) {
-          newsData = {};
-          saveNewsCache();
-        }
-      } catch (err) {
-        console.warn('Не вдалося завантажити новини з Firebase:', err);
-      }
-      updateNewsBadge();
-      renderNewsFeed();
+      } catch (_) { showToast('Помилка збереження'); }
     }
 
     function updateNewsBadge() {
       const badge = document.getElementById('news-count-badge');
-      if (!badge) return;
-      const lastSeen = Number(localStorage.getItem(NEWS_SEEN_KEY) || 0);
-      const items = Object.values(newsData || {}).filter(n => n && typeof n === 'object' && n.title);
-
-      const unreadCount = items.filter(n => {
-        const isNew = (n.createdAt || 0) > lastSeen;
-        const reacted = n.reactions && n.reactions[VISITOR_ID];
-        return isNew && !reacted;
-      }).length;
-
-      if (unreadCount > 0) {
-        badge.textContent = unreadCount;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
+      const seen = Number(localStorage.getItem(NEWS_SEEN_KEY) || 0);
+      const count = Object.values(newsData || {}).filter(n => n?.title && (n.createdAt||0) > seen && !n.reactions?.[VISITOR_ID]).length;
+      badge.textContent = count; badge.classList.toggle('hidden', count === 0);
     }
-
     function openNewsModal() {
       document.getElementById('news-modal').classList.remove('hidden');
-      const maxTs = Object.values(newsData || {}).reduce((m, n) => Math.max(m, Number(n?.createdAt || 0)), Date.now());
-      localStorage.setItem(NEWS_SEEN_KEY, String(maxTs));
-      updateNewsBadge();
-      loadNewsData();
-      lucide.createIcons();
+      const maxTs = Object.values(newsData || {}).reduce((m, n) => Math.max(m, Number(n?.createdAt||0)), Date.now());
+      localStorage.setItem(NEWS_SEEN_KEY, String(maxTs)); updateNewsBadge(); loadNewsData();
     }
-
-    function closeNewsModal() {
-      document.getElementById('news-modal').classList.add('hidden');
+    function closeNewsModal() { document.getElementById('news-modal').classList.add('hidden'); }
+    async function loadNewsData() {
+      try {
+        const d = await (await fetch(`${FIREBASE_DB_URL}/portalNews.json?_=${Date.now()}`, { cache:'no-store' })).json();
+        newsData = d && typeof d === 'object' ? d : {};
+        localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(newsData));
+      } catch (_) {}
+      updateNewsBadge(); renderNewsFeed();
     }
-
-    function extractYouTubeEmbedUrl(url) {
-      if (!url) return null;
-      const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
-    }
-
-    function formatNewsDate(ts) {
-      if (!ts) return '';
-      const d = new Date(ts);
-      return d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }) +
-             ' о ' + d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function linkifyText(text) {
-      const safe = escapeHtml(text);
-      return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline accent-text font-semibold break-all">$1</a>');
-    }
-
     function renderNewsFeed() {
       const box = document.getElementById('news-feed-list');
-      if (!box) return;
       const canEdit = hasAdminRights();
-
-      const items = Object.entries(newsData || {})
-        .filter(([, n]) => n && typeof n === 'object' && n.title)
-        .map(([id, n]) => ({ id, ...n }))
-        .sort((a, b) => {
-          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-          return (b.createdAt || 0) - (a.createdAt || 0);
-        });
-
-      if (!items.length) {
-        box.innerHTML = `
-          <div class="text-center py-12 px-4">
-            <div class="text-4xl mb-2">📰</div>
-            <h4 class="font-extrabold text-base">Новин поки немає</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              ${canEdit ? 'Натисни «Опублікувати» вгорі, щоб додати перший пост із фото чи відео!' : 'Слідкуй за оновленнями від старости групи.'}
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = items.map((post) => {
-        const reactionsObj = (post.reactions && typeof post.reactions === 'object') ? post.reactions : {};
-        const myReaction = reactionsObj[VISITOR_ID] || '';
-
-        const counts = {};
-        REACTION_EMOJIS.forEach(e => { counts[e] = 0; });
-        Object.values(reactionsObj).forEach(val => {
-          if (typeof val === 'string') counts[val] = (counts[val] || 0) + 1;
-        });
-
-        const mediaParts = [];
-        if (post.image) {
-          mediaParts.push(`
-            <div class="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700/70 bg-slate-100 dark:bg-slate-800">
-              <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full max-h-96 object-cover" />
-            </div>
-          `);
-        }
-        if (post.video) {
-          const ytEmbed = extractYouTubeEmbedUrl(post.video);
-          if (ytEmbed) {
-            mediaParts.push(`
-              <div class="rounded-2xl overflow-hidden aspect-video bg-black border border-slate-200/70 dark:border-slate-700/70">
-                <iframe src="${escapeHtml(ytEmbed)}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
-              </div>
-            `);
-          } else {
-            mediaParts.push(`
-              <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-700/70">
-                <video src="${escapeHtml(post.video)}" controls preload="metadata" class="w-full max-h-96"></video>
-              </div>
-            `);
-          }
-        }
-
-        const adminBtns = canEdit ? `
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="toggleNewsPin('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="${post.pinned ? 'Відкріпити' : 'Закріпити'}">📌</button>
-            <button type="button" onclick="editNewsPost('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer" title="Редагувати">✏️</button>
-            <button type="button" onclick="deleteNewsPost('${escapeJs(post.id)}')" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 text-rose-600 text-xs cursor-pointer" title="Видалити">🗑️</button>
-          </div>
-        ` : '';
-
-        const reactionButtons = REACTION_EMOJIS.map(emoji => {
-          const active = myReaction === emoji;
-          const cnt = counts[emoji] || 0;
-          const isHeart = emoji === '❤️';
-          return `
-            <button type="button" onclick="setNewsReaction('${escapeJs(post.id)}', '${emoji}', this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer ${
-              active
-                ? (isHeart
-                    ? 'bg-rose-600 text-white shadow-sm ring-2 ring-rose-300 dark:ring-rose-500/40'
-                    : 'accent-solid text-white shadow-sm ring-2 ring-indigo-300/60')
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-slate-200/70 dark:border-slate-700'
-            }">
-              <span class="text-sm leading-none ${active ? 'heart-select' : ''}">${emoji}</span>
-              <span>${cnt}</span>
-            </button>
-          `;
+      const items = Object.entries(newsData || {}).filter(([,n]) => n?.title).map(([id,n]) => ({id,...n})).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || (b.createdAt||0)-(a.createdAt||0));
+      if (!items.length) { box.innerHTML = '<div class="text-center py-8 text-sm text-slate-400">Новин поки немає</div>'; return; }
+      box.innerHTML = items.map(post => {
+        const img = sanitizeHttpUrl(post.image);
+        const yt = extractYouTubeEmbedUrl(post.video);
+        const vid = !yt ? sanitizeHttpUrl(post.video) : '';
+        const reactions = post.reactions || {};
+        const my = reactions[VISITOR_ID] || '';
+        const rxHtml = REACTION_EMOJIS.map(em => {
+          const cnt = Object.values(reactions).filter(v => v === em).length;
+          return `<button type="button" data-post-id="${escapeHtml(post.id)}" data-emoji="${em}" class="rx-btn px-2.5 py-1 rounded-xl text-xs font-bold border cursor-pointer ${my===em?'accent-solid text-white':'bg-slate-50 dark:bg-slate-800'}">${em} ${cnt}</button>`;
         }).join('');
-
-        return `
-          <article class="bg-slate-50/90 dark:bg-slate-800/60 border ${myReaction === '❤️' ? 'border-rose-300 dark:border-rose-500/40' : 'border-slate-200/70 dark:border-slate-700/70'} rounded-3xl p-4 sm:p-5 space-y-3 animate-card">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  ${post.pinned ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">📌 Закріплено</span>` : ''}
-                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(formatNewsDate(post.createdAt))}</span>
-                </div>
-                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(post.title)}</h4>
-              </div>
-              ${adminBtns}
-            </div>
-
-            <div class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${linkifyText(post.content)}</div>
-
-            ${mediaParts.join('')}
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${reactionButtons}
-              </div>
-              <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(post.author || 'Адміністратор')}</span>
-            </div>
-          </article>
-        `;
+        const adminHtml = canEdit ? `<div class="flex gap-1"><button type="button" data-del-news="${escapeHtml(post.id)}" class="del-news-btn px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs cursor-pointer">🗑️</button></div>` : '';
+        return `<article class="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-4 space-y-2.5">
+          <div class="flex justify-between items-start gap-2"><h4 class="font-extrabold">${escapeHtml(post.title)}</h4>${adminHtml}</div>
+          <div class="text-sm whitespace-pre-line">${linkifyText(post.content)}</div>
+          ${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" class="w-full max-h-80 object-cover rounded-2xl">` : ''}
+          ${yt ? `<div class="aspect-video rounded-2xl overflow-hidden bg-black"><iframe src="${escapeHtml(yt)}" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="w-full h-full"></iframe></div>` : (vid ? `<video src="${escapeHtml(vid)}" controls preload="metadata" class="w-full max-h-80 rounded-2xl bg-black"></video>` : '')}
+          <div class="flex flex-wrap gap-1.5 pt-2">${rxHtml}</div>
+        </article>`;
       }).join('');
-      lucide.createIcons();
+      box.querySelectorAll('.rx-btn').forEach(btn => btn.addEventListener('click', () => setNewsReaction(btn.dataset.postId, btn.dataset.emoji)));
+      box.querySelectorAll('.del-news-btn').forEach(btn => btn.addEventListener('click', () => deleteNewsPost(btn.dataset.delNews)));
     }
-
-    async function setNewsReaction(postId, emoji, btnEl) {
-      if (!newsData[postId]) return;
-      if (!newsData[postId].reactions || typeof newsData[postId].reactions !== 'object') {
-        newsData[postId].reactions = {};
-      }
-      const current = newsData[postId].reactions[VISITOR_ID];
-      const nextValue = current === emoji ? null : emoji;
-
-      if (btnEl) {
-        btnEl.classList.add('heart-select');
-        setTimeout(() => btnEl.classList.remove('heart-select'), 360);
-      }
-
-      if (nextValue) newsData[postId].reactions[VISITOR_ID] = nextValue;
-      else delete newsData[postId].reactions[VISITOR_ID];
-
-      saveNewsCache();
-      updateNewsBadge();
-      renderNewsFeed();
-
-      try {
-        const url = `${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/reactions/${encodeURIComponent(VISITOR_ID)}.json`;
-        const res = nextValue
-          ? await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextValue) })
-          : await fetch(url, { method: 'DELETE' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      } catch (_) {
-        showToast('Реакцію збережено локально (перевір правила Firebase)');
-      }
+    async function setNewsReaction(postId, emoji) {
+      if (!ALLOWED_REACTIONS.has(emoji) || !newsData[postId]) return;
+      newsData[postId].reactions = newsData[postId].reactions || {};
+      const next = newsData[postId].reactions[VISITOR_ID] === emoji ? null : emoji;
+      if (next) newsData[postId].reactions[VISITOR_ID] = next; else delete newsData[postId].reactions[VISITOR_ID];
+      updateNewsBadge(); renderNewsFeed();
+      const url = `${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/reactions/${encodeURIComponent(VISITOR_ID)}.json`;
+      await fetch(url, next ? { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(next) } : { method:'DELETE' }).catch(()=>{});
     }
-
-    function openNewsEditorModal() {
-      if (!hasAdminRights()) return;
-      document.getElementById('news-editor-title').textContent = 'Новий пост';
-      document.getElementById('news-edit-id').value = '';
-      document.getElementById('news-title').value = '';
-      document.getElementById('news-content').value = '';
-      document.getElementById('news-pinned').checked = false;
-      clearNewsImage();
-      clearNewsVideo();
-      document.getElementById('news-editor-modal').classList.remove('hidden');
-    }
-
-    function editNewsPost(postId) {
-      if (!hasAdminRights() || !newsData[postId]) return;
-      const p = newsData[postId];
-      document.getElementById('news-editor-title').textContent = 'Редагувати новину';
-      document.getElementById('news-edit-id').value = postId;
-      document.getElementById('news-title').value = p.title || '';
-      document.getElementById('news-content').value = p.content || '';
-      document.getElementById('news-pinned').checked = Boolean(p.pinned);
-
-      clearNewsImage();
-      if (p.image) {
-        if (p.image.startsWith('data:')) document.getElementById('news-image-data').value = p.image;
-        else document.getElementById('news-image-url').value = p.image;
-        updateNewsImagePreview(p.image);
-      }
-
-      clearNewsVideo();
-      if (p.video) {
-        if (p.video.startsWith('data:')) {
-          document.getElementById('news-video-data').value = p.video;
-          const vPrev = document.getElementById('news-video-preview');
-          vPrev.src = p.video;
-          vPrev.classList.remove('hidden');
-          document.getElementById('news-video-clear').classList.remove('hidden');
-        } else {
-          document.getElementById('news-video-url').value = p.video;
-          document.getElementById('news-video-clear').classList.remove('hidden');
-        }
-      }
-      document.getElementById('news-editor-modal').classList.remove('hidden');
-    }
-
+    function openNewsEditorModal() { if (!hasAdminRights()) return; document.getElementById('news-form').reset(); document.getElementById('news-edit-id').value = ''; document.getElementById('news-editor-modal').classList.remove('hidden'); }
     function closeNewsEditorModal() { document.getElementById('news-editor-modal').classList.add('hidden'); }
-
-    function updateNewsImagePreview(src) {
-      const preview = document.getElementById('news-image-preview');
-      const clearBtn = document.getElementById('news-image-clear');
-      if (src) { preview.src = src; preview.classList.remove('hidden'); clearBtn.classList.remove('hidden'); }
-      else { preview.src = ''; preview.classList.add('hidden'); clearBtn.classList.add('hidden'); }
-    }
-
-    function clearNewsImage() {
-      document.getElementById('news-image-input').value = '';
-      document.getElementById('news-image-url').value = '';
-      document.getElementById('news-image-data').value = '';
-      updateNewsImagePreview('');
-    }
-
-    function clearNewsVideo() {
-      document.getElementById('news-video-input').value = '';
-      document.getElementById('news-video-url').value = '';
-      document.getElementById('news-video-data').value = '';
-      const vPrev = document.getElementById('news-video-preview');
-      vPrev.src = ''; vPrev.classList.add('hidden');
-      document.getElementById('news-video-clear').classList.add('hidden');
-    }
-
-    document.getElementById('news-image-input').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxSide = 960;
-          let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) {
-            if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
-            else { w = Math.round(w * (maxSide / h)); h = maxSide; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const compressed = canvas.toDataURL('image/jpeg', 0.8);
-          document.getElementById('news-image-data').value = compressed;
-          document.getElementById('news-image-url').value = '';
-          updateNewsImagePreview(compressed);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('news-image-url').addEventListener('input', (e) => {
-      const url = e.target.value.trim();
-      if (url) { document.getElementById('news-image-data').value = ''; updateNewsImagePreview(url); }
-      else if (!document.getElementById('news-image-data').value) updateNewsImagePreview('');
-    });
-
-    document.getElementById('news-video-input').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (file.size > 2.2 * 1024 * 1024) {
-        showToast('Відео завелике (>2 МБ). Краще встав посилання на YouTube!');
-        e.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('news-video-data').value = ev.target.result;
-        document.getElementById('news-video-url').value = '';
-        const vPrev = document.getElementById('news-video-preview');
-        vPrev.src = ev.target.result;
-        vPrev.classList.remove('hidden');
-        document.getElementById('news-video-clear').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('news-video-url').addEventListener('input', (e) => {
-      const url = e.target.value.trim();
-      if (url) { document.getElementById('news-video-data').value = ''; document.getElementById('news-video-clear').classList.remove('hidden'); }
-    });
-
     document.getElementById('news-form').onsubmit = async (e) => {
-      e.preventDefault();
-      if (!hasAdminRights()) return;
-
-      const editId = document.getElementById('news-edit-id').value;
-      const postId = editId || ('n_' + Date.now());
-      const existing = newsData[postId] || {};
-
-      const image = document.getElementById('news-image-data').value || document.getElementById('news-image-url').value.trim();
-      const video = document.getElementById('news-video-data').value || document.getElementById('news-video-url').value.trim();
-
-      const postObj = {
-        id: postId,
-        title: document.getElementById('news-title').value.trim(),
-        content: document.getElementById('news-content').value.trim(),
-        image: image || '',
-        video: video || '',
-        pinned: document.getElementById('news-pinned').checked,
-        createdAt: existing.createdAt || Date.now(),
-        author: existing.author || (currentUser?.firstname || currentUser?.nickname || 'Адміністратор'),
-        reactions: existing.reactions || {}
-      };
-
-      newsData[postId] = postObj;
-      saveNewsCache();
-      closeNewsEditorModal();
-      updateNewsBadge();
-      renderNewsFeed();
-
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(postObj)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast(editId ? 'Новину оновлено ✅' : 'Новину опубліковано! 📰');
-        await loadNewsData();
-      } catch (err) {
-        showToast('Помилка збереження в Firebase: ' + err.message);
-      }
+      e.preventDefault(); if (!hasAdminRights()) return;
+      const id = document.getElementById('news-edit-id').value || ('n_' + Date.now());
+      const post = { id, title:document.getElementById('news-title').value.trim(), content:document.getElementById('news-content').value.trim(), image:sanitizeHttpUrl(document.getElementById('news-image-url').value), video:sanitizeHttpUrl(document.getElementById('news-video-url').value), pinned:document.getElementById('news-pinned').checked, createdAt:Date.now(), reactions:newsData[id]?.reactions||{} };
+      newsData[id] = post; closeNewsEditorModal(); renderNewsFeed();
+      await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(id)}.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(post) });
     };
-
-    async function toggleNewsPin(postId) {
-      if (!hasAdminRights() || !newsData[postId]) return;
-      const newVal = !newsData[postId].pinned;
-      newsData[postId].pinned = newVal;
-      saveNewsCache();
-      renderNewsFeed();
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/pinned.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newVal)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено');
-      } catch (_) { showToast('Помилка оновлення в Firebase'); }
+    function deleteNewsPost(id) {
+      if (!hasAdminRights()) return;
+      confirmCallback = async () => { delete newsData[id]; renderNewsFeed(); await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(id)}.json`, { method:'DELETE' }); };
+      document.getElementById('confirm-text').textContent = 'Видалити новину?'; document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
-    function deleteNewsPost(postId) {
-      if (!hasAdminRights() || !newsData[postId]) return;
-      const title = newsData[postId].title || 'цю новину';
-      confirmCallback = async () => {
-        delete newsData[postId];
-        saveNewsCache();
-        updateNewsBadge();
-        renderNewsFeed();
-        try {
-          const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          showToast('Новину видалено');
-        } catch (_) { showToast('Помилка видалення в Firebase'); }
-      };
-      document.getElementById('confirm-text').textContent = `Видалити новину «${title}»?`;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    // --- ШВИДКІ СЕРВІСИ ---
     function renderServices() {
-      const section = document.getElementById('quick-services-section');
-      const scheduleSection = document.getElementById('tab-schedule');
       const list = document.getElementById('services-list');
-      if (!section || !list || !scheduleSection) return;
       const canEdit = hasAdminRights();
-      const items = servicesData.map((service, idx) => ({ service, idx })).filter(({ service }) => canEdit || !service.hidden);
-      if (!items.length && !canEdit) {
-        section.classList.add('hidden');
-        scheduleSection.classList.remove('lg:col-span-8');
-        scheduleSection.classList.add('lg:col-span-12');
-        return;
-      }
-      section.classList.remove('hidden');
-      scheduleSection.classList.remove('lg:col-span-12');
-      scheduleSection.classList.add('lg:col-span-8');
-
-      if (!items.length) {
-        list.innerHTML = `<div class="col-span-full bg-white/70 dark:bg-slate-900/70 rounded-2xl p-4 text-center text-xs text-slate-400 font-semibold border border-white/60 dark:border-slate-800">Сервісів ще немає.</div>`;
-        return;
-      }
-      list.innerHTML = items.map(({ service, idx }) => {
-        const isHidden = Boolean(service.hidden);
-        const icon = service.icon || '🔗';
-        const title = service.title || service.name || 'Сервіс';
-        const url = service.url || service.link || '#';
-        const desc = service.desc || service.description || '';
-        const adminControls = canEdit ? `
-          <div class="flex items-center gap-1 mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
-            <button type="button" onclick="toggleServiceHidden(${idx})" class="flex-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">${isHidden ? '👁️' : '🙈'}</button>
-            <button type="button" onclick="editService(${idx})" class="flex-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">✏️</button>
-            <button type="button" onclick="deleteService(${idx})" class="flex-1 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer">🗑️</button>
-          </div>
-        ` : '';
-        return `
-          <div class="group bg-white/85 dark:bg-slate-900/80 border border-white/70 dark:border-slate-800/80 shadow-sm rounded-2xl p-3 flex flex-col justify-between transition-all hover:-translate-y-0.5 ${isHidden ? 'opacity-60' : ''}">
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl accent-soft-bg flex items-center justify-center text-lg shrink-0">${escapeHtml(icon)}</div>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs sm:text-sm font-extrabold truncate text-slate-900 dark:text-white">${escapeHtml(title)}</div>
-                ${desc ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(desc)}</div>` : `<div class="text-[10px] accent-text font-semibold truncate">Відкрити ↗</div>`}
-              </div>
-            </a>
-            ${adminControls}
-          </div>
-        `;
+      const items = servicesData.map((s,i)=>({s,i})).filter(({s})=>canEdit||!s.hidden);
+      list.innerHTML = items.map(({s,i}) => {
+        const url = sanitizeHttpUrl(s.url) || '#';
+        return `<div class="bg-white/85 dark:bg-slate-900/80 rounded-2xl p-3 border border-white/70 dark:border-slate-800">
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer nofollow" class="flex items-center gap-2.5">
+            <span class="text-lg">${escapeHtml(s.icon||'🔗')}</span>
+            <div class="min-w-0 flex-1"><div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(s.title||'Сервіс')}</div><div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.desc||'')}</div></div>
+          </a>
+          ${canEdit ? `<div class="flex gap-1 mt-2"><button type="button" onclick="editService(${i})" class="flex-1 py-1 rounded-lg bg-slate-100 text-xs cursor-pointer">✏️</button><button type="button" onclick="deleteService(${i})" class="flex-1 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs cursor-pointer">🗑️</button></div>` : ''}
+        </div>`;
       }).join('');
-      lucide.createIcons();
     }
-
-    function openServiceModal() {
-      if (!hasAdminRights()) return;
-      document.getElementById('service-modal-title').textContent = 'Додати сервіс';
-      document.getElementById('service-edit-index').value = '';
-      document.getElementById('service-icon').value = '🔗';
-      document.getElementById('service-title').value = '';
-      document.getElementById('service-desc').value = '';
-      document.getElementById('service-url').value = '';
-      document.getElementById('service-hidden').checked = false;
-      document.getElementById('service-modal').classList.remove('hidden');
-    }
-    function editService(idx) {
-      if (!hasAdminRights() || !servicesData[idx]) return;
-      const s = servicesData[idx];
-      document.getElementById('service-modal-title').textContent = 'Редагувати сервіс';
-      document.getElementById('service-edit-index').value = idx;
-      document.getElementById('service-icon').value = s.icon || '🔗';
-      document.getElementById('service-title').value = s.title || s.name || '';
-      document.getElementById('service-desc').value = s.desc || s.description || '';
-      document.getElementById('service-url').value = s.url || s.link || '';
-      document.getElementById('service-hidden').checked = Boolean(s.hidden);
-      document.getElementById('service-modal').classList.remove('hidden');
-    }
+    function openServiceModal() { document.getElementById('service-form').reset(); document.getElementById('service-edit-index').value=''; document.getElementById('service-modal').classList.remove('hidden'); }
+    function editService(i) { const s = servicesData[i]; if(!s) return; document.getElementById('service-edit-index').value=i; document.getElementById('service-icon').value=s.icon||'🔗'; document.getElementById('service-title').value=s.title||''; document.getElementById('service-desc').value=s.desc||''; document.getElementById('service-url').value=s.url||''; document.getElementById('service-hidden').checked=Boolean(s.hidden); document.getElementById('service-modal').classList.remove('hidden'); }
     function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
-    function toggleServiceHidden(idx) { if (!hasAdminRights() || !servicesData[idx]) return; servicesData[idx].hidden = !servicesData[idx].hidden; renderServices(); saveCloudData(); }
-    function deleteService(idx) {
-      if (!hasAdminRights() || !servicesData[idx]) return;
-      confirmCallback = async () => { servicesData.splice(idx, 1); renderServices(); await saveCloudData(); showToast('Сервіс видалено'); };
-      document.getElementById('confirm-text').textContent = `Видалити сервіс «${servicesData[idx].title || 'сервіс'}»?`;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
+    function deleteService(i) { confirmCallback = async ()=>{ servicesData.splice(i,1); renderServices(); await saveCloudData(); }; document.getElementById('confirm-text').textContent='Видалити сервіс?'; document.getElementById('confirm-modal').classList.remove('hidden'); }
     document.getElementById('service-form').onsubmit = async (e) => {
-      e.preventDefault();
-      if (!hasAdminRights()) return;
+      e.preventDefault(); if(!hasAdminRights()) return;
       const idx = document.getElementById('service-edit-index').value;
-      const obj = {
-        icon: document.getElementById('service-icon').value.trim() || '🔗',
-        title: document.getElementById('service-title').value.trim(),
-        desc: document.getElementById('service-desc').value.trim(),
-        url: document.getElementById('service-url').value.trim(),
-        hidden: document.getElementById('service-hidden').checked
-      };
-      if (idx !== '') servicesData[Number(idx)] = obj; else servicesData.push(obj);
-      closeServiceModal(); renderServices(); await saveCloudData(); showToast('Сервіс збережено');
+      const obj = { icon:document.getElementById('service-icon').value.trim()||'🔗', title:document.getElementById('service-title').value.trim(), desc:document.getElementById('service-desc').value.trim(), url:sanitizeHttpUrl(document.getElementById('service-url').value), hidden:document.getElementById('service-hidden').checked };
+      if (!obj.url) { showToast('Потрібен коректний http/https URL'); return; }
+      if (idx!=='') servicesData[Number(idx)]=obj; else servicesData.push(obj);
+      closeServiceModal(); renderServices(); await saveCloudData();
     };
 
-    function renderDateAndWeek() {
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
-      const timeStr = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const activeWeek = getActiveWeekType();
-      const wLabel = activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник';
-      document.getElementById('current-date-label').textContent = `${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)} • ${timeStr}`;
-      document.getElementById('week-badge-header').textContent = wLabel;
-      const modeLabel = document.getElementById('admin-week-mode-label');
-      if (modeLabel) modeLabel.textContent = weekMode === 'auto' ? `Авто (${wLabel})` : `Вручну: ${wLabel}`;
-      const swapStatus = document.getElementById('admin-auto-swap-status');
-      if (swapStatus) swapStatus.textContent = invertAutoWeek ? 'Поміняно місцями' : 'Стандартний порядок';
-      document.querySelectorAll('.week-mode-btn').forEach(btn => {
-        const active = btn.dataset.weekMode === weekMode;
-        btn.className = active
-          ? "week-mode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold accent-solid text-white cursor-pointer"
-          : "week-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 cursor-pointer";
-      });
-    }
-
+    const daysNames = {1:'Понеділок',2:'Вівторок',3:'Середа',4:'Четвер',5:"П'ятниця"};
     function renderSchedule() {
       const list = document.getElementById('schedule-list');
       const canEdit = hasAdminRights();
       const activeWeek = getActiveWeekType();
-      document.querySelectorAll('.day-pill').forEach(btn => {
-        const active = Number(btn.dataset.day) === currentDay;
-        btn.className = active
-          ? "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer accent-solid border-transparent text-white shadow-lg"
-          : "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer bg-white/75 dark:bg-slate-900/75 border-white/60 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800";
-      });
-      document.getElementById('selected-day-title').innerHTML = `${daysNames[currentDay]} <span class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-soft-bg">${activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}</span>`;
-      if (!cloudLoaded) {
-        list.innerHTML = `<div class="bg-white/70 dark:bg-slate-900/70 rounded-3xl p-8 text-center text-sm text-slate-400 font-semibold">Завантаження розкладу з Firebase...</div>`;
-        return;
-      }
+      document.querySelectorAll('.day-pill').forEach(b => b.className = Number(b.dataset.day)===currentDay ? 'day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border accent-solid text-white cursor-pointer' : 'day-pill shrink-0 flex flex-col items-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border bg-white/75 dark:bg-slate-900/75 cursor-pointer');
+      document.getElementById('selected-day-title').textContent = daysNames[currentDay];
+      if (!cloudLoaded) { list.innerHTML = '<div class="p-8 text-center text-sm text-slate-400">Завантаження...</div>'; return; }
       const raw = scheduleData[currentDay] || [];
-      const allEntries = raw.map((lesson, idx) => ({ lesson, idx, lWeek: lesson.week || 'always', matchesWeek: (lesson.week || 'always') === 'always' || (lesson.week || 'always') === activeWeek }));
-      const entries = allEntries.filter(({ lesson, matchesWeek }) => canEdit ? true : (!lesson.hidden && matchesWeek));
-      const activeEntries = entries.filter(({ lesson, matchesWeek }) => !lesson.hidden && matchesWeek);
-      document.getElementById('day-class-count').textContent = getPluralPairs(activeEntries.length);
-
-      if (!entries.length) {
-        list.innerHTML = `<div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl rounded-3xl p-10 text-center border border-white/60 dark:border-slate-800"><div class="text-4xl mb-2">🛋️</div><h3 class="font-extrabold text-lg">Сьогодні пар немає!</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Для тижня «${activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}» занять не заплановано.</p></div>`;
-        return;
-      }
-
-      list.innerHTML = entries.map(({ lesson, idx, lWeek, matchesWeek }, i) => {
-        const plat = detectPlatform(lesson.link, lesson.room, lesson.platform);
-        const isLive = matchesWeek && getLessonStatus(currentDay, lesson.time) === 'live';
-        const isHidden = Boolean(lesson.hidden);
-        const isOtherWeek = !matchesWeek;
-        const weekBadge = lWeek === 'always' ? '' : (lWeek === 'numerator' ? `<span class="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">Чисельник</span>` : `<span class="px-2 py-0.5 rounded-xl text-[11px] font-bold bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">Знаменник</span>`);
-        const avatarHtml = lesson.image ? `<img src="${escapeHtml(lesson.image)}" alt="${escapeHtml(lesson.name)}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border border-slate-200/80 dark:border-slate-700 shadow-sm shrink-0" />` : '';
-        const adminBtns = canEdit ? `<div class="flex items-center gap-1 mt-1"><button type="button" onclick="toggleLessonHidden(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">${isHidden ? '👁️' : '🙈'}</button><button type="button" onclick="editLesson(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs cursor-pointer">✏️</button><button type="button" onclick="deleteLesson(${currentDay}, ${idx})" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs cursor-pointer">🗑️</button></div>` : '';
-        return `
-          <article class="animate-card bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border ${isLive ? 'accent-border shadow-glow' : 'border-white/70 dark:border-slate-800/80 shadow-glass dark:shadow-glass-dark'} ${isHidden || isOtherWeek ? 'opacity-60' : ''} rounded-3xl p-4 sm:p-5 transition-all hover:-translate-y-0.5" style="animation-delay:${i * 40}ms">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="flex items-start gap-3 flex-1">
-                ${avatarHtml}
-                <div class="space-y-2 flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800"><i data-lucide="clock" class="w-3.5 h-3.5 accent-text"></i>${escapeHtml(lesson.time)}</span>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold ${getTypeBadge(lesson.type)}">${escapeHtml(lesson.type)}</span>
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold ${plat.badgeClass}"><i data-lucide="${plat.icon}" class="w-3.5 h-3.5"></i>${escapeHtml(plat.label)}</span>
-                    ${weekBadge}
-                    ${isLive ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>Зараз триває</span>` : ''}
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(lesson.name)}</h3>
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.teacher)}</span>
-                    <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>${escapeHtml(lesson.room)}</span>
-                  </div>
-                </div>
-              </div>
-              <div class="flex sm:flex-col items-center sm:items-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800 shrink-0">
-                <a href="${escapeHtml(lesson.link)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold accent-solid text-white shadow-sm"><span>Перейти</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
-                <button type="button" onclick="copyToClipboard('${escapeJs(lesson.link)}')" class="flex-1 sm:flex-none w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 cursor-pointer"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Копіювати</span></button>
-                ${adminBtns}
-              </div>
+      const rows = raw.map((l,i)=>({l,i})).filter(({l})=>canEdit||(!l.hidden && ((l.week||'always')==='always'||l.week===activeWeek)));
+      document.getElementById('day-class-count').textContent = `${rows.length} пар`;
+      list.innerHTML = rows.length ? rows.map(({l,i}) => {
+        const url = sanitizeHttpUrl(l.link) || '#';
+        return `<article class="animate-card bg-white/80 dark:bg-slate-900/75 rounded-3xl p-4 sm:p-5 border border-white/70 dark:border-slate-800 space-y-2">
+          <div class="flex flex-wrap justify-between gap-2">
+            <div><span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800">${escapeHtml(l.time)}</span> <span class="text-xs font-bold accent-soft-bg px-2.5 py-1 rounded-xl">${escapeHtml(l.type||'')}</span></div>
+            <div class="flex gap-2">
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer nofollow" class="px-3.5 py-1.5 rounded-2xl text-xs font-bold accent-solid text-white">Перейти</a>
+              <button type="button" onclick="copyToClipboard('${escapeHtml(url)}')" class="px-3 py-1.5 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 cursor-pointer">Копіювати</button>
+              ${canEdit?`<button type="button" onclick="editLesson(${currentDay},${i})" class="px-2 py-1 text-xs cursor-pointer">✏️</button><button type="button" onclick="deleteLesson(${currentDay},${i})" class="px-2 py-1 text-xs text-rose-600 cursor-pointer">🗑️</button>`:''}
             </div>
-          </article>`;
-      }).join('');
-      lucide.createIcons();
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold">${escapeHtml(l.name)}</h3>
+          <div class="text-xs text-slate-500">${escapeHtml(l.teacher)} • ${escapeHtml(l.room)}</div>
+        </article>`;
+      }).join('') : '<div class="p-8 text-center text-sm text-slate-400">Пар немає</div>';
     }
-
-    function updateLessonImagePreview(dataUrl) {
-      const preview = document.getElementById('lesson-image-preview');
-      const clearBtn = document.getElementById('lesson-image-clear');
-      document.getElementById('lesson-image-data').value = dataUrl || '';
-      if (dataUrl) { preview.src = dataUrl; preview.classList.remove('hidden'); clearBtn.classList.remove('hidden'); }
-      else { preview.src = ''; preview.classList.add('hidden'); clearBtn.classList.add('hidden'); }
-    }
-    function clearLessonImage() { document.getElementById('lesson-image-input').value = ''; updateLessonImagePreview(''); }
-    document.getElementById('lesson-image-input').addEventListener('change', (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxSide = 256; let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } }
-          const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          updateLessonImagePreview(canvas.toDataURL('image/jpeg', 0.8));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-    function openAddModal() { document.getElementById('modal-title').textContent = 'Додати пару'; document.getElementById('edit-index').value = ''; document.getElementById('lesson-day').value = currentDay; ['lesson-time','lesson-name','lesson-teacher','lesson-room','lesson-link'].forEach(id => document.getElementById(id).value = ''); clearLessonImage(); document.getElementById('lesson-modal').classList.remove('hidden'); }
-    function editLesson(day, idx) { const l = scheduleData[day]?.[idx]; if (!l) return; document.getElementById('modal-title').textContent = 'Редагувати пару'; document.getElementById('edit-index').value = idx; document.getElementById('lesson-day').value = day; document.getElementById('lesson-week').value = l.week || 'always'; document.getElementById('lesson-time').value = l.time; document.getElementById('lesson-type').value = l.type || 'Лекція'; document.getElementById('lesson-platform').value = l.platform || 'auto'; document.getElementById('lesson-name').value = l.name; document.getElementById('lesson-teacher').value = l.teacher; document.getElementById('lesson-room').value = l.room; document.getElementById('lesson-link').value = l.link; updateLessonImagePreview(l.image || ''); document.getElementById('lesson-modal').classList.remove('hidden'); }
+    function openAddModal() { document.getElementById('lesson-form').reset(); document.getElementById('edit-index').value=''; document.getElementById('lesson-day').value=currentDay; document.getElementById('lesson-modal').classList.remove('hidden'); }
+    function editLesson(d,i) { const l=scheduleData[d]?.[i]; if(!l) return; document.getElementById('edit-index').value=i; document.getElementById('lesson-day').value=d; document.getElementById('lesson-week').value=l.week||'always'; document.getElementById('lesson-time').value=l.time||''; document.getElementById('lesson-type').value=l.type||'Лекція'; document.getElementById('lesson-name').value=l.name||''; document.getElementById('lesson-teacher').value=l.teacher||''; document.getElementById('lesson-room').value=l.room||''; document.getElementById('lesson-link').value=l.link||''; document.getElementById('lesson-modal').classList.remove('hidden'); }
     function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
-    function toggleLessonHidden(day, idx) { if (!hasAdminRights() || !scheduleData[day]?.[idx]) return; scheduleData[day][idx].hidden = !scheduleData[day][idx].hidden; saveCloudData(); renderSchedule(); }
-    function deleteLesson(day, idx) { const l = scheduleData[day]?.[idx]; if (!l) return; confirmCallback = async () => { scheduleData[day].splice(idx, 1); renderSchedule(); await saveCloudData(); }; document.getElementById('confirm-text').textContent = `Видалити пару «${l.name}»?`; document.getElementById('confirm-modal').classList.remove('hidden'); }
+    function deleteLesson(d,i) { confirmCallback = async ()=>{ scheduleData[d].splice(i,1); renderSchedule(); await saveCloudData(); }; document.getElementById('confirm-text').textContent='Видалити пару?'; document.getElementById('confirm-modal').classList.remove('hidden'); }
     document.getElementById('lesson-form').onsubmit = async (e) => {
-      e.preventDefault(); if (!hasAdminRights()) return;
-      const day = document.getElementById('lesson-day').value; const idx = document.getElementById('edit-index').value;
-      const obj = { time: document.getElementById('lesson-time').value, type: document.getElementById('lesson-type').value, week: document.getElementById('lesson-week').value, platform: document.getElementById('lesson-platform').value, name: document.getElementById('lesson-name').value, teacher: document.getElementById('lesson-teacher').value, room: document.getElementById('lesson-room').value, link: document.getElementById('lesson-link').value, image: document.getElementById('lesson-image-data').value || '', hidden: idx !== '' ? Boolean(scheduleData[day]?.[idx]?.hidden) : false };
-      if (!scheduleData[day]) scheduleData[day] = [];
-      if (idx !== '') scheduleData[day][idx] = obj; else scheduleData[day].push(obj);
-      closeAddModal(); currentDay = Number(day); renderSchedule(); await saveCloudData(); showToast('Пару збережено');
+      e.preventDefault(); if(!hasAdminRights()) return;
+      const d = document.getElementById('lesson-day').value, idx = document.getElementById('edit-index').value;
+      const link = sanitizeHttpUrl(document.getElementById('lesson-link').value);
+      if (!link) { showToast('Потрібен коректний http/https URL'); return; }
+      const obj = { time:document.getElementById('lesson-time').value.trim(), type:document.getElementById('lesson-type').value, week:document.getElementById('lesson-week').value, name:document.getElementById('lesson-name').value.trim(), teacher:document.getElementById('lesson-teacher').value.trim(), room:document.getElementById('lesson-room').value.trim(), link, hidden:false };
+      scheduleData[d] = scheduleData[d] || [];
+      if (idx!=='') scheduleData[d][Number(idx)]=obj; else scheduleData[d].push(obj);
+      closeAddModal(); currentDay = Number(d); renderSchedule(); await saveCloudData();
     };
 
     function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
-    document.getElementById('confirm-yes-btn').onclick = async () => {
-      if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); }
-    };
+    document.getElementById('confirm-yes-btn').onclick = async () => { if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); } };
 
     document.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('tl_theme') === 'dark') document.documentElement.classList.add('dark');
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
-        localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      });
-      document.querySelectorAll('.day-pill').forEach(btn => {
-        btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); });
-      });
-
-      loadNewsCache();
-      updateNewsBadge();
-      renderDateAndWeek();
-      applySeasonUI();
-      restoreAdminSession();
-      loadCloudData();
-      loadNewsData();
-      lucide.createIcons();
-
-      setInterval(() => { renderDateAndWeek(); updateNewYearCountdown(); }, 1000);
-      setInterval(() => { renderSchedule(); }, 30000);
-      setInterval(loadCloudData, 60000);
-      setInterval(loadNewsData, 30000);
+      document.getElementById('theme-toggle').onclick = () => { document.documentElement.classList.toggle('dark'); localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); };
+      document.querySelectorAll('.day-pill').forEach(b => b.onclick = () => { currentDay = Number(b.dataset.day); renderSchedule(); });
+      try { newsData = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || '{}') || {}; } catch (_) {}
+      updateNewsBadge(); applySeasonUI(); loadCloudData(); loadNewsData(); lucide.createIcons();
     });
   </script>
 </body>
