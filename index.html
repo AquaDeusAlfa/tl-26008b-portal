@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.tailwindcss.com https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;" />
   <title>ТЛ-26008Б • Навчальний портал НУБіП України</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -31,6 +31,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase Compat SDK (Auth + Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
   <style>
     :root,
@@ -239,7 +243,7 @@
     </div>
   </div>
 
-  <!-- MODALS (структура збережена) -->
+  <!-- MODALS -->
   <div id="news-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden z-[65] flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
@@ -351,12 +355,12 @@
       <div class="text-center mb-5 pt-2">
         <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
         <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Розклад і новини відкриті всім.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Email та пароль з Firebase Auth.</p>
       </div>
       <form id="login-form" class="space-y-3">
-        <input type="text" id="login-nickname" autocomplete="username" placeholder="Логін адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <input type="email" id="login-nickname" autocomplete="username" placeholder="Email адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
         <input type="password" id="login-password" autocomplete="current-password" placeholder="Пароль" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний логін або пароль.</p>
+        <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">Неправильний email, пароль або немає прав адміна.</p>
         <button type="submit" class="accent-solid w-full py-2.5 rounded-2xl text-xs font-bold text-white cursor-pointer">Увійти</button>
       </form>
     </div>
@@ -457,12 +461,22 @@
   </div>
 
   <script>
-    const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
-    const ADMIN_SESSION_KEY = "tl26008_admin_session_v2";
-    const VISITOR_ID_KEY = "tl26008_visitor_id_v1";
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC6YdYcKQ80Kna15AkU1R0hspTysL_Bqpg",
+      authDomain: "tl-26008.firebaseapp.com",
+      databaseURL: "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "tl-26008",
+      storageBucket: "tl-26008.firebasestorage.app",
+      messagingSenderId: "40161869033",
+      appId: "1:40161869033:web:209fc2820f5f54b9df8478"
+    };
+    const FIREBASE_DB_URL = FIREBASE_CONFIG.databaseURL;
+
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const fbAuth = firebase.auth();
+
     const NEWS_CACHE_KEY = "tl26008_news_cache_v1";
     const NEWS_SEEN_KEY = "tl26008_news_seen_ts_v1";
-    const SUPER_ADMIN_NICKS = ["Ivan", "Ivan4ik100"];
     const LESSON_DURATION_MINUTES = 80;
     const REACTION_EMOJIS = ["❤️", "🔥", "👍", "😂", "😮"];
     const ALLOWED_REACTIONS = new Set(REACTION_EMOJIS);
@@ -471,17 +485,6 @@
     const tgUser = tgWebApp?.initDataUnsafe?.user || null;
     if (tgWebApp) { try { tgWebApp.ready(); tgWebApp.expand(); } catch (_) {} }
     if (tgUser?.id) document.getElementById('tg-badge')?.classList.remove('hidden');
-
-    function getVisitorId() {
-      if (tgUser?.id) return `tg_${tgUser.id}`;
-      let vid = localStorage.getItem(VISITOR_ID_KEY);
-      if (!vid) {
-        vid = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-        localStorage.setItem(VISITOR_ID_KEY, vid);
-      }
-      return vid;
-    }
-    const VISITOR_ID = getVisitorId();
 
     const SEASON_META = {
       winter: { label: "❄️ Зима", badge: "🎄" },
@@ -495,6 +498,8 @@
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
     let weekMode = 'auto';
     let invertAutoWeek = false;
+    let isAdminUser = false;
+    let authReadyPromise = null;
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -514,6 +519,48 @@
       } catch (_) {}
       return '';
     }
+
+    async function getAuthToken(allowAnon = true) {
+      let user = fbAuth.currentUser;
+      if (!user && allowAnon) {
+        if (!authReadyPromise) {
+          authReadyPromise = fbAuth.signInAnonymously().catch(() => null).finally(() => { authReadyPromise = null; });
+        }
+        const cred = await authReadyPromise;
+        user = cred?.user || fbAuth.currentUser;
+      }
+      if (!user) return null;
+      return user.getIdToken();
+    }
+
+    async function dbFetch(path, { method = 'GET', body = undefined, requireAuth = false } = {}) {
+      const token = await getAuthToken(true);
+      if (requireAuth && !token) throw new Error('AUTH_REQUIRED');
+      const sep = path.includes('?') ? '&' : '?';
+      const url = `${FIREBASE_DB_URL}${path}${token ? `${sep}auth=${encodeURIComponent(token)}` : ''}`;
+      const opts = { method, cache: 'no-store' };
+      if (body !== undefined) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function checkAdminFlag(user) {
+      if (!user || user.isAnonymous) { isAdminUser = false; updateAdminUI(); return false; }
+      try {
+        const val = await dbFetch(`/admins/${encodeURIComponent(user.uid)}.json`, { requireAuth: true });
+        isAdminUser = val === true;
+      } catch (_) {
+        isAdminUser = false;
+      }
+      updateAdminUI();
+      return isAdminUser;
+    }
+
+    function hasAdminRights() { return isAdminUser; }
 
     function getAutoWeekType() {
       const d = new Date(), start = new Date(d.getFullYear(), 0, 1);
@@ -635,51 +682,7 @@
     const daysNames = { 1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця" };
     let currentDay = new Date().getDay(); if (currentDay === 0 || currentDay === 6) currentDay = 1;
     let scheduleData = {}, servicesData = [], attendanceData = {}, storedWeekId = '', cloudLoaded = false;
-    let newsData = {}, currentUser = null, pendingAction = null, confirmCallback = null;
-
-    function sanitizeDbKey(s) { return String(s || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
-    function isSuperAdminNick(nick) { const v = String(nick || '').replace(/^@/, '').trim().toLowerCase(); return SUPER_ADMIN_NICKS.some(n => n.toLowerCase() === v); }
-    function isAdminRecord(user, key = '') { return Boolean(user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key))); }
-    function hasAdminRights() { return Boolean(currentUser && currentUser._verified === true && (currentUser.isAdmin || isSuperAdminNick(currentUser.nickname))); }
-
-    const PASSWORD_HASH_ITERATIONS = 310000;
-    function randomSaltHex(bytesLen = 16) {
-      const arr = new Uint8Array(bytesLen);
-      crypto.getRandomValues(arr);
-      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
-    }
-    async function deriveHash(password, saltHex, iterations = PASSWORD_HASH_ITERATIONS) {
-      const salt = new Uint8Array(saltHex.match(/.{1,2}/g).map(p => parseInt(p, 16)));
-      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
-      return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
-    }
-    async function verifyPassword(user, password) {
-      if (user?.passwordHash && user?.passwordSalt) {
-        const supplied = await deriveHash(password, user.passwordSalt, Number(user.passwordIterations) || PASSWORD_HASH_ITERATIONS);
-        return supplied === user.passwordHash;
-      }
-      return typeof user?.password === 'string' && user.password.length > 0 && user.password === password;
-    }
-
-    function logSecurityEvent(event, key) {
-      console.warn('[SEC]', JSON.stringify({ ts: new Date().toISOString(), event, userKey: String(key || '').slice(0, 32) }));
-    }
-
-    // Виправлено: більше не відновлюємо права адміна з localStorage без перевірки пароля (лише короткочасна сесія вкладки після реального входу)
-    async function restoreAdminSession() {
-      try {
-        localStorage.removeItem('tl26008_admin_session_v1');
-        const saved = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || 'null');
-        if (!saved?.dbKey || !saved?.exp || Date.now() > saved.exp) return;
-        const dbKey = sanitizeDbKey(saved.dbKey);
-        const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' })).json();
-        if (isAdminRecord(user, dbKey) && saved.sig === user.passwordHash) {
-          currentUser = { ...user, dbKey, isAdmin: true, _verified: true };
-          updateAdminUI();
-        }
-      } catch (_) {}
-    }
+    let newsData = {}, pendingAction = null, confirmCallback = null;
 
     function updateAdminUI() {
       const isAdmin = hasAdminRights();
@@ -699,39 +702,35 @@
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
     function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); renderDateAndWeek(); lucide.createIcons(); }
     function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
-    function logoutUser() { currentUser = null; sessionStorage.removeItem(ADMIN_SESSION_KEY); localStorage.removeItem('tl26008_admin_session_v1'); closeAdminPanel(); updateAdminUI(); }
+
+    async function logoutUser() {
+      closeAdminPanel();
+      try { await fbAuth.signOut(); } catch (_) {}
+      isAdminUser = false;
+      updateAdminUI();
+      await getAuthToken(true);
+      showToast('Вихід виконано');
+    }
 
     document.getElementById('login-form').onsubmit = async (e) => {
       e.preventDefault();
-      const key = sanitizeDbKey(document.getElementById('login-nickname').value);
+      const email = document.getElementById('login-nickname').value.trim();
       const pw = document.getElementById('login-password').value;
       const err = document.getElementById('login-error');
       err.classList.add('hidden');
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP');
-        const user = await res.json();
-        if (!isAdminRecord(user, key) || !(await verifyPassword(user, pw))) {
-          logSecurityEvent('failed_admin_login', key);
+        const cred = await fbAuth.signInWithEmailAndPassword(email, pw);
+        const ok = await checkAdminFlag(cred.user);
+        if (!ok) {
+          err.textContent = 'Акаунт не має прав адміністратора (перевірте admins/<UID>: true).';
           err.classList.remove('hidden');
           return;
         }
-        let sig = user.passwordHash || '';
-        if (!user.passwordHash && typeof user.password === 'string') {
-          const salt = randomSaltHex(16);
-          sig = await deriveHash(pw, salt, PASSWORD_HASH_ITERATIONS);
-          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ passwordSalt: salt, passwordHash: sig, passwordIterations: PASSWORD_HASH_ITERATIONS, password: null })
-          }).catch(() => {});
-        }
-        currentUser = { ...user, dbKey: key, isAdmin: true, _verified: true };
-        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ dbKey: key, sig, exp: Date.now() + 3600_000 }));
-        closeAuthModal(); updateAdminUI(); showToast('Вхід виконано 🛡️');
+        closeAuthModal();
+        showToast('Вхід виконано 🛡️');
         if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
       } catch (_) {
-        logSecurityEvent('login_error', key);
+        err.textContent = 'Неправильний email, пароль або немає прав адміна.';
         err.classList.remove('hidden');
       }
     };
@@ -739,27 +738,21 @@
     async function loadAdminsList() {
       const box = document.getElementById('admin-users-list');
       if (!hasAdminRights()) { box.innerHTML = ''; return; }
-      try {
-        const users = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
-        const admins = Object.entries(users).filter(([k, u]) => isAdminRecord(u, k));
-        box.innerHTML = admins.map(([k, u]) => `
-          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
-            <div>
-              <div class="text-xs font-bold">${escapeHtml(`${u.firstname || ''} ${u.lastname || ''}`.trim() || k)}</div>
-              <div class="text-[11px] text-slate-500">@${escapeHtml(u.username || u.nickname || k)}</div>
-            </div>
-            <span class="text-[11px] font-bold accent-soft-bg px-2.5 py-1 rounded-lg">${isSuperAdminNick(k) ? '👑 Головний' : '🛡️ Адмін'}</span>
+      const u = fbAuth.currentUser;
+      box.innerHTML = u ? `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
+          <div>
+            <div class="text-xs font-bold">${escapeHtml(u.email || 'Адміністратор')}</div>
+            <div class="text-[11px] text-slate-500 font-mono">UID: ${escapeHtml(u.uid)}</div>
           </div>
-        `).join('');
-      } catch (_) { box.innerHTML = ''; }
+          <span class="text-[11px] font-bold accent-soft-bg px-2.5 py-1 rounded-lg">🛡️ Адмін</span>
+        </div>` : '';
     }
 
     async function loadCloudData() {
       const badge = document.getElementById('sync-status');
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalData.json?_=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const data = await dbFetch('/portalData.json');
         if (data && typeof data === 'object') {
           scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
           servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : (data.services ? Object.values(data.services).filter(Boolean) : []);
@@ -781,11 +774,11 @@
     async function saveCloudData() {
       if (!hasAdminRights()) return;
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalData.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ schedule: scheduleData, services: servicesData, siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId })
+        await dbFetch('/portalData.json', {
+          method: 'PUT',
+          requireAuth: true,
+          body: { schedule: scheduleData, services: servicesData, siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId }
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
       } catch (_) { showToast('Помилка збереження в Firebase (перевірте Rules)'); }
     }
 
@@ -794,9 +787,7 @@
 
     async function loadNewsData() {
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalNews.json?_=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const data = await dbFetch('/portalNews.json');
         if (data && typeof data === 'object') { newsData = data; saveNewsCache(); }
         else if (data === null) { newsData = {}; saveNewsCache(); }
       } catch (err) { console.warn('Не вдалося завантажити новини з Firebase:', err); }
@@ -806,9 +797,10 @@
     function updateNewsBadge() {
       const badge = document.getElementById('news-count-badge');
       if (!badge) return;
+      const uid = fbAuth.currentUser?.uid || '';
       const lastSeen = Number(localStorage.getItem(NEWS_SEEN_KEY) || 0);
       const items = Object.values(newsData || {}).filter(n => n && typeof n === 'object' && n.title);
-      const unreadCount = items.filter(n => (n.createdAt || 0) > lastSeen && !(n.reactions && n.reactions[VISITOR_ID])).length;
+      const unreadCount = items.filter(n => (n.createdAt || 0) > lastSeen && !(uid && n.reactions && n.reactions[uid])).length;
       if (unreadCount > 0) { badge.textContent = unreadCount; badge.classList.remove('hidden'); }
       else badge.classList.add('hidden');
     }
@@ -846,6 +838,7 @@
       const box = document.getElementById('news-feed-list');
       if (!box) return;
       const canEdit = hasAdminRights();
+      const uid = fbAuth.currentUser?.uid || '';
       const items = Object.entries(newsData || {}).filter(([, n]) => n && typeof n === 'object' && n.title).map(([id, n]) => ({ id, ...n }))
         .sort((a, b) => (Boolean(b.pinned) !== Boolean(a.pinned) ? (b.pinned ? 1 : -1) : (b.createdAt || 0) - (a.createdAt || 0)));
       if (!items.length) {
@@ -854,7 +847,7 @@
       }
       box.innerHTML = items.map((post) => {
         const reactionsObj = (post.reactions && typeof post.reactions === 'object') ? post.reactions : {};
-        const myReaction = reactionsObj[VISITOR_ID] || '';
+        const myReaction = uid ? (reactionsObj[uid] || '') : '';
         const counts = {}; REACTION_EMOJIS.forEach(e => { counts[e] = 0; });
         Object.values(reactionsObj).forEach(val => { if (typeof val === 'string' && ALLOWED_REACTIONS.has(val)) counts[val] = (counts[val] || 0) + 1; });
 
@@ -903,16 +896,21 @@
 
     async function setNewsReaction(postId, emoji, btnEl) {
       if (!ALLOWED_REACTIONS.has(emoji) || !newsData[postId]) return;
+      const token = await getAuthToken(true);
+      const uid = fbAuth.currentUser?.uid;
+      if (!token || !uid) { showToast('Увімкніть Anonymous Auth у Firebase для реакцій'); return; }
       newsData[postId].reactions = newsData[postId].reactions || {};
-      const nextValue = newsData[postId].reactions[VISITOR_ID] === emoji ? null : emoji;
+      const nextValue = newsData[postId].reactions[uid] === emoji ? null : emoji;
       if (btnEl) { btnEl.classList.add('heart-select'); setTimeout(() => btnEl.classList.remove('heart-select'), 360); }
-      if (nextValue) newsData[postId].reactions[VISITOR_ID] = nextValue; else delete newsData[postId].reactions[VISITOR_ID];
+      if (nextValue) newsData[postId].reactions[uid] = nextValue; else delete newsData[postId].reactions[uid];
       saveNewsCache(); updateNewsBadge(); renderNewsFeed();
       try {
-        const url = `${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/reactions/${encodeURIComponent(VISITOR_ID)}.json`;
-        const res = nextValue ? await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nextValue) }) : await fetch(url, { method: 'DELETE' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      } catch (_) { showToast('Реакцію збережено локально'); }
+        await dbFetch(`/portalNews/${encodeURIComponent(postId)}/reactions/${encodeURIComponent(uid)}.json`, {
+          method: nextValue ? 'PUT' : 'DELETE',
+          requireAuth: true,
+          body: nextValue ? nextValue : undefined
+        });
+      } catch (_) { showToast('Не вдалося зберегти реакцію (перевірте Rules/Anonymous Auth)'); }
     }
 
     function openNewsEditorModal() { if (!hasAdminRights()) return; document.getElementById('news-editor-title').textContent = 'Новий пост'; document.getElementById('news-edit-id').value = ''; document.getElementById('news-title').value = ''; document.getElementById('news-content').value = ''; document.getElementById('news-pinned').checked = false; clearNewsImage(); clearNewsVideo(); document.getElementById('news-editor-modal').classList.remove('hidden'); }
@@ -967,11 +965,10 @@
       const editId = document.getElementById('news-edit-id').value, postId = editId || ('n_' + Date.now()), existing = newsData[postId] || {};
       const image = sanitizeMediaSrc(document.getElementById('news-image-data').value || document.getElementById('news-image-url').value.trim(), { allowImageData: true });
       const video = sanitizeMediaSrc(document.getElementById('news-video-data').value || document.getElementById('news-video-url').value.trim(), { allowVideoData: true });
-      const postObj = { id: postId, title: document.getElementById('news-title').value.trim(), content: document.getElementById('news-content').value.trim(), image, video, pinned: document.getElementById('news-pinned').checked, createdAt: existing.createdAt || Date.now(), author: existing.author || (currentUser?.firstname || currentUser?.nickname || 'Адміністратор'), reactions: existing.reactions || {} };
+      const postObj = { id: postId, title: document.getElementById('news-title').value.trim(), content: document.getElementById('news-content').value.trim(), image, video, pinned: document.getElementById('news-pinned').checked, createdAt: existing.createdAt || Date.now(), author: existing.author || (fbAuth.currentUser?.email || 'Адміністратор'), reactions: existing.reactions || {} };
       newsData[postId] = postObj; saveNewsCache(); closeNewsEditorModal(); updateNewsBadge(); renderNewsFeed();
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(postObj) });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'PUT', requireAuth: true, body: postObj });
         showToast(editId ? 'Новину оновлено ✅' : 'Новину опубліковано! 📰'); await loadNewsData();
       } catch (err) { showToast('Помилка збереження в Firebase: ' + err.message); }
     };
@@ -979,12 +976,12 @@
     async function toggleNewsPin(postId) {
       if (!hasAdminRights() || !newsData[postId]) return;
       const newVal = !newsData[postId].pinned; newsData[postId].pinned = newVal; saveNewsCache(); renderNewsFeed();
-      try { const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}/pinned.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newVal) }); if (!res.ok) throw new Error('HTTP ' + res.status); showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено'); } catch (_) { showToast('Помилка оновлення в Firebase'); }
+      try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}/pinned.json`, { method: 'PUT', requireAuth: true, body: newVal }); showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено'); } catch (_) { showToast('Помилка оновлення в Firebase'); }
     }
     function deleteNewsPost(postId) {
       if (!hasAdminRights() || !newsData[postId]) return;
       const title = newsData[postId].title || 'цю новину';
-      confirmCallback = async () => { delete newsData[postId]; saveNewsCache(); updateNewsBadge(); renderNewsFeed(); try { const res = await fetch(`${FIREBASE_DB_URL}/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE' }); if (!res.ok) throw new Error('HTTP ' + res.status); showToast('Новину видалено'); } catch (_) { showToast('Помилка видалення в Firebase'); } };
+      confirmCallback = async () => { delete newsData[postId]; saveNewsCache(); updateNewsBadge(); renderNewsFeed(); try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE', requireAuth: true }); showToast('Новину видалено'); } catch (_) { showToast('Помилка видалення в Firebase'); } };
       document.getElementById('confirm-text').textContent = `Видалити новину «${title}»?`; document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
@@ -1079,7 +1076,20 @@
       if (localStorage.getItem('tl_theme') === 'dark') document.documentElement.classList.add('dark');
       document.getElementById('theme-toggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); });
       document.querySelectorAll('.day-pill').forEach(btn => { btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); }); });
-      loadNewsCache(); updateNewsBadge(); renderDateAndWeek(); applySeasonUI(); restoreAdminSession(); loadCloudData(); loadNewsData(); lucide.createIcons();
+      loadNewsCache(); updateNewsBadge(); renderDateAndWeek(); applySeasonUI(); loadCloudData(); loadNewsData(); lucide.createIcons();
+
+      fbAuth.onAuthStateChanged(async (user) => {
+        if (user) {
+          await checkAdminFlag(user);
+          updateNewsBadge();
+          renderNewsFeed();
+        } else {
+          isAdminUser = false;
+          updateAdminUI();
+          await getAuthToken(true);
+        }
+      });
+
       setInterval(() => { renderDateAndWeek(); updateNewYearCountdown(); }, 1000);
       setInterval(() => { renderSchedule(); }, 30000);
       setInterval(loadCloudData, 60000);
