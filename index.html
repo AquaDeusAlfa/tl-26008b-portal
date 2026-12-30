@@ -741,10 +741,7 @@
       const u = fbAuth.currentUser;
       box.innerHTML = u ? `
         <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800">
-          <div>
-            <div class="text-xs font-bold">${escapeHtml(u.email || 'Адміністратор')}</div>
-            <div class="text-[11px] text-slate-500 font-mono">UID: ${escapeHtml(u.uid)}</div>
-          </div>
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Сесія адміністратора активна</span>
           <span class="text-[11px] font-bold accent-soft-bg px-2.5 py-1 rounded-lg">🛡️ Адмін</span>
         </div>` : '';
     }
@@ -965,7 +962,7 @@
       const editId = document.getElementById('news-edit-id').value, postId = editId || ('n_' + Date.now()), existing = newsData[postId] || {};
       const image = sanitizeMediaSrc(document.getElementById('news-image-data').value || document.getElementById('news-image-url').value.trim(), { allowImageData: true });
       const video = sanitizeMediaSrc(document.getElementById('news-video-data').value || document.getElementById('news-video-url').value.trim(), { allowVideoData: true });
-      const postObj = { id: postId, title: document.getElementById('news-title').value.trim(), content: document.getElementById('news-content').value.trim(), image, video, pinned: document.getElementById('news-pinned').checked, createdAt: existing.createdAt || Date.now(), author: existing.author || (fbAuth.currentUser?.email || 'Адміністратор'), reactions: existing.reactions || {} };
+      const postObj = { id: postId, title: document.getElementById('news-title').value.trim(), content: document.getElementById('news-content').value.trim(), image, video, pinned: document.getElementById('news-pinned').checked, createdAt: existing.createdAt || Date.now(), author: existing.author || 'Адміністратор', reactions: existing.reactions || {} };
       newsData[postId] = postObj; saveNewsCache(); closeNewsEditorModal(); updateNewsBadge(); renderNewsFeed();
       try {
         await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'PUT', requireAuth: true, body: postObj });
