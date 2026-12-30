@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app;" />
   <title>ТЛ-26008Б • Навчальний портал НУБіП України</title>
 
-  <!-- Telegram Web App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,91 +27,43 @@
     }
   </script>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root,
     body.season-normal {
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --accent-soft-dark: rgba(99, 102, 241, 0.18);
-      --accent-text: #4338ca;
-      --accent-text-dark: #a5b4fc;
-      --accent-grad-from: #4f46e5;
-      --accent-grad-to: #7c3aed;
-      --accent-glow: rgba(99, 102, 241, 0.35);
-      --blob-1: #818cf8;
-      --blob-2: #34d399;
-      --blob-3: #fbbf24;
+      --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef2ff;
+      --accent-soft-dark: rgba(99, 102, 241, 0.18); --accent-text: #4338ca;
+      --accent-text-dark: #a5b4fc; --accent-grad-from: #4f46e5; --accent-grad-to: #7c3aed;
+      --accent-glow: rgba(99, 102, 241, 0.35); --blob-1: #818cf8; --blob-2: #34d399; --blob-3: #fbbf24;
     }
-
     body.season-winter {
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --accent-soft: #fff1f2;
-      --accent-soft-dark: rgba(244, 63, 94, 0.18);
-      --accent-text: #be123c;
-      --accent-text-dark: #fda4af;
-      --accent-grad-from: #dc2626;
-      --accent-grad-to: #059669;
-      --accent-glow: rgba(225, 29, 72, 0.32);
-      --blob-1: #f87171;
-      --blob-2: #34d399;
-      --blob-3: #60a5fa;
+      --accent: #e11d48; --accent-hover: #be123c; --accent-soft: #fff1f2;
+      --accent-soft-dark: rgba(244, 63, 94, 0.18); --accent-text: #be123c;
+      --accent-text-dark: #fda4af; --accent-grad-from: #dc2626; --accent-grad-to: #059669;
+      --accent-glow: rgba(225, 29, 72, 0.32); --blob-1: #f87171; --blob-2: #34d399; --blob-3: #60a5fa;
     }
-
     body.season-spring {
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: #ecfdf5;
-      --accent-soft-dark: rgba(16, 185, 129, 0.18);
-      --accent-text: #047857;
-      --accent-text-dark: #6ee7b7;
-      --accent-grad-from: #10b981;
-      --accent-grad-to: #ec4899;
-      --accent-glow: rgba(16, 185, 129, 0.32);
-      --blob-1: #34d399;
-      --blob-2: #f472b6;
-      --blob-3: #a7f3d0;
+      --accent: #059669; --accent-hover: #047857; --accent-soft: #ecfdf5;
+      --accent-soft-dark: rgba(16, 185, 129, 0.18); --accent-text: #047857;
+      --accent-text-dark: #6ee7b7; --accent-grad-from: #10b981; --accent-grad-to: #ec4899;
+      --accent-glow: rgba(16, 185, 129, 0.32); --blob-1: #34d399; --blob-2: #f472b6; --blob-3: #a7f3d0;
     }
-
     body.season-summer {
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: #f0f9ff;
-      --accent-soft-dark: rgba(14, 165, 233, 0.18);
-      --accent-text: #0369a1;
-      --accent-text-dark: #7dd3fc;
-      --accent-grad-from: #0284c7;
-      --accent-grad-to: #f59e0b;
-      --accent-glow: rgba(14, 165, 233, 0.32);
-      --blob-1: #38bdf8;
-      --blob-2: #fbbf24;
-      --blob-3: #2dd4bf;
+      --accent: #0284c7; --accent-hover: #0369a1; --accent-soft: #f0f9ff;
+      --accent-soft-dark: rgba(14, 165, 233, 0.18); --accent-text: #0369a1;
+      --accent-text-dark: #7dd3fc; --accent-grad-from: #0284c7; --accent-grad-to: #f59e0b;
+      --accent-glow: rgba(14, 165, 233, 0.32); --blob-1: #38bdf8; --blob-2: #fbbf24; --blob-3: #2dd4bf;
     }
-
     body.season-autumn {
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --accent-soft: #fff7ed;
-      --accent-soft-dark: rgba(234, 88, 12, 0.18);
-      --accent-text: #c2410c;
-      --accent-text-dark: #fdba74;
-      --accent-grad-from: #ea580c;
-      --accent-grad-to: #b45309;
-      --accent-glow: rgba(234, 88, 12, 0.32);
-      --blob-1: #fb923c;
-      --blob-2: #fbbf24;
-      --blob-3: #b45309;
+      --accent: #ea580c; --accent-hover: #c2410c; --accent-soft: #fff7ed;
+      --accent-soft-dark: rgba(234, 88, 12, 0.18); --accent-text: #c2410c;
+      --accent-text-dark: #fdba74; --accent-grad-from: #ea580c; --accent-grad-to: #b45309;
+      --accent-glow: rgba(234, 88, 12, 0.32); --blob-1: #fb923c; --blob-2: #fbbf24; --blob-3: #b45309;
     }
-
     .accent-bg { background: linear-gradient(135deg, var(--accent-grad-from), var(--accent-grad-to)); }
     .accent-solid { background-color: var(--accent); }
     .accent-solid:hover { background-color: var(--accent-hover); }
@@ -122,95 +72,37 @@
     .accent-text { color: var(--accent-text); }
     .dark .accent-text { color: var(--accent-text-dark); }
     .accent-border { border-color: var(--accent); }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(85px);
-      z-index: -1;
-      opacity: 0.42;
-      pointer-events: none;
-      transition: background 0.5s ease, opacity 0.4s ease;
-    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(85px); z-index: -1; opacity: 0.42; pointer-events: none; transition: background 0.5s ease, opacity 0.4s ease; }
     .dark .blob { opacity: 0.20; }
-    .blob-1 { background: var(--blob-1); }
-    .blob-2 { background: var(--blob-2); }
-    .blob-3 { background: var(--blob-3); }
-
-    .falling-layer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
+    .blob-1 { background: var(--blob-1); } .blob-2 { background: var(--blob-2); } .blob-3 { background: var(--blob-3); }
+    .falling-layer { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
     body.particles-active.season-winter .falling-layer.winter-snow,
     body.particles-active.season-spring .falling-layer.spring-leaves,
-    body.particles-active.season-autumn .falling-layer.autumn-leaves {
-      display: block;
-    }
-    .falling-item {
-      position: absolute;
-      top: -28px;
-      user-select: none;
-      animation: seasonalFall linear infinite;
-      opacity: 0.72;
-    }
-    @keyframes seasonalFall {
-      0% { transform: translateY(-28px) translateX(0) rotate(0deg); }
-      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
-      100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); }
-    }
-
-    .garland-wrap {
-      display: none;
-      width: 100%;
-      height: 20px;
-      overflow: hidden;
-      pointer-events: none;
-      position: relative;
-    }
+    body.particles-active.season-autumn .falling-layer.autumn-leaves { display: block; }
+    .falling-item { position: absolute; top: -28px; user-select: none; animation: seasonalFall linear infinite; opacity: 0.72; }
+    @keyframes seasonalFall { 0% { transform: translateY(-28px) translateX(0) rotate(0deg); } 50% { transform: translateY(50vh) translateX(18px) rotate(180deg); } 100% { transform: translateY(106vh) translateX(-18px) rotate(360deg); } }
+    .garland-wrap { display: none; width: 100%; height: 20px; overflow: hidden; pointer-events: none; position: relative; }
     body.season-winter .garland-wrap { display: block; }
-
     .garland-halo { animation: haloPulse 1.6s ease-in-out infinite; opacity: 0.65; }
     .garland-lamp { animation: lampBlink 1.6s ease-in-out infinite; }
-    .phase-2 { animation-delay: -0.32s; }
-    .phase-3 { animation-delay: -0.64s; }
-    .phase-4 { animation-delay: -0.96s; }
-    .phase-5 { animation-delay: -1.28s; }
-
+    .phase-2 { animation-delay: -0.32s; } .phase-3 { animation-delay: -0.64s; } .phase-4 { animation-delay: -0.96s; } .phase-5 { animation-delay: -1.28s; }
     @keyframes haloPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.12; } }
     @keyframes lampBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     @keyframes livePulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.65; } }
     .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .animate-card { animation: fadeSlideUp 0.28s ease forwards; }
-
-    @keyframes heartSelect {
-      0% { transform: scale(0.8); }
-      45% { transform: scale(1.38) rotate(-8deg); }
-      75% { transform: scale(0.95) rotate(5deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
+    @keyframes heartSelect { 0% { transform: scale(0.8); } 45% { transform: scale(1.38) rotate(-8deg); } 75% { transform: scale(0.95) rotate(5deg); } 100% { transform: scale(1) rotate(0deg); } }
     .heart-select { animation: heartSelect 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
-
     .hidden { display: none !important; }
   </style>
 </head>
 <body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-10 overflow-x-hidden">
-
   <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
   <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
   <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
-
   <div class="blob blob-1 w-72 h-72 md:w-96 md:h-96 -top-20 -left-20"></div>
   <div class="blob blob-2 w-64 h-64 md:w-80 md:h-80 top-1/3 -right-24"></div>
   <div class="blob blob-3 w-64 h-64 bottom-0 left-1/4"></div>
@@ -253,8 +145,7 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2 mb-0.5">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">
-                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-                  ТЛ-26008Б • НУБіП України
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> ТЛ-26008Б • НУБіП України
                 </span>
                 <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">⏳ Синхронізація...</span>
                 <span id="tg-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">✈️ TG Mini App</span>
@@ -348,7 +239,7 @@
     </div>
   </div>
 
-  <!-- MODAL: СТРІЧКА НОВИН -->
+  <!-- MODALS (структура збережена) -->
   <div id="news-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden z-[65] flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
@@ -370,7 +261,6 @@
     </div>
   </div>
 
-  <!-- MODAL: РЕДАКТОР НОВИНИ -->
   <div id="news-editor-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[75] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -381,7 +271,6 @@
         <input type="hidden" id="news-edit-id">
         <input type="text" id="news-title" placeholder="Заголовок новини" required class="w-full text-sm font-semibold px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
         <textarea id="news-content" rows="4" placeholder="Текст новини, посилання, деталі..." required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 resize-y"></textarea>
-
         <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold flex items-center gap-1.5">🖼️ Фото (файл або посилання)</span>
@@ -392,7 +281,6 @@
           <img id="news-image-preview" alt="Прев'ю фото" class="hidden w-full max-h-48 object-cover rounded-2xl border border-slate-200 dark:border-slate-700" />
           <input type="hidden" id="news-image-data">
         </div>
-
         <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold flex items-center gap-1.5">🎬 Відео (YouTube, URL або невеликий файл)</span>
@@ -403,12 +291,10 @@
           <video id="news-video-preview" controls class="hidden w-full max-h-48 rounded-2xl bg-black"></video>
           <input type="hidden" id="news-video-data">
         </div>
-
         <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
           <input type="checkbox" id="news-pinned" class="rounded accent-rose-600 w-4 h-4">
           <span class="text-xs font-bold">📌 Закріпити новину вгорі стрічки</span>
         </label>
-
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeNewsEditorModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 cursor-pointer">Скасувати</button>
           <button type="submit" class="accent-solid px-5 py-2 rounded-2xl text-xs font-bold text-white cursor-pointer">Опублікувати</button>
@@ -417,7 +303,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Service -->
   <div id="service-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[60] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <h3 id="service-modal-title" class="text-lg font-extrabold mb-4">Додати сервіс</h3>
@@ -441,7 +326,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Settings -->
   <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -461,7 +345,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Admin Login -->
   <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md hidden z-[80] flex items-center justify-center p-4">
     <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <button type="button" onclick="closeAuthModal()" class="absolute right-4 top-3 text-slate-400 hover:text-slate-700 text-2xl font-bold cursor-pointer">×</button>
@@ -479,7 +362,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Admin Panel -->
   <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -524,7 +406,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Lesson -->
   <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
       <h3 id="modal-title" class="text-lg font-extrabold mb-4">Додати пару</h3>
@@ -564,7 +445,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Confirm -->
   <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-[90] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/60 dark:border-slate-800">
       <h3 class="text-lg font-extrabold mb-2">🗑️ Підтвердження</h3>
@@ -578,7 +458,7 @@
 
   <script>
     const FIREBASE_DB_URL = "https://tl-26008-default-rtdb.europe-west1.firebasedatabase.app";
-    const ADMIN_SESSION_KEY = "tl26008_admin_session_v1";
+    const ADMIN_SESSION_KEY = "tl26008_admin_session_v2";
     const VISITOR_ID_KEY = "tl26008_visitor_id_v1";
     const NEWS_CACHE_KEY = "tl26008_news_cache_v1";
     const NEWS_SEEN_KEY = "tl26008_news_seen_ts_v1";
@@ -626,12 +506,8 @@
     function sanitizeMediaSrc(raw, { allowImageData = false, allowVideoData = false } = {}) {
       const val = String(raw || '').trim();
       if (!val) return '';
-      if (allowImageData && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(val)) {
-        return val.length <= 1_800_000 ? val : '';
-      }
-      if (allowVideoData && /^data:video\/(mp4|webm|ogg);base64,[a-zA-Z0-9+/=]+$/i.test(val)) {
-        return val.length <= 3_500_000 ? val : '';
-      }
+      if (allowImageData && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(val)) return val.length <= 1_800_000 ? val : '';
+      if (allowVideoData && /^data:video\/(mp4|webm|ogg);base64,[a-zA-Z0-9+/=]+$/i.test(val)) return val.length <= 3_500_000 ? val : '';
       try {
         const u = new URL(val);
         if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString();
@@ -640,12 +516,10 @@
     }
 
     function getAutoWeekType() {
-      const d = new Date();
-      const start = new Date(d.getFullYear(), 0, 1);
+      const d = new Date(), start = new Date(d.getFullYear(), 0, 1);
       const weekNum = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
       const isEven = weekNum % 2 === 0;
-      const effectiveEven = invertAutoWeek ? !isEven : isEven;
-      return effectiveEven ? 'numerator' : 'denominator';
+      return (invertAutoWeek ? !isEven : isEven) ? 'numerator' : 'denominator';
     }
     function getActiveWeekType() { return (weekMode === 'numerator' || weekMode === 'denominator') ? weekMode : getAutoWeekType(); }
 
@@ -766,7 +640,7 @@
     function sanitizeDbKey(s) { return String(s || '').replace(/^@/, '').trim().replace(/[.#$[\]]/g, '_'); }
     function isSuperAdminNick(nick) { const v = String(nick || '').replace(/^@/, '').trim().toLowerCase(); return SUPER_ADMIN_NICKS.some(n => n.toLowerCase() === v); }
     function isAdminRecord(user, key = '') { return Boolean(user && (user.isAdmin === true || isSuperAdminNick(user.nickname) || isSuperAdminNick(user.username) || isSuperAdminNick(key))); }
-    function hasAdminRights() { return Boolean(currentUser && (currentUser.isAdmin || isSuperAdminNick(currentUser.nickname))); }
+    function hasAdminRights() { return Boolean(currentUser && currentUser._verified === true && (currentUser.isAdmin || isSuperAdminNick(currentUser.nickname))); }
 
     const PASSWORD_HASH_ITERATIONS = 310000;
     function randomSaltHex(bytesLen = 16) {
@@ -792,13 +666,18 @@
       console.warn('[SEC]', JSON.stringify({ ts: new Date().toISOString(), event, userKey: String(key || '').slice(0, 32) }));
     }
 
+    // Виправлено: більше не відновлюємо права адміна з localStorage без перевірки пароля (лише короткочасна сесія вкладки після реального входу)
     async function restoreAdminSession() {
       try {
-        const saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
-        if (!saved?.nickname) return;
-        const dbKey = sanitizeDbKey(saved.dbKey || saved.nickname);
+        localStorage.removeItem('tl26008_admin_session_v1');
+        const saved = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+        if (!saved?.dbKey || !saved?.exp || Date.now() > saved.exp) return;
+        const dbKey = sanitizeDbKey(saved.dbKey);
         const user = await (await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(dbKey)}.json`, { cache: 'no-store' })).json();
-        if (isAdminRecord(user, dbKey)) { currentUser = { ...user, dbKey, isAdmin: true }; updateAdminUI(); }
+        if (isAdminRecord(user, dbKey) && saved.sig === user.passwordHash) {
+          currentUser = { ...user, dbKey, isAdmin: true, _verified: true };
+          updateAdminUI();
+        }
       } catch (_) {}
     }
 
@@ -820,7 +699,7 @@
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
     function openAdminPanel() { if (!hasAdminRights()) return; document.getElementById('admin-modal').classList.remove('hidden'); loadAdminsList(); renderDateAndWeek(); lucide.createIcons(); }
     function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
-    function logoutUser() { currentUser = null; localStorage.removeItem(ADMIN_SESSION_KEY); closeAdminPanel(); updateAdminUI(); }
+    function logoutUser() { currentUser = null; sessionStorage.removeItem(ADMIN_SESSION_KEY); localStorage.removeItem('tl26008_admin_session_v1'); closeAdminPanel(); updateAdminUI(); }
 
     document.getElementById('login-form').onsubmit = async (e) => {
       e.preventDefault();
@@ -837,18 +716,18 @@
           err.classList.remove('hidden');
           return;
         }
-        // Міграція старого пароля на PBKDF2-хеш (тимчасово, до переносу на серверний Argon2id/bcrypt)
+        let sig = user.passwordHash || '';
         if (!user.passwordHash && typeof user.password === 'string') {
           const salt = randomSaltHex(16);
-          const hash = await deriveHash(pw, salt, PASSWORD_HASH_ITERATIONS);
-          fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+          sig = await deriveHash(pw, salt, PASSWORD_HASH_ITERATIONS);
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ passwordSalt: salt, passwordHash: hash, passwordIterations: PASSWORD_HASH_ITERATIONS, password: null })
+            body: JSON.stringify({ passwordSalt: salt, passwordHash: sig, passwordIterations: PASSWORD_HASH_ITERATIONS, password: null })
           }).catch(() => {});
         }
-        currentUser = { ...user, dbKey: key, isAdmin: true };
-        localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ nickname: user.nickname || key, dbKey: key, savedAt: Date.now() }));
+        currentUser = { ...user, dbKey: key, isAdmin: true, _verified: true };
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ dbKey: key, sig, exp: Date.now() + 3600_000 }));
         closeAuthModal(); updateAdminUI(); showToast('Вхід виконано 🛡️');
         if (pendingAction) { const cb = pendingAction; pendingAction = null; cb(); }
       } catch (_) {
@@ -859,6 +738,7 @@
 
     async function loadAdminsList() {
       const box = document.getElementById('admin-users-list');
+      if (!hasAdminRights()) { box.innerHTML = ''; return; }
       try {
         const users = (await (await fetch(`${FIREBASE_DB_URL}/users.json`)).json()) || {};
         const admins = Object.entries(users).filter(([k, u]) => isAdminRecord(u, k));
@@ -906,10 +786,9 @@
           body: JSON.stringify({ schedule: scheduleData, services: servicesData, siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-      } catch (_) { showToast('Помилка збереження в Firebase'); }
+      } catch (_) { showToast('Помилка збереження в Firebase (перевірте Rules)'); }
     }
 
-    // --- НОВИНИ ---
     function saveNewsCache() { try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(newsData)); } catch (_) {} }
     function loadNewsCache() { try { const raw = localStorage.getItem(NEWS_CACHE_KEY); if (raw) { const p = JSON.parse(raw); if (p && typeof p === 'object') newsData = p; } } catch (_) {} }
 
@@ -977,20 +856,15 @@
         const reactionsObj = (post.reactions && typeof post.reactions === 'object') ? post.reactions : {};
         const myReaction = reactionsObj[VISITOR_ID] || '';
         const counts = {}; REACTION_EMOJIS.forEach(e => { counts[e] = 0; });
-        Object.values(reactionsObj).forEach(val => { if (typeof val === 'string') counts[val] = (counts[val] || 0) + 1; });
+        Object.values(reactionsObj).forEach(val => { if (typeof val === 'string' && ALLOWED_REACTIONS.has(val)) counts[val] = (counts[val] || 0) + 1; });
 
         const mediaParts = [];
         const safeImg = sanitizeMediaSrc(post.image, { allowImageData: true });
-        if (safeImg) {
-          mediaParts.push(`<div class="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700/70 bg-slate-100 dark:bg-slate-800"><img src="${escapeHtml(safeImg)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full max-h-96 object-cover" /></div>`);
-        }
+        if (safeImg) mediaParts.push(`<div class="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700/70 bg-slate-100 dark:bg-slate-800"><img src="${escapeHtml(safeImg)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full max-h-96 object-cover" /></div>`);
         const ytEmbed = extractYouTubeEmbedUrl(post.video);
         const safeVid = !ytEmbed ? sanitizeMediaSrc(post.video, { allowVideoData: true }) : '';
-        if (ytEmbed) {
-          mediaParts.push(`<div class="rounded-2xl overflow-hidden aspect-video bg-black border border-slate-200/70 dark:border-slate-700/70"><iframe src="${escapeHtml(ytEmbed)}" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>`);
-        } else if (safeVid) {
-          mediaParts.push(`<div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-700/70"><video src="${escapeHtml(safeVid)}" controls preload="metadata" class="w-full max-h-96"></video></div>`);
-        }
+        if (ytEmbed) mediaParts.push(`<div class="rounded-2xl overflow-hidden aspect-video bg-black border border-slate-200/70 dark:border-slate-700/70"><iframe src="${escapeHtml(ytEmbed)}" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>`);
+        else if (safeVid) mediaParts.push(`<div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-700/70"><video src="${escapeHtml(safeVid)}" controls preload="metadata" class="w-full max-h-96"></video></div>`);
 
         const adminBtns = canEdit ? `
           <div class="flex items-center gap-1">
@@ -1114,7 +988,6 @@
       document.getElementById('confirm-text').textContent = `Видалити новину «${title}»?`; document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
-    // --- СЕРВІСИ ---
     function renderServices() {
       const section = document.getElementById('quick-services-section'), scheduleSection = document.getElementById('tab-schedule'), list = document.getElementById('services-list');
       if (!section || !list || !scheduleSection) return;
@@ -1184,11 +1057,11 @@
       reader.onload = (ev) => { const img = new Image(); img.onload = () => { const maxSide = 256; let w = img.width, h = img.height; if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } } const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); updateLessonImagePreview(canvas.toDataURL('image/jpeg', 0.8)); }; img.src = ev.target.result; };
       reader.readAsDataURL(file);
     });
-    function openAddModal() { document.getElementById('modal-title').textContent = 'Додати пару'; document.getElementById('edit-index').value = ''; document.getElementById('lesson-day').value = currentDay; ['lesson-time','lesson-name','lesson-teacher','lesson-room','lesson-link'].forEach(id => document.getElementById(id).value = ''); clearLessonImage(); document.getElementById('lesson-modal').classList.remove('hidden'); }
-    function editLesson(day, idx) { const l = scheduleData[day]?.[idx]; if (!l) return; document.getElementById('modal-title').textContent = 'Редагувати пару'; document.getElementById('edit-index').value = idx; document.getElementById('lesson-day').value = day; document.getElementById('lesson-week').value = l.week || 'always'; document.getElementById('lesson-time').value = l.time; document.getElementById('lesson-type').value = l.type || 'Лекція'; document.getElementById('lesson-platform').value = l.platform || 'auto'; document.getElementById('lesson-name').value = l.name; document.getElementById('lesson-teacher').value = l.teacher; document.getElementById('lesson-room').value = l.room; document.getElementById('lesson-link').value = l.link; updateLessonImagePreview(l.image || ''); document.getElementById('lesson-modal').classList.remove('hidden'); }
+    function openAddModal() { if (!hasAdminRights()) return; document.getElementById('modal-title').textContent = 'Додати пару'; document.getElementById('edit-index').value = ''; document.getElementById('lesson-day').value = currentDay; ['lesson-time','lesson-name','lesson-teacher','lesson-room','lesson-link'].forEach(id => document.getElementById(id).value = ''); clearLessonImage(); document.getElementById('lesson-modal').classList.remove('hidden'); }
+    function editLesson(day, idx) { if (!hasAdminRights()) return; const l = scheduleData[day]?.[idx]; if (!l) return; document.getElementById('modal-title').textContent = 'Редагувати пару'; document.getElementById('edit-index').value = idx; document.getElementById('lesson-day').value = day; document.getElementById('lesson-week').value = l.week || 'always'; document.getElementById('lesson-time').value = l.time; document.getElementById('lesson-type').value = l.type || 'Лекція'; document.getElementById('lesson-platform').value = l.platform || 'auto'; document.getElementById('lesson-name').value = l.name; document.getElementById('lesson-teacher').value = l.teacher; document.getElementById('lesson-room').value = l.room; document.getElementById('lesson-link').value = l.link; updateLessonImagePreview(l.image || ''); document.getElementById('lesson-modal').classList.remove('hidden'); }
     function closeAddModal() { document.getElementById('lesson-modal').classList.add('hidden'); }
     function toggleLessonHidden(day, idx) { if (!hasAdminRights() || !scheduleData[day]?.[idx]) return; scheduleData[day][idx].hidden = !scheduleData[day][idx].hidden; saveCloudData(); renderSchedule(); }
-    function deleteLesson(day, idx) { const l = scheduleData[day]?.[idx]; if (!l) return; confirmCallback = async () => { scheduleData[day].splice(idx, 1); renderSchedule(); await saveCloudData(); }; document.getElementById('confirm-text').textContent = `Видалити пару «${l.name}»?`; document.getElementById('confirm-modal').classList.remove('hidden'); }
+    function deleteLesson(day, idx) { if (!hasAdminRights()) return; const l = scheduleData[day]?.[idx]; if (!l) return; confirmCallback = async () => { scheduleData[day].splice(idx, 1); renderSchedule(); await saveCloudData(); }; document.getElementById('confirm-text').textContent = `Видалити пару «${l.name}»?`; document.getElementById('confirm-modal').classList.remove('hidden'); }
     document.getElementById('lesson-form').onsubmit = async (e) => {
       e.preventDefault(); if (!hasAdminRights()) return;
       const day = document.getElementById('lesson-day').value, idx = document.getElementById('edit-index').value, link = sanitizeMediaSrc(document.getElementById('lesson-link').value);
