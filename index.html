@@ -7,6 +7,27 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.tailwindcss.com https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.firebasedatabase.app https://*.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;" />
   <title>ТЛ-26008Б • Навчальний портал НУБіП України</title>
 
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('tl_theme');
+        const rootEl = document.documentElement;
+        if (savedTheme === 'dark') {
+          rootEl.classList.add('dark');
+          rootEl.classList.remove('light');
+        } else {
+          rootEl.classList.remove('dark');
+          rootEl.classList.add('light');
+        }
+        const cachedSeason = localStorage.getItem('tl_season_cache_v1');
+        const validSeasons = ['winter', 'spring', 'summer', 'autumn', 'normal'];
+        const season = validSeasons.includes(cachedSeason) ? cachedSeason : 'normal';
+        const particles = localStorage.getItem('tl_particles_enabled') !== 'false';
+        window.__TL_PREBOOT__ = { season, particles };
+      } catch (_) {}
+    })();
+  </script>
+
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -32,7 +53,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Firebase Compat SDK (Auth + Realtime Database) -->
+  <!-- Cloud SDK (Auth + Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
@@ -103,7 +124,17 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="season-winter particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-10 overflow-x-hidden">
+<body class="season-normal particles-active bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300 pb-10 overflow-x-hidden">
+  <script>
+    (function () {
+      const pre = window.__TL_PREBOOT__;
+      if (!pre) return;
+      document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
+      document.body.classList.add('season-' + pre.season);
+      document.body.classList.toggle('particles-active', Boolean(pre.particles));
+    })();
+  </script>
+
   <div id="snow-layer" class="falling-layer winter-snow" aria-hidden="true"></div>
   <div id="spring-leaves-layer" class="falling-layer spring-leaves" aria-hidden="true"></div>
   <div id="autumn-leaves-layer" class="falling-layer autumn-leaves" aria-hidden="true"></div>
@@ -144,18 +175,18 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
             <div class="relative shrink-0">
-              <div id="header-main-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-2xl sm:text-3xl select-none">🎄</div>
+              <div id="header-main-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl accent-bg flex items-center justify-center shadow-lg text-2xl sm:text-3xl select-none">📚</div>
             </div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2 mb-0.5">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold accent-soft-bg">
                   <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> ТЛ-26008Б • НУБіП України
                 </span>
-                <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">⏳ Синхронізація...</span>
+                <span id="sync-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">⏳ Почекайте...</span>
                 <span id="tg-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">✈️ TG Mini App</span>
               </div>
               <h1 id="hero-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Розклад занять ТЛ-26008Б</h1>
-              <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Завантаження дати та часу...</p>
+              <p id="current-date-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Завантаження...</p>
             </div>
           </div>
 
@@ -172,9 +203,9 @@
             <button type="button" onclick="openSettingsModal()" aria-label="Налаштування стилів" title="Стилі та анімації" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
               <i data-lucide="palette" class="w-4 h-4"></i>
             </button>
-            <button id="theme-toggle" type="button" aria-label="Перемкнути тему" class="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer">
-              <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-              <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <button id="theme-toggle" type="button" aria-label="Перемкнути тему" title="Перемкнути тему" class="shrink-0 min-w-[38px] h-[38px] sm:min-w-[42px] sm:h-[42px] px-2.5 rounded-2xl bg-slate-100/95 dark:bg-slate-800/95 border border-slate-200/70 dark:border-slate-700/80 text-slate-800 dark:text-white hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer inline-flex items-center justify-center text-base sm:text-lg leading-none select-none shadow-sm">
+              <span class="block dark:hidden" aria-hidden="true">🌙</span>
+              <span class="hidden dark:block" aria-hidden="true">☀️</span>
             </button>
             <button id="admin-entry-btn" type="button" onclick="openAuthModal()" aria-label="Вхід адміністратора" title="Вхід адміністратора" class="shrink-0 p-2 sm:p-2.5 rounded-2xl accent-bg text-white shadow-sm hover:opacity-95 transition-all cursor-pointer">
               <i data-lucide="shield" class="w-4 h-4"></i>
@@ -355,7 +386,7 @@
       <div class="text-center mb-5 pt-2">
         <div class="mx-auto mb-3 w-14 h-14 rounded-2xl accent-soft-bg flex items-center justify-center text-2xl">🛡️</div>
         <h3 class="text-lg font-extrabold">Вхід адміністратора</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Email та пароль з Firebase Auth.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Email та пароль адміністратора.</p>
       </div>
       <form id="login-form" class="space-y-3">
         <input type="email" id="login-nickname" autocomplete="username" placeholder="Email адміністратора" required class="w-full text-sm px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
@@ -475,6 +506,8 @@
     firebase.initializeApp(FIREBASE_CONFIG);
     const fbAuth = firebase.auth();
 
+    const PORTAL_CACHE_KEY = "tl26008_portal_cache_v1";
+    const SEASON_CACHE_KEY = "tl_season_cache_v1";
     const NEWS_CACHE_KEY = "tl26008_news_cache_v1";
     const NEWS_SEEN_KEY = "tl26008_news_seen_ts_v1";
     const LESSON_DURATION_MINUTES = 80;
@@ -494,12 +527,14 @@
       normal: { label: "📚 Звичайний", badge: "📚" }
     };
 
-    let currentSeason = 'winter';
+    let currentSeason = window.__TL_PREBOOT__?.season && SEASON_META[window.__TL_PREBOOT__.season] ? window.__TL_PREBOOT__.season : 'normal';
     let particlesEnabled = localStorage.getItem('tl_particles_enabled') !== 'false';
     let weekMode = 'auto';
     let invertAutoWeek = false;
     let isAdminUser = false;
     let authReadyPromise = null;
+    let cachedToken = null;
+    let cachedTokenExp = 0;
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -521,6 +556,9 @@
     }
 
     async function getAuthToken(allowAnon = true) {
+      const now = Date.now();
+      if (cachedToken && now < cachedTokenExp) return cachedToken;
+
       let user = fbAuth.currentUser;
       if (!user && allowAnon) {
         if (!authReadyPromise) {
@@ -530,7 +568,10 @@
         user = cred?.user || fbAuth.currentUser;
       }
       if (!user) return null;
-      return user.getIdToken();
+      const token = await user.getIdToken();
+      cachedToken = token;
+      cachedTokenExp = now + 50 * 60 * 1000;
+      return token;
     }
 
     async function dbFetch(path, { method = 'GET', body = undefined, requireAuth = false } = {}) {
@@ -590,8 +631,13 @@
     populateFallingLayer('spring-leaves-layer', ['🌸', '🌿', '🍃'], 16);
     populateFallingLayer('autumn-leaves-layer', ['🍂', '🍁', '🍃'], 18);
 
+    function persistSeasonCache(season) {
+      try { localStorage.setItem(SEASON_CACHE_KEY, season); } catch (_) {}
+    }
+
     function applySeasonUI() {
       const meta = SEASON_META[currentSeason] || SEASON_META.normal;
+      persistSeasonCache(currentSeason);
       document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn', 'season-normal');
       document.body.classList.add(`season-${currentSeason}`);
       document.body.classList.toggle('particles-active', particlesEnabled);
@@ -684,6 +730,35 @@
     let scheduleData = {}, servicesData = [], attendanceData = {}, storedWeekId = '', cloudLoaded = false;
     let newsData = {}, pendingAction = null, confirmCallback = null;
 
+    function applyPortalPayload(data) {
+      if (!data || typeof data !== 'object') return;
+      scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
+      servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : (data.services ? Object.values(data.services).filter(Boolean) : []);
+      if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') weekMode = data.weekMode;
+      invertAutoWeek = Boolean(data.invertAutoWeek);
+      if (data.siteSeason && SEASON_META[data.siteSeason]) currentSeason = data.siteSeason;
+      attendanceData = data.attendance || {};
+      storedWeekId = data.attendanceWeekId || '';
+    }
+
+    function loadPortalCache() {
+      try {
+        const raw = localStorage.getItem(PORTAL_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return false;
+        applyPortalPayload(parsed);
+        cloudLoaded = true;
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function savePortalCache(payload) {
+      try { localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
+    }
+
     function updateAdminUI() {
       const isAdmin = hasAdminRights();
       document.getElementById('admin-entry-btn').classList.toggle('hidden', isAdmin);
@@ -705,6 +780,8 @@
 
     async function logoutUser() {
       closeAdminPanel();
+      cachedToken = null;
+      cachedTokenExp = 0;
       try { await fbAuth.signOut(); } catch (_) {}
       isAdminUser = false;
       updateAdminUI();
@@ -720,9 +797,11 @@
       err.classList.add('hidden');
       try {
         const cred = await fbAuth.signInWithEmailAndPassword(email, pw);
+        cachedToken = null;
+        cachedTokenExp = 0;
         const ok = await checkAdminFlag(cred.user);
         if (!ok) {
-          err.textContent = 'Акаунт не має прав адміністратора (перевірте admins/<UID>: true).';
+          err.textContent = 'Акаунт не має прав адміністратора.';
           err.classList.remove('hidden');
           return;
         }
@@ -751,32 +830,31 @@
       try {
         const data = await dbFetch('/portalData.json');
         if (data && typeof data === 'object') {
-          scheduleData = data.schedule && typeof data.schedule === 'object' ? data.schedule : {};
-          servicesData = Array.isArray(data.services) ? data.services.filter(Boolean) : (data.services ? Object.values(data.services).filter(Boolean) : []);
-          if (data.weekMode === 'auto' || data.weekMode === 'numerator' || data.weekMode === 'denominator') weekMode = data.weekMode;
-          invertAutoWeek = Boolean(data.invertAutoWeek);
-          if (data.siteSeason && SEASON_META[data.siteSeason]) currentSeason = data.siteSeason;
-          attendanceData = data.attendance || {};
-          storedWeekId = data.attendanceWeekId || '';
+          applyPortalPayload(data);
+          savePortalCache(data);
         }
         badge.textContent = '🟢 Синхронізовано';
         badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
       } catch (_) {
-        badge.textContent = '🔴 Помилка мережі';
-        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
+        badge.textContent = cloudLoaded ? '🟡 Кеш' : '🔴 Помилка мережі';
+        badge.className = cloudLoaded
+          ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+          : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
       }
       cloudLoaded = true; applySeasonUI();
     }
 
     async function saveCloudData() {
       if (!hasAdminRights()) return;
+      const payload = { schedule: scheduleData, services: servicesData, siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId };
+      savePortalCache(payload);
       try {
         await dbFetch('/portalData.json', {
           method: 'PUT',
           requireAuth: true,
-          body: { schedule: scheduleData, services: servicesData, siteSeason: currentSeason, weekMode, invertAutoWeek, attendance: attendanceData, attendanceWeekId: storedWeekId }
+          body: payload
         });
-      } catch (_) { showToast('Помилка збереження в Firebase (перевірте Rules)'); }
+      } catch (_) { showToast('Помилка збереження (перевірте права доступу)'); }
     }
 
     function saveNewsCache() { try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(newsData)); } catch (_) {} }
@@ -787,7 +865,7 @@
         const data = await dbFetch('/portalNews.json');
         if (data && typeof data === 'object') { newsData = data; saveNewsCache(); }
         else if (data === null) { newsData = {}; saveNewsCache(); }
-      } catch (err) { console.warn('Не вдалося завантажити новини з Firebase:', err); }
+      } catch (err) { console.warn('Не вдалося завантажити новини:', err); }
       updateNewsBadge(); renderNewsFeed();
     }
 
@@ -895,7 +973,7 @@
       if (!ALLOWED_REACTIONS.has(emoji) || !newsData[postId]) return;
       const token = await getAuthToken(true);
       const uid = fbAuth.currentUser?.uid;
-      if (!token || !uid) { showToast('Увімкніть Anonymous Auth у Firebase для реакцій'); return; }
+      if (!token || !uid) { showToast('Увімкніть анонімний вхід для реакцій'); return; }
       newsData[postId].reactions = newsData[postId].reactions || {};
       const nextValue = newsData[postId].reactions[uid] === emoji ? null : emoji;
       if (btnEl) { btnEl.classList.add('heart-select'); setTimeout(() => btnEl.classList.remove('heart-select'), 360); }
@@ -907,7 +985,7 @@
           requireAuth: true,
           body: nextValue ? nextValue : undefined
         });
-      } catch (_) { showToast('Не вдалося зберегти реакцію (перевірте Rules/Anonymous Auth)'); }
+      } catch (_) { showToast('Не вдалося зберегти реакцію'); }
     }
 
     function openNewsEditorModal() { if (!hasAdminRights()) return; document.getElementById('news-editor-title').textContent = 'Новий пост'; document.getElementById('news-edit-id').value = ''; document.getElementById('news-title').value = ''; document.getElementById('news-content').value = ''; document.getElementById('news-pinned').checked = false; clearNewsImage(); clearNewsVideo(); document.getElementById('news-editor-modal').classList.remove('hidden'); }
@@ -967,18 +1045,18 @@
       try {
         await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'PUT', requireAuth: true, body: postObj });
         showToast(editId ? 'Новину оновлено ✅' : 'Новину опубліковано! 📰'); await loadNewsData();
-      } catch (err) { showToast('Помилка збереження в Firebase: ' + err.message); }
+      } catch (err) { showToast('Помилка збереження: ' + err.message); }
     };
 
     async function toggleNewsPin(postId) {
       if (!hasAdminRights() || !newsData[postId]) return;
       const newVal = !newsData[postId].pinned; newsData[postId].pinned = newVal; saveNewsCache(); renderNewsFeed();
-      try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}/pinned.json`, { method: 'PUT', requireAuth: true, body: newVal }); showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено'); } catch (_) { showToast('Помилка оновлення в Firebase'); }
+      try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}/pinned.json`, { method: 'PUT', requireAuth: true, body: newVal }); showToast(newVal ? 'Новину закріплено 📌' : 'Новину відкріплено'); } catch (_) { showToast('Помилка оновлення'); }
     }
     function deleteNewsPost(postId) {
       if (!hasAdminRights() || !newsData[postId]) return;
       const title = newsData[postId].title || 'цю новину';
-      confirmCallback = async () => { delete newsData[postId]; saveNewsCache(); updateNewsBadge(); renderNewsFeed(); try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE', requireAuth: true }); showToast('Новину видалено'); } catch (_) { showToast('Помилка видалення в Firebase'); } };
+      confirmCallback = async () => { delete newsData[postId]; saveNewsCache(); updateNewsBadge(); renderNewsFeed(); try { await dbFetch(`/portalNews/${encodeURIComponent(postId)}.json`, { method: 'DELETE', requireAuth: true }); showToast('Новину видалено'); } catch (_) { showToast('Помилка видалення'); } };
       document.getElementById('confirm-text').textContent = `Видалити новину «${title}»?`; document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
@@ -1024,7 +1102,7 @@
       const list = document.getElementById('schedule-list'), canEdit = hasAdminRights(), activeWeek = getActiveWeekType();
       document.querySelectorAll('.day-pill').forEach(btn => { const active = Number(btn.dataset.day) === currentDay; btn.className = active ? "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer accent-solid border-transparent text-white shadow-lg" : "day-pill shrink-0 flex flex-col items-center justify-center min-w-[66px] sm:min-w-[80px] py-2.5 px-3 rounded-2xl border transition-all cursor-pointer bg-white/75 dark:bg-slate-900/75 border-white/60 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800"; });
       document.getElementById('selected-day-title').innerHTML = `${daysNames[currentDay]} <span class="text-xs font-bold px-2.5 py-0.5 rounded-full accent-soft-bg">${activeWeek === 'numerator' ? 'Чисельник' : 'Знаменник'}</span>`;
-      if (!cloudLoaded) { list.innerHTML = `<div class="bg-white/70 dark:bg-slate-900/70 rounded-3xl p-8 text-center text-sm text-slate-400 font-semibold">Завантаження розкладу з Firebase...</div>`; return; }
+      if (!cloudLoaded) { list.innerHTML = `<div class="bg-white/70 dark:bg-slate-900/70 rounded-3xl p-8 text-center text-sm text-slate-400 font-semibold">Завантаження...</div>`; return; }
       const raw = scheduleData[currentDay] || [];
       const allEntries = raw.map((lesson, idx) => ({ lesson, idx, lWeek: lesson.week || 'always', matchesWeek: (lesson.week || 'always') === 'always' || (lesson.week || 'always') === activeWeek }));
       const entries = allEntries.filter(({ lesson, matchesWeek }) => canEdit ? true : (!lesson.hidden && matchesWeek));
@@ -1070,12 +1148,29 @@
     document.getElementById('confirm-yes-btn').onclick = async () => { if (typeof confirmCallback === 'function') { const cb = confirmCallback; closeConfirmModal(); await cb(); } };
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('tl_theme') === 'dark') document.documentElement.classList.add('dark');
-      document.getElementById('theme-toggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); localStorage.setItem('tl_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); });
+      if (localStorage.getItem('tl_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.documentElement.classList.toggle('light', !isDark);
+        localStorage.setItem('tl_theme', isDark ? 'dark' : 'light');
+      });
       document.querySelectorAll('.day-pill').forEach(btn => { btn.addEventListener('click', () => { currentDay = Number(btn.dataset.day); renderSchedule(); }); });
-      loadNewsCache(); updateNewsBadge(); renderDateAndWeek(); applySeasonUI(); loadCloudData(); loadNewsData(); lucide.createIcons();
+
+      loadPortalCache();
+      loadNewsCache();
+      updateNewsBadge();
+      renderDateAndWeek();
+      applySeasonUI();
+      lucide.createIcons();
+
+      Promise.allSettled([loadCloudData(), loadNewsData()]);
 
       fbAuth.onAuthStateChanged(async (user) => {
+        cachedToken = null;
+        cachedTokenExp = 0;
         if (user) {
           await checkAdminFlag(user);
           updateNewsBadge();
@@ -1088,9 +1183,9 @@
       });
 
       setInterval(() => { renderDateAndWeek(); updateNewYearCountdown(); }, 1000);
-      setInterval(() => { renderSchedule(); }, 30000);
-      setInterval(loadCloudData, 60000);
-      setInterval(loadNewsData, 30000);
+      setInterval(() => { if (!document.hidden) renderSchedule(); }, 30000);
+      setInterval(() => { if (!document.hidden) loadCloudData(); }, 120000);
+      setInterval(() => { if (!document.hidden) loadNewsData(); }, 45000);
     });
   </script>
 </body>
